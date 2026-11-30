@@ -114,6 +114,52 @@ export default function GetInvolvedPage() {
       content: getSectionContent(link),
     }));
 
+  sections.push({
+    id: "youth-fundraisers-events",
+    title: "Youth Fundraisers/Events",
+    content: (
+      <div>
+        <CmsMarkdown className="mb-4 text-muted-foreground">
+          {youthFundraisersSummary}
+        </CmsMarkdown>
+        <MinimalAccordion
+          nested
+          items={
+            damascusCamp
+              ? [
+                  {
+                    id: "damascus-camp",
+                    title: damascusCamp.title,
+                    content: (
+                      <div className="text-base leading-relaxed text-muted-foreground">
+                        <CmsMarkdown>{damascusCamp.description}</CmsMarkdown>
+                        {damascusCamp.location && (
+                          <p className="mt-3 text-sm font-medium text-primary">
+                            Location: {damascusCamp.location}
+                          </p>
+                        )}
+                        {damascusCamp.date && (
+                          <p className="mt-1 text-sm font-medium text-accent">
+                            {damascusCamp.date}
+                          </p>
+                        )}
+                        <Link
+                          href="/damascus-camp"
+                          className="mt-5 inline-flex items-center rounded-full bg-primary px-5 py-3 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-primary/90"
+                        >
+                          View Damascus Camp Details
+                        </Link>
+                      </div>
+                    ),
+                  },
+                ]
+              : []
+          }
+        />
+      </div>
+    ),
+  });
+
   return (
     <div className="flex min-h-screen flex-col bg-[#fbfaf6]">
       <Header />
@@ -132,42 +178,6 @@ export default function GetInvolvedPage() {
               "Find a place to connect, grow in faith, serve, or ask for help."}
           </p>
         </header>
-
-        <section className="mb-10 rounded-[2rem] border border-primary/10 bg-white p-6 shadow-sm md:p-8">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#9b762f]">
-            Youth Ministry
-          </p>
-          <h2 className="mt-2 font-serif text-3xl font-bold text-primary">
-            Youth Fundraisers/Events
-          </h2>
-          <CmsMarkdown className="mt-3 max-w-3xl text-muted-foreground">
-            {youthFundraisersSummary}
-          </CmsMarkdown>
-          {damascusCamp && (
-            <div className="mt-6 rounded-2xl border border-primary/10 bg-[#fbfaf6] p-5">
-              <p className="text-xs font-bold uppercase tracking-widest text-accent">
-                {damascusCamp.date ?? "Details to come"}
-              </p>
-              <h3 className="mt-2 font-serif text-2xl font-bold text-primary">
-                {damascusCamp.title}
-              </h3>
-              {damascusCamp.location && (
-                <p className="mt-2 text-sm font-medium text-primary/70">
-                  {damascusCamp.location}
-                </p>
-              )}
-              <CmsMarkdown className="mt-2 text-muted-foreground">
-                {damascusCamp.description}
-              </CmsMarkdown>
-              <Link
-                href="/damascus-camp"
-                className="mt-5 inline-flex items-center rounded-full bg-primary px-5 py-3 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-primary/90"
-              >
-                Learn More
-              </Link>
-            </div>
-          )}
-        </section>
 
         <MinimalAccordion items={sections} />
       </main>

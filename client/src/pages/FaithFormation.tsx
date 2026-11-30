@@ -614,31 +614,38 @@ export default function FaithFormation() {
                 title: "Upcoming Events & Fundraisers",
                 content:
                   faithFormationEvents.length > 0 ? (
-                    <div className="divide-y divide-primary/10">
-                      {faithFormationEvents.map((event, index) => (
-                        <section
-                          key={`${event.title}-${index}`}
-                          className="py-5 first:pt-0 last:pb-0"
-                        >
-                          <h3 className="font-semibold text-primary">
-                            {event.title}
-                          </h3>
-                          {event.date && (
-                            <p className="mt-1 text-sm font-medium text-accent">
-                              {event.date}
-                            </p>
-                          )}
-                          {event.description && (
-                            <CmsMarkdown className="mt-2 text-muted-foreground">
-                              {event.description}
-                            </CmsMarkdown>
-                          )}
-                          <FaithFormationResourceLinks
-                            resources={event.resources}
-                          />
-                        </section>
-                      ))}
-                    </div>
+                    <MinimalAccordion
+                      nested
+                      items={faithFormationEvents.map((event, index) => ({
+                        id: `event-fundraiser-${index}`,
+                        title: event.title,
+                        content: (
+                          <div className="text-base leading-relaxed text-muted-foreground">
+                            {event.date && (
+                              <p className="text-sm font-medium text-accent">
+                                {event.date}
+                              </p>
+                            )}
+                            {event.description && (
+                              <CmsMarkdown className="mt-2">
+                                {event.description}
+                              </CmsMarkdown>
+                            )}
+                            <FaithFormationResourceLinks
+                              resources={event.resources}
+                            />
+                            {event.title === "Damascus Camp" && (
+                              <Link
+                                href="/damascus-camp"
+                                className="mt-5 inline-flex items-center rounded-full bg-primary px-5 py-3 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-primary/90"
+                              >
+                                View Damascus Camp Details
+                              </Link>
+                            )}
+                          </div>
+                        ),
+                      }))}
+                    />
                   ) : (
                     <p className="py-4 text-muted-foreground">
                       There are no upcoming events or fundraisers posted.
