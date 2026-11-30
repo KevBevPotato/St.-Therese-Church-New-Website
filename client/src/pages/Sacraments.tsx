@@ -79,7 +79,7 @@ const sacraments: Sacrament[] = [
         tagline: 'Sealed with the Gift of the Holy Spirit',
         description: 'Confirmation is typically received in the 6th–7th grade, but may be received at any age. Those who have not been confirmed past 7th grade are encouraged to sign up for Confirmation preparation.',
         details: [
-            'Typically received in the 6th–7th grade through our Faith Formation program',
+            'Typically received in the 6th–7th grade through our Wednesday Family Faith Formation program',
             'May be received at any age — adult preparation is available',
             'If out of high school, it is usually through OCIA',
             'Those who have not been confirmed past 7th grade should sign up for Confirmation preparation',

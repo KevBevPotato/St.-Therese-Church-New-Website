@@ -29,7 +29,7 @@ const ENGAGEMENT_TABS: Record<string, string> = {
 };
 const POWERCHURCH_TRACKING_TABS = new Set([
   "Parish Registrations",
-  "Wednesday Faith Formation",
+  "Wednesday Family Faith Formation",
   "Suggestions",
   "Referrals",
   "Get Involved",
@@ -369,7 +369,7 @@ function validateBody(bodyValue: unknown): {
         formType === "faith_formation" &&
         interestId !== "wednesday-faith-formation"
       ) {
-        return { error: "The requested faith formation signup is invalid." };
+        return { error: "The requested Wednesday Family Faith Formation signup is invalid." };
       }
       if (!["join", "volunteer", "class_registration"].includes(signupKind)) {
         return { error: "The selected signup type is invalid." };
@@ -616,7 +616,7 @@ function validateBody(bodyValue: unknown): {
       tab = "Parish Registrations";
       break;
     case "faith_formation_registration":
-      tab = "Wednesday Faith Formation";
+      tab = "Wednesday Family Faith Formation";
       break;
     case "interest":
     case "faith_formation":
@@ -677,7 +677,7 @@ async function submitToGoogleSheet(
     getString(body, "project_title") ||
     engagementName ||
     ({
-      faith_formation_registration: "Faith Formation Registration",
+      faith_formation_registration: "Wednesday Family Faith Formation Registration",
       feedback: "Website Feedback",
       membership: "Parish Membership Registration",
       pledge: "Parish Pledge",

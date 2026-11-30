@@ -1618,6 +1618,7 @@ collections:
                     fields:
                       - { label: "Liturgy", name: "liturgy", widget: "markdown", required: false }
                       - { label: "Faith Formation", name: "faithFormation", widget: "markdown", required: false }
+                      - { label: "Youth Fundraisers/Events", name: "youthFundraisers", widget: "markdown", required: false }
                       - { label: "Connect Groups", name: "connectGroups", widget: "markdown", required: false }
                       - { label: "Sacraments", name: "sacraments", widget: "markdown", required: false }
                       - { label: "Need Help", name: "needHelp", widget: "markdown", required: false }
@@ -1884,6 +1885,12 @@ collections:
                   widget: "date-or-schedule",
                   required: false,
                   hint: "Type a recurring schedule such as “Every 1st Sunday,” or pick a specific date with the calendar.",
+                }
+              - {
+                  label: "Location",
+                  name: "location",
+                  widget: "string",
+                  required: false,
                 }
               - { label: "Contact Name", name: "contactName", widget: "markdown" , required: false }
               - {

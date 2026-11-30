@@ -1,7 +1,7 @@
 {
   "id": "wednesday-faith-formation",
   "isHidden": false,
-  "title": "Wednesday Faith Formation",
+  "title": "Wednesday Family Faith Formation",
   "time": "5:30-7:30pm",
   "location": "St. Therese Church",
   "schedule": {
@@ -45,7 +45,7 @@
       {
         "date": "2026-11-25",
         "action": "override",
-        "title": "No Wednesday Faith Formation!"
+        "title": "No Wednesday Family Faith Formation!"
       }
     ]
   },

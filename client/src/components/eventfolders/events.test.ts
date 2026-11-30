@@ -143,7 +143,7 @@ describe("recurringEventsForDate", () => {
 });
 
 describe("generateRecurringEventsForMonth", () => {
-  it("uses the correctly spelled Wednesday Faith Formation event URL", () => {
+  it("uses the correctly spelled Wednesday Family Faith Formation event URL", () => {
     const events = generateRecurringEventsForMonth(9, 2026);
 
     expect(
@@ -185,7 +185,7 @@ describe("generateRecurringEventsForMonth", () => {
   it("continues to honor existing single-weekday CMS rules", () => {
     const events = generateRecurringEventsForMonth(10, 2026);
     const wednesdayFormation = events.filter(
-      event => event.title === "Wednesday Faith Formation"
+      event => event.title === "Wednesday Family Faith Formation"
     );
 
     expect(wednesdayFormation.length).toBeGreaterThan(0);

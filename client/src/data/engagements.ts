@@ -183,7 +183,7 @@ export const engagements: EngagementConfig[] = [
         type: 'signup',
         sheetTab: 'Get Involved',
         title: 'Youth Ministry Mentor',
-        subtitle: 'Faith Formation',
+        subtitle: 'Wednesday Family Faith Formation',
         description: 'Guide high school students in their faith journey as a small-group leader.',
         contextAware: true,
         fields: [

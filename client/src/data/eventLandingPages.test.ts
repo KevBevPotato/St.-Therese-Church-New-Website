@@ -36,7 +36,7 @@ describe("getCustomLandingPage", () => {
     expect(getCustomLandingPage("holy-hour-2026-11-20")).toBe(adorationPage);
   });
 
-  it("uses one shared page for Wednesday Faith Formation events", () => {
+  it("uses one shared page for Wednesday Family Faith Formation events", () => {
     const faithFormationPage = getCustomLandingPage(
       "wednesday-faith-formation-xlt-2026-11-04"
     );
@@ -54,7 +54,7 @@ describe("getCustomLandingPage", () => {
     expect(getCustomLandingPage("connect-groups-2026-11-24")).not.toBeNull();
   });
 
-  it("corrects the misspelled Wednesday Faith Formation event URL", () => {
+  it("corrects the misspelled Wednesday Family Faith Formation event URL", () => {
     expect(canonicalizeEventId("wednesday-faith-formatioin-2026-11-18")).toBe(
       "wednesday-faith-formation-2026-11-18"
     );

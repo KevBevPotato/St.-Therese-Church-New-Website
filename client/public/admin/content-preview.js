@@ -450,7 +450,7 @@
               font: "bold 30px Georgia, serif",
             },
           },
-          "Faith Formation Preview"
+          "Wednesday Family Faith Formation Preview"
         ),
         ...(data.categories || []).map(category =>
           card(

@@ -2,7 +2,7 @@
   "categories": [
     {
       "shortDescription": "Loving, Safe Environment–trained care for our littlest ones while parents attend class.",
-      "longDescription": "Our nursery provides safe, loving care for infants and toddlers during Wednesday evening Faith Formation classes. Volunteer caregivers engage children with age-appropriate toys, books, and music while modeling Christ's love.",
+      "longDescription": "Our nursery provides safe, loving care for infants and toddlers during Wednesday evening Wednesday Family Faith Formation classes. Volunteer caregivers engage children with age-appropriate toys, books, and music while modeling Christ's love.",
       "photos": [
         "/faith-formation/nursery-1.jpg",
         "/faith-formation/nursery-2.jpg",
@@ -22,7 +22,7 @@
       "meetingTime": "Wednesdays 6:15 PM - 7:30 PM",
       "location": "108",
       "title": "Nursery",
-      "aboutText": "The nursery is staffed by volunteer caregivers who have all completed Safe Environment training. Children enjoy supervised play, songs, and simple Bible stories in a warm and welcoming environment. Parents can drop off their little ones with confidence while they attend their own Faith Formation class.",
+      "aboutText": "The nursery is staffed by volunteer caregivers who have all completed Safe Environment training. Children enjoy supervised play, songs, and simple Bible stories in a warm and welcoming environment. Parents can drop off their little ones with confidence while they attend their own Wednesday Family Faith Formation class.",
       "id": "nursery",
       "catechists": [
         {
@@ -92,7 +92,7 @@
       "meetingTime": "Wednesdays 6:15 PM - 7:30 PM",
       "location": "104",
       "title": "Kindergarten",
-      "aboutText": "Kindergarten faith formation builds on the foundation established in Pre-K. Students learn basic prayers (Sign of the Cross, Our Father, Hail Mary), hear Bible stories, and grow in understanding that God made each of them special.",
+      "aboutText": "Kindergarten Wednesday Family Faith Formation builds on the foundation established in Pre-K. Students learn basic prayers (Sign of the Cross, Our Father, Hail Mary), hear Bible stories, and grow in understanding that God made each of them special.",
       "id": "kindergarten",
       "catechists": [
         {
@@ -473,7 +473,7 @@
     "classroomMapUrl": "/About&Staff/DirectoryBoard_11zon.png",
     "showSignupButton": false,
     "showRegistrationButton": true,
-    "pageTitle": "Wednesday Faith Formation Programs",
+    "pageTitle": "Wednesday Family Faith Formation Programs",
     "classNote": "All programs meet on Wednesdays.",
     "classroomMapLabel": "View Classroom Locations",
     "contactPhone": "(605) 342-1556",
@@ -522,5 +522,12 @@
     }
   ],
   "faqs": [],
-  "eventsAndFundraisers": []
+  "eventsAndFundraisers": [
+    {
+      "title": "Damascus Camp",
+      "date": "Details to come",
+      "description": "Youth camp information, including location, registration details, fundraising resources, and downloadable guides, will be added here.",
+      "resources": []
+    }
+  ]
 }

@@ -335,7 +335,7 @@ export default function WednesdaySupper() {
                             {supperPage?.landingPageTitle ?? 'Wednesday Night Supper'}
                         </h1>
                         <p className="text-lg text-muted-foreground leading-relaxed">
-                            {supperPage?.landingPageDescription ?? 'Every Wednesday during the school year, our parish family gathers for supper from 5:30-6:00 PM before Faith Formation classes. Sponsor a week for $200, or sign up to help with grocery pick-up, food prep, serving, or cleanup.'}
+                            {supperPage?.landingPageDescription ?? 'Every Wednesday during the school year, our parish family gathers for supper from 5:30-6:00 PM before Wednesday Family Faith Formation classes. Sponsor a week for $200, or sign up to help with grocery pick-up, food prep, serving, or cleanup.'}
                         </p>
                     </div>
                 </div>

@@ -27,7 +27,7 @@ import {
 import CmsMarkdown from '@/components/CmsMarkdown';
 
 /**
- * Faith Formation Program Detail Page
+ * Wednesday Family Faith Formation Program Detail Page
  *
  * Route: /faith-formation/:categoryId
  *
@@ -60,7 +60,7 @@ export default function FaithFormationDetail() {
                             Program Not Found
                         </h1>
                         <p className="text-muted-foreground mb-6">
-                            We couldn't find a faith formation program with that ID.
+                            We couldn't find a Wednesday Family Faith Formation program with that ID.
                         </p>
                         <Link href="/faith-formation">
                             <Button className="bg-primary hover:bg-primary/90">
@@ -98,7 +98,7 @@ export default function FaithFormationDetail() {
                     <div className="grid gap-10 md:grid-cols-[1.18fr_0.82fr] md:items-end">
                         <div>
                             <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#9b762f] flex items-center gap-2">
-                                <BookOpen className="size-4" /> Faith Formation
+                                <BookOpen className="size-4" /> Wednesday Family Faith Formation
                             </p>
                             <h1 className="mt-4 max-w-3xl font-serif text-5xl font-bold leading-[0.98] text-primary md:text-6xl">
                                 {category.title}

@@ -56,7 +56,7 @@ const contentSources = [
     file: "client/src/data/faith-formation.json",
     collection: "faith_formation",
     entry: "faith_formation_file",
-    label: "Faith Formation",
+    label: "Wednesday Family Faith Formation",
     listKey: "categories",
   },
   {

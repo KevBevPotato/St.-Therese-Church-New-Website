@@ -81,7 +81,7 @@
       }
     ]
   },
-  "title": "Wednesday Faith Formation (XLT)",
+  "title": "Wednesday Family Faith Formation (XLT)",
   "categories": [
     {
       "isHidden": false,
@@ -89,5 +89,5 @@
     }
   ],
   "contactEmail": "Bobby@strcstaff.org",
-  "description": "This will be a time of praise and adoration. Potluck sign-ups are listed on the [Wednesday Faith Formation page](/faith-formation)."
+  "description": "This will be a time of praise and adoration. Potluck sign-ups are listed on the [Wednesday Family Faith Formation page](/faith-formation)."
 }

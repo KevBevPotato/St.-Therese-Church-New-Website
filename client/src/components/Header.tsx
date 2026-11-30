@@ -154,7 +154,7 @@ const searchablePages: SearchResult[] = [
     type: "Page",
     href: "/get-involved",
     searchableText:
-      "get involved serve volunteer connect groups liturgy faith formation sacraments",
+      "get involved serve volunteer connect groups liturgy Wednesday Family Faith Formation sacraments",
   },
   {
     title: "Join an Organization",
@@ -195,10 +195,10 @@ const searchablePages: SearchResult[] = [
       "sacraments baptism reconciliation marriage communion confirmation",
   },
   {
-    title: "Faith Formation",
+    title: "Wednesday Family Faith Formation",
     type: "Page",
     href: "/faith-formation",
-    searchableText: "faith formation catechism religious education",
+    searchableText: "Wednesday Family Faith Formation catechism religious education",
   },
   {
     title: "Liturgy",
@@ -320,7 +320,7 @@ const searchableOpportunities: SearchResult[] = [
     type: "Parish Life",
     href: "/youth-ministry-mentors",
     searchableText:
-      "youth ministry mentors faith formation guide high school students small-group leader",
+      "youth ministry mentors Wednesday Family Faith Formation guide high school students small-group leader",
   },
   {
     title: "Connect Groups",
@@ -348,7 +348,7 @@ const searchableOpportunities: SearchResult[] = [
     type: "Parish Life",
     href: "/knights-of-columbus",
     searchableText:
-      "knights of columbus catholic fraternal service organization charitable works faith formation support community fellowship",
+      "knights of columbus catholic fraternal service organization charitable works Wednesday Family Faith Formation support community fellowship",
   },
   {
     title: "Catholic Daughters of the Americas",
@@ -424,7 +424,7 @@ export default function Header({
       })),
       ...faithCategories.map(category => ({
         title: category.title,
-        type: "Faith Formation",
+        type: "Wednesday Family Faith Formation",
         href: `/faith-formation/${category.id}`,
         searchableText: `${category.title} ${category.subtitle || ""} ${category.shortDescription} ${category.longDescription}`,
       })),

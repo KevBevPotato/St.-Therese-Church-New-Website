@@ -2,7 +2,7 @@ import faithFormationData from './faith-formation.json';
 import { visibleContent } from './visible-content';
 import type { PotluckSignup } from './potlucks';
 
-// 2026-2027 Wednesday Night Catechists & Faith Formation Programs
+// 2026-2027 Wednesday Night Catechists & Wednesday Family Faith Formation Programs
 
 export interface Catechist {
     id?: string;                       // ✅ you already have this on objects

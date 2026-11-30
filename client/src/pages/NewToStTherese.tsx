@@ -94,7 +94,7 @@ export default function NewToStTherese() {
                 Find your place
               </h2>
               <p className="mt-3 leading-relaxed text-muted-foreground">
-                Explore parish life, faith formation, Connect Groups, and
+                Explore parish life, Wednesday Family Faith Formation, Connect Groups, and
                 opportunities to serve.
               </p>
               <Link
