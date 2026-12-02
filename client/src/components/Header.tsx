@@ -710,14 +710,16 @@ export default function Header({
               <p className="break-words text-[clamp(0.5rem,2.2vw,0.625rem)] font-bold uppercase leading-tight tracking-[0.04em] text-[#9b762f] sm:text-[10px] sm:tracking-[0.18em]">
                 Sunday Mass
               </p>
-              <p className="mt-0.5 break-words font-serif text-[clamp(0.5rem,2.8vw,0.875rem)] font-bold leading-tight sm:mt-1 sm:text-sm lg:text-base">
-                9:00 AM · {sundayEveningMassPhase === "temporary" ? "4:30 PM" : "5:30 PM"}
-              </p>
-              <p className="mt-0.5 break-words text-[9px] font-sans font-semibold leading-tight sm:text-[10px]">
-                Spanish Mass · 11:30 AM
-                <span className="hidden font-medium opacity-80 lg:inline lg:ml-2">
-                  | Confession starts 8 AM, 3:30 PM
+              <p className="mt-0.5 flex flex-wrap items-center justify-center gap-x-1 break-words font-serif text-[clamp(0.48rem,2.2vw,0.875rem)] font-bold leading-tight sm:mt-1 sm:justify-start sm:text-sm lg:flex-nowrap lg:text-base">
+                <span>
+                  9:00 AM · {sundayEveningMassPhase === "temporary" ? "4:30 PM" : "5:30 PM"}
                 </span>
+                <span className="whitespace-nowrap font-sans text-[clamp(0.48rem,2vw,0.75rem)] sm:text-xs lg:text-sm">
+                  | 11:30 AM (Spanish)
+                </span>
+              </p>
+              <p className="mt-1 hidden text-[10px] font-sans font-medium leading-tight opacity-80 lg:block">
+                Confession starts 8 AM, 3:30 PM
               </p>
               {isScheduleUpdateVisible && (
                 <div className="absolute left-0 top-full z-[70] mt-3 w-[min(20rem,calc(100vw-1.5rem))] sm:left-1/2 sm:-translate-x-1/2">
