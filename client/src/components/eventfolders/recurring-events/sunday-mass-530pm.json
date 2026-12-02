@@ -5,6 +5,7 @@
   "location": "Main Sanctuary",
   "schedule": {
     "startDate": "2026-11-15",
+    "endDate": "2026-12-06",
     "recurrenceType": "weekly",
     "dayOfWeek": "Sunday",
     "exclusions": []

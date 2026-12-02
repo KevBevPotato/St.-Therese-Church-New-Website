@@ -182,6 +182,36 @@ describe("generateRecurringEventsForMonth", () => {
     expect(events.filter(event => event.title === "Holy Hour")).toHaveLength(3);
   });
 
+  it("uses 4:30 PM Sunday Mass from December 13 through May 2", () => {
+    const decemberEvents = generateRecurringEventsForMonth(11, 2026);
+    const decemberEveningMasses = decemberEvents.filter(event =>
+      ["Sunday Mass (5:30 PM)", "Sunday Mass (4:30 PM)"].includes(event.title)
+    );
+
+    expect(
+      decemberEveningMasses
+        .filter(event => event.title === "Sunday Mass (5:30 PM)")
+        .map(event => event.date.getDate())
+    ).toEqual([6]);
+    expect(
+      decemberEveningMasses
+        .filter(event => event.title === "Sunday Mass (4:30 PM)")
+        .map(event => event.date.getDate())
+    ).toEqual([13, 20, 27]);
+
+    const mayEvents = generateRecurringEventsForMonth(4, 2027);
+    expect(
+      mayEvents
+        .filter(event => event.title === "Sunday Mass (4:30 PM)")
+        .map(event => event.date.getDate())
+    ).toEqual([2]);
+    expect(
+      mayEvents
+        .filter(event => event.title === "Sunday Mass (5:30 PM)")
+        .map(event => event.date.getDate())
+    ).toEqual([9, 16, 23, 30]);
+  });
+
   it("continues to honor existing single-weekday CMS rules", () => {
     const events = generateRecurringEventsForMonth(10, 2026);
     const wednesdayFormation = events.filter(
