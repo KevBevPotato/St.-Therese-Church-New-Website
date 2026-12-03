@@ -149,7 +149,7 @@ export default function Home() {
                 className="absolute inset-0 h-full w-full md:hidden"
                 style={{ objectFit: mediaFit, objectPosition: heroData.mediaPosition }}
               >
-                <source src={heroData.mobileVideoUrl} type="video/mp4" />
+                <source src={heroData.mobileVideoUrl} />
               </video>
             ) : (
               <img
@@ -169,7 +169,7 @@ export default function Home() {
                 className="absolute inset-0 hidden h-full w-full md:block"
                 style={{ objectFit: mediaFit, objectPosition: heroData.mediaPosition }}
               >
-                <source src={heroData.desktopVideoUrl || heroData.videoUrl} type="video/mp4" />
+                <source src={heroData.desktopVideoUrl || heroData.videoUrl} />
               </video>
             ) : (
               <img
