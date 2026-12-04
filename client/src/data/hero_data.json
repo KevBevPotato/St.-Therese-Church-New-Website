@@ -10,6 +10,7 @@
   "backgroundColor": "#102a45",
   "overlayColor": "#102a45",
   "overlayStrength": 0.9,
+  "mobileOverlayStrength": 0,
   "textColor": "#ffffff",
   "accentColor": "#f1d99d",
   "accentBorderColor": "#d4b36a",

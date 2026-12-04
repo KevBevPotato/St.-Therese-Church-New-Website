@@ -75,8 +75,15 @@ export default function Home() {
       ? []
       : getUpcomingMonthlyCalendarPdfs(heroData.monthlyCalendarPdfs);
   const overlayStrength = Math.max(0, Math.min(1, heroData.overlayStrength));
+  const mobileOverlayStrength = Math.max(
+    0,
+    Math.min(1, heroData.mobileOverlayStrength ?? 0)
+  );
   const overlayStyle = {
     background: `linear-gradient(90deg, ${colorWithOpacity(heroData.overlayColor, overlayStrength)} 0%, ${colorWithOpacity(heroData.overlayColor, overlayStrength * 0.64)} 58%, ${colorWithOpacity(heroData.overlayColor, overlayStrength * 0.1)} 100%), linear-gradient(0deg, ${colorWithOpacity(heroData.overlayColor, overlayStrength * 0.7)} 0%, transparent 65%, ${colorWithOpacity(heroData.overlayColor, overlayStrength * 0.2)} 100%)`,
+  };
+  const mobileOverlayStyle = {
+    background: `linear-gradient(90deg, ${colorWithOpacity(heroData.overlayColor, mobileOverlayStrength)} 0%, ${colorWithOpacity(heroData.overlayColor, mobileOverlayStrength * 0.64)} 58%, ${colorWithOpacity(heroData.overlayColor, mobileOverlayStrength * 0.1)} 100%), linear-gradient(0deg, ${colorWithOpacity(heroData.overlayColor, mobileOverlayStrength * 0.7)} 0%, transparent 65%, ${colorWithOpacity(heroData.overlayColor, mobileOverlayStrength * 0.2)} 100%)`,
   };
 
   useEffect(() => {
@@ -98,7 +105,13 @@ export default function Home() {
         }
         return;
       }
-      media.forEach(element => updateFocalPosition(element, mediaPosition));
+      media.forEach(element => {
+        if (element.classList.contains("hero-media-mobile")) {
+          element.style.objectPosition = "50% 50%";
+          return;
+        }
+        updateFocalPosition(element, mediaPosition);
+      });
     };
     const resizeObserver = new ResizeObserver(updateAll);
     resizeObserver.observe(container);
@@ -147,8 +160,8 @@ export default function Home() {
                 playsInline
                 preload="metadata"
                 poster={heroData.mobilePoster || heroData.poster}
-                className="absolute inset-0 h-full w-full md:hidden"
-                style={{ objectFit: mediaFit, objectPosition: heroData.mediaPosition }}
+                className="hero-media-mobile absolute inset-0 h-full w-full md:hidden"
+                style={{ objectFit: mediaFit, objectPosition: "50% 50%" }}
               >
                 <source src={heroData.mobileVideoUrl} type="video/mp4" />
               </video>
@@ -156,8 +169,8 @@ export default function Home() {
               <img
                 src={heroData.mobilePoster || heroData.poster}
                 alt="Saint Thérèse Church"
-                className="absolute inset-0 h-full w-full md:hidden"
-                style={{ objectFit: mediaFit, objectPosition: heroData.mediaPosition }}
+                className="hero-media-mobile absolute inset-0 h-full w-full md:hidden"
+                style={{ objectFit: mediaFit, objectPosition: "50% 50%" }}
               />
             )}
             {heroData.desktopVideoUrl || heroData.videoUrl ? (
@@ -187,9 +200,7 @@ export default function Home() {
 
             <div
               className="absolute inset-0 md:hidden"
-              style={{
-                background: `linear-gradient(90deg, ${colorWithOpacity(heroData.overlayColor, Math.min(overlayStrength, 0.55))} 0%, ${colorWithOpacity(heroData.overlayColor, Math.min(overlayStrength * 0.45, 0.35))} 65%, ${colorWithOpacity(heroData.overlayColor, 0.12)} 100%)`,
-              }}
+              style={mobileOverlayStyle}
             />
             <div className="absolute inset-0 hidden md:block" style={overlayStyle} />
           </div>

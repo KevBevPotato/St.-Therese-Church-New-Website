@@ -101,7 +101,7 @@ collections:
               name: "mediaPosition",
               widget: "video-focal-point",
               default: "center",
-              hint: "Upload a video and choose its focal point, or edit the focal point of the current homepage video.",
+              hint: "Controls the desktop and tablet framing. Mobile video stays centered and adjusts its crop to the screen.",
               required: false,
             }
           - {
@@ -130,6 +130,18 @@ collections:
               step: 0.05,
               default: 0.9,
               hint: "0 is transparent; 1 is strongest. Increase it if the text is hard to read.",
+              required: false,
+            }
+          - {
+              label: "Mobile Overlay Strength",
+              name: "mobileOverlayStrength",
+              widget: "number",
+              value_type: "float",
+              min: 0,
+              max: 1,
+              step: 0.05,
+              default: 0,
+              hint: "Mobile-only tint using the Overlay Color above. Keep at 0 for no tint, or raise it if text needs more contrast.",
               required: false,
             }
           - {
