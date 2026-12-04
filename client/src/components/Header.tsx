@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, useRef } from "react";
 import { Link } from "wouter";
-import { Menu, X, ChevronDown, Search } from "lucide-react";
+import { Menu, X, ChevronDown, Search, CalendarDays, Clock, ChevronLeft, ChevronRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   staticEvents,
@@ -380,6 +380,9 @@ export default function Header({
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [isScheduleUpdateVisible, setIsScheduleUpdateVisible] = useState(false);
+  const [scheduleUpdateStep, setScheduleUpdateStep] = useState(0);
+  const [dontShowScheduleUpdateAgain, setDontShowScheduleUpdateAgain] =
+    useState(false);
   const [sundayEveningMassPhase, setSundayEveningMassPhase] =
     useState(getSundayEveningMassPhase);
   const headerRef = useRef<HTMLElement>(null);
@@ -410,6 +413,8 @@ export default function Header({
     } catch {
       setIsScheduleUpdateVisible(true);
     }
+    setScheduleUpdateStep(0);
+    setDontShowScheduleUpdateAgain(false);
   }, [scheduleUpdateStorageKey]);
 
   useEffect(() => {
@@ -526,11 +531,13 @@ export default function Header({
     setSearchQuery("");
   };
 
-  const dismissScheduleUpdate = () => {
+  const dismissScheduleUpdate = (persist = false) => {
     setIsScheduleUpdateVisible(false);
-    try {
-      window.localStorage.setItem(scheduleUpdateStorageKey, "dismissed");
-    } catch {}
+    if (persist) {
+      try {
+        window.localStorage.setItem(scheduleUpdateStorageKey, "dismissed");
+      } catch {}
+    }
   };
 
   const searchResultsList =
@@ -719,47 +726,9 @@ export default function Header({
                 </span>
               </p>
               <p className="mt-1 hidden text-[10px] font-sans font-medium leading-tight opacity-80 lg:block">
-                Confession starts 8 AM, 3:30 PM
+                Confession starts 8 AM,{" "}
+                {sundayEveningMassPhase === "upcoming" ? "4:30 PM" : "3:30 PM"}
               </p>
-              {isScheduleUpdateVisible && (
-                <div className="absolute left-0 top-full z-[70] mt-3 w-[min(20rem,calc(100vw-1.5rem))] sm:left-1/2 sm:-translate-x-1/2">
-                  <span
-                    aria-hidden="true"
-                    className="absolute -top-2 left-14 size-4 rotate-45 border-l border-t border-[#dbe3ec] bg-white sm:left-1/2 sm:-translate-x-1/2"
-                  />
-                  <section
-                    aria-label="Sunday schedule update"
-                    className="relative rounded-md border border-[#dbe3ec] bg-white p-4 text-left shadow-xl"
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <h2 className="font-serif text-base font-bold text-primary">
-                          {sundayEveningMassPhase === "upcoming"
-                            ? "Upcoming Sunday schedule update"
-                            : sundayEveningMassPhase === "temporary"
-                              ? "Sunday schedule through May 2"
-                              : "Sunday schedule update"}
-                        </h2>
-                        <p className="mt-1 text-sm leading-relaxed text-foreground">
-                          {sundayEveningMassPhase === "upcoming"
-                            ? "Starting December 13, Sunday evening Mass moves from 5:30 PM to 4:30 PM through May 2. Spanish Mass is at 11:30 AM, and Sunday Confession starts at 3:30 PM."
-                            : sundayEveningMassPhase === "temporary"
-                              ? "Sunday evening Mass is at 4:30 PM through May 2. Spanish Mass is at 11:30 AM, and Sunday Confession starts at 3:30 PM."
-                              : "Sunday evening Mass returns to 5:30 PM after May 2. Spanish Mass is at 11:30 AM, and Sunday Confession starts at 3:30 PM."}
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={dismissScheduleUpdate}
-                        aria-label="Dismiss schedule update"
-                        className="-mr-1 -mt-1 shrink-0 rounded p-1 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-                      >
-                        <X size={18} aria-hidden="true" />
-                      </button>
-                    </div>
-                  </section>
-                </div>
-              )}
             </div>
             <div className="min-w-0 py-2 text-center sm:px-6 sm:py-3 sm:text-left">
               <p className="break-words text-[clamp(0.5rem,2.2vw,0.625rem)] font-bold uppercase leading-tight tracking-[0.04em] text-[#9b762f] sm:text-[10px] sm:tracking-[0.18em]">
@@ -781,6 +750,176 @@ export default function Header({
               </p>
             </div>
           </div>
+        </div>
+      )}
+
+      {isScheduleUpdateVisible && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-primary/45 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="schedule-update-title"
+        >
+          <section className="my-4 w-full max-w-lg overflow-hidden rounded-3xl border border-white/60 bg-white shadow-2xl">
+            <div className="flex items-start justify-between bg-primary px-5 py-5 text-white sm:px-7">
+              <div className="pr-4">
+                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-accent">
+                  Parish schedule
+                </p>
+                <h2
+                  id="schedule-update-title"
+                  className="mt-1 font-serif text-2xl font-bold sm:text-3xl"
+                >
+                  {scheduleUpdateStep === 0
+                    ? "Sunday Mass Update"
+                    : "Confession & Spanish Mass"}
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => dismissScheduleUpdate(false)}
+                aria-label="Close schedule update"
+                className="shrink-0 rounded-full p-2 text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+              >
+                <X size={20} aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="px-5 pt-5 sm:px-7">
+              <div className="grid grid-cols-2 gap-2" aria-label="Wizard progress">
+                {[0, 1].map(step => (
+                  <div
+                    key={step}
+                    className={`h-1.5 rounded-full transition-colors ${
+                      step <= scheduleUpdateStep ? "bg-accent" : "bg-primary/10"
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {scheduleUpdateStep === 0 ? (
+              <div className="px-5 py-6 sm:px-7">
+                <div className="rounded-2xl border border-primary/10 bg-[#f8fafc] p-5">
+                  <div className="flex items-start gap-4">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary text-white">
+                      <CalendarDays size={22} aria-hidden="true" />
+                    </span>
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-widest text-[#9b762f]">
+                        {sundayEveningMassPhase === "upcoming"
+                          ? "Beginning December 13"
+                          : sundayEveningMassPhase === "temporary"
+                            ? "Now through May 2"
+                            : "Starting after May 2"}
+                      </p>
+                      <p className="mt-2 font-serif text-xl font-bold text-primary">
+                        {sundayEveningMassPhase === "regular"
+                          ? "Sunday evening Mass returns to 5:30 PM"
+                          : "Sunday evening Mass moves to 4:30 PM"}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-4 grid grid-cols-2 gap-3">
+                  <div className="rounded-2xl border border-primary/10 p-4">
+                    <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+                      Morning
+                    </p>
+                    <p className="mt-2 font-serif text-lg font-bold text-primary">9:00 AM</p>
+                  </div>
+                  <div className="rounded-2xl border border-primary/10 p-4">
+                    <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+                      Evening
+                    </p>
+                    <p className="mt-2 font-serif text-lg font-bold text-primary">
+                      {sundayEveningMassPhase === "regular" ? "5:30 PM" : "4:30 PM"}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="px-5 py-6 sm:px-7">
+                <div className="space-y-3">
+                  <div className="flex items-start gap-4 rounded-2xl border border-primary/10 p-4">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent/20 text-primary">
+                      <Clock size={19} aria-hidden="true" />
+                    </span>
+                    <div>
+                      <p className="font-bold text-primary">Sunday Confession</p>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                        {sundayEveningMassPhase === "upcoming"
+                          ? "This weekend, Confession is at 8:00 AM and 4:30 PM. The 3:30 PM time begins December 13."
+                          : "Confession is available at 8:00 AM and 3:30 PM."}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-4 rounded-2xl border border-primary/10 p-4">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent/20 text-primary">
+                      <Check size={19} aria-hidden="true" />
+                    </span>
+                    <div>
+                      <p className="font-bold text-primary">Spanish Mass</p>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                        Sunday at 11:30 AM at St. Thérèse.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <div className="border-t border-primary/10 px-5 py-4 sm:px-7">
+              {scheduleUpdateStep === 1 && (
+                <label className="mb-4 flex cursor-pointer items-center gap-3 text-sm font-medium text-primary">
+                  <input
+                    type="checkbox"
+                    checked={dontShowScheduleUpdateAgain}
+                    onChange={event =>
+                      setDontShowScheduleUpdateAgain(event.target.checked)
+                    }
+                    className="size-4 rounded border-primary/30 accent-primary"
+                  />
+                  Don&apos;t show this again
+                </label>
+              )}
+              <div className="flex items-center justify-between gap-3">
+                {scheduleUpdateStep === 0 ? (
+                  <span />
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setScheduleUpdateStep(0)}
+                    className="inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-bold text-primary transition-colors hover:bg-secondary"
+                  >
+                    <ChevronLeft size={18} aria-hidden="true" />
+                    Back
+                  </button>
+                )}
+                {scheduleUpdateStep === 0 ? (
+                  <button
+                    type="button"
+                    onClick={() => setScheduleUpdateStep(1)}
+                    className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-white shadow-md transition-colors hover:bg-primary/90"
+                  >
+                    Next
+                    <ChevronRight size={18} aria-hidden="true" />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      dismissScheduleUpdate(dontShowScheduleUpdateAgain)
+                    }
+                    className="rounded-full bg-accent px-5 py-3 text-sm font-bold text-primary shadow-md transition-colors hover:bg-accent/90"
+                  >
+                    I got it!
+                  </button>
+                )}
+              </div>
+            </div>
+          </section>
         </div>
       )}
 

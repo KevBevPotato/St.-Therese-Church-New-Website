@@ -145,11 +145,12 @@ export default function Home() {
                 loop
                 muted
                 playsInline
+                preload="metadata"
                 poster={heroData.mobilePoster || heroData.poster}
                 className="absolute inset-0 h-full w-full md:hidden"
                 style={{ objectFit: mediaFit, objectPosition: heroData.mediaPosition }}
               >
-                <source src={heroData.mobileVideoUrl} />
+                <source src={heroData.mobileVideoUrl} type="video/mp4" />
               </video>
             ) : (
               <img
@@ -165,11 +166,15 @@ export default function Home() {
                 loop
                 muted
                 playsInline
+                preload="metadata"
                 poster={heroData.desktopPoster || heroData.poster}
                 className="absolute inset-0 hidden h-full w-full md:block"
                 style={{ objectFit: mediaFit, objectPosition: heroData.mediaPosition }}
               >
-                <source src={heroData.desktopVideoUrl || heroData.videoUrl} />
+                <source
+                  src={heroData.desktopVideoUrl || heroData.videoUrl}
+                  type="video/mp4"
+                />
               </video>
             ) : (
               <img
@@ -180,7 +185,13 @@ export default function Home() {
               />
             )}
 
-            <div className="absolute inset-0" style={overlayStyle} />
+            <div
+              className="absolute inset-0 md:hidden"
+              style={{
+                background: `linear-gradient(90deg, ${colorWithOpacity(heroData.overlayColor, Math.min(overlayStrength, 0.55))} 0%, ${colorWithOpacity(heroData.overlayColor, Math.min(overlayStrength * 0.45, 0.35))} 65%, ${colorWithOpacity(heroData.overlayColor, 0.12)} 100%)`,
+              }}
+            />
+            <div className="absolute inset-0 hidden md:block" style={overlayStyle} />
           </div>
 
           {/* Hero Content - Now 'relative' so it pushes the height of the parent */}
