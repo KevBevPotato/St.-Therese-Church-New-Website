@@ -1,5 +1,6 @@
 import { JWT } from "google-auth-library";
 import { GoogleSpreadsheet } from "google-spreadsheet";
+import { PARISH_COUNCIL_CANDIDATES } from "../shared/parish-council";
 
 type JsonObject = Record<string, unknown>;
 type HeaderMap = Record<string, string | string[] | undefined>;
@@ -130,6 +131,9 @@ const ALLOWED_FIELDS = new Set([
   "email",
   "phone",
   "notes",
+  "comments",
+  "voter_first_name",
+  "voter_last_name",
   "signup_mode",
   "signup_kind",
   "participant_name",
@@ -184,10 +188,13 @@ const ALLOWED_FIELDS = new Set([
   "website",
   "feedback_website",
   "page_url",
+  "candidate_1",
+  "candidate_2",
+  "candidate_3",
 ]);
 const FAITH_FORMATION_CHILD_FIELDS = new Set([
-  "first_name",
-  "last_name",
+  "voter_first_name",
+  "voter_last_name",
   "grade",
   "date_of_birth",
   "school",
@@ -308,7 +315,7 @@ function hasSameOrigin(request: ApiRequest): boolean {
   }
 }
 
-function validateBody(bodyValue: unknown): {
+export function validateBody(bodyValue: unknown): {
   body?: JsonObject;
   tab?: string;
   error?: string;
@@ -539,6 +546,28 @@ function validateBody(bodyValue: unknown): {
         return { error: "Please enter a valid email address." };
       }
       break;
+    case "parish_council_vote": {
+      required = [
+        "voter_first_name",
+        "voter_last_name",
+        "candidate_1",
+        "candidate_2",
+        "candidate_3",
+      ];
+      const candidates: string[] = [
+        getString(body, "candidate_1"),
+        getString(body, "candidate_2"),
+        getString(body, "candidate_3"),
+      ];
+      const allowedCandidates = new Set<string>(PARISH_COUNCIL_CANDIDATES);
+      if (
+        candidates.some(candidate => !allowedCandidates.has(candidate)) ||
+        new Set(candidates).size !== candidates.length
+      ) {
+        return { error: "Please select three different candidates." };
+      }
+      break;
+    }
     case "engagement": {
       const engagementType = getString(body, "engagement_type");
       const engagementId = getString(body, "engagement_id");
@@ -628,6 +657,9 @@ function validateBody(bodyValue: unknown): {
     case "feedback":
       tab = "Website Feedback";
       break;
+    case "parish_council_vote":
+      tab = "Parish Council Voting";
+      break;
   }
   return { body, tab };
 }
@@ -680,6 +712,7 @@ async function submitToGoogleSheet(
       faith_formation_registration: "Wednesday Family Faith Formation Registration",
       feedback: "Website Feedback",
       membership: "Parish Membership Registration",
+      parish_council_vote: "Parish Council Voting",
       pledge: "Parish Pledge",
       "supper-volunteer": "Wednesday Supper Volunteer",
       lector: "Lector Signup",

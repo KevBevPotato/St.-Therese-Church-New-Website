@@ -8,6 +8,7 @@ export async function submitForm(
     | "interest"
     | "faith_formation"
     | "faith_formation_registration"
+    | "parish_council_vote"
     | "feedback",
   payload: Record<string, unknown>,
   endpoint = "/api/submit"
