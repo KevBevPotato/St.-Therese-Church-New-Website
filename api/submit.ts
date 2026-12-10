@@ -912,19 +912,29 @@ async function submitToGoogleSheet(
     for (const trackingHeader of [POWERCHURCH_TRACKING_HEADER]) {
       const columnIndex = headers.indexOf(trackingHeader);
       if (columnIndex >= 0) {
-        await sheet.setDataValidation(
-          {
-            startRowIndex: rowNumber - 1,
-            endRowIndex: rowNumber,
-            startColumnIndex: columnIndex,
-            endColumnIndex: columnIndex + 1,
-          },
-          {
-            condition: { type: "BOOLEAN", values: [] },
-            strict: true,
-            showCustomUi: true,
-          }
-        );
+        try {
+          await sheet.setDataValidation(
+            {
+              startRowIndex: rowNumber - 1,
+              endRowIndex: rowNumber,
+              startColumnIndex: columnIndex,
+              endColumnIndex: columnIndex + 1,
+            },
+            {
+              condition: { type: "BOOLEAN", values: [] },
+              strict: true,
+              showCustomUi: true,
+            }
+          );
+        } catch (error) {
+          console.warn("Google Sheets checkbox formatting failed.", {
+            formType: type,
+            targetTab: sheet.title,
+            rowNumber,
+            reason:
+              error instanceof Error ? error.message : "unexpected_error",
+          });
+        }
       }
     }
   }
