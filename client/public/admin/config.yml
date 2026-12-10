@@ -1075,20 +1075,22 @@ collections:
               - {
                   label: "Start Date",
                   name: "startsOn",
-                  widget: "date",
+                  widget: "datetime",
                   format: "YYYY-MM-DD",
                   date_format: "YYYY-MM-DD",
                   time_format: false,
+                  picker_utc: false,
                   required: false,
                   hint: "Optional. The poster appears on this date and remains visible until its expiration date.",
                 }
               - {
                   label: "Expiration Date",
                   name: "expiresOn",
-                  widget: "date",
+                  widget: "datetime",
                   format: "YYYY-MM-DD",
                   date_format: "YYYY-MM-DD",
                   time_format: false,
+                  picker_utc: false,
                   required: false,
                   hint: "Required for Upcoming Parish Events. Leave blank only for a perpetual Recurring Parish Event. The poster remains available through this date.",
                 }
