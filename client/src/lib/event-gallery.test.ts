@@ -88,7 +88,7 @@ describe("event gallery", () => {
         "upcoming",
         new Date(2026, 11, 10)
       ).map(poster => poster.title)
-    ).toEqual(["Soonest", "Farther away"]);
+    ).toEqual(["Soonest", "Farther away", "Upcoming without expiration"]);
   });
 
   it("does not show posters before their start date", () => {

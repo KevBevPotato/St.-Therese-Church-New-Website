@@ -1029,7 +1029,7 @@ collections:
             name: "posters"
             widget: "event-gallery-posters"
             required: false
-            hint: "Choose multiple files to create one gallery entry per upload. Upcoming posters are sorted by expiration date, earliest first."
+            hint: "Choose multiple files to create one gallery entry per upload. Leave expiration dates blank for ongoing posters."
 
   - name: "resources"
     label: "Resource Page"

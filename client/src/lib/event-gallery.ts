@@ -44,7 +44,6 @@ function isValidPoster(poster: EventGalleryPoster): boolean {
     poster.title?.trim() &&
     poster.mediaUrl?.trim() &&
     (poster.category === "upcoming" || poster.category === "recurring") &&
-    (poster.category === "recurring" || Boolean(poster.expiresOn)) &&
     (!poster.startsOn || dateKey(poster.startsOn)) &&
     (!poster.expiresOn || dateKey(poster.expiresOn))
   );
