@@ -97,7 +97,7 @@ function PosterMedia({ poster }: { poster: EventGalleryPoster }) {
       <img
         src={poster.mediaUrl}
         alt={poster.title}
-        className="h-[clamp(150px,20vh,240px)] w-full object-contain"
+        className="h-[clamp(180px,24vh,300px)] w-full object-cover"
         loading="eager"
         decoding="async"
         onError={() => setFailed(true)}
@@ -184,15 +184,23 @@ function EventSlideshow({
         <div className="grid grid-cols-3 gap-0">{posters.map(posterLink)}</div>
       ) : (
         <Carousel
-          opts={{ align: "start", loop: posters.length > 3 }}
+          opts={{ align: "start", loop: posters.length > 4 }}
           className="w-full"
           aria-label={`${categoryLabels[category]} poster carousel`}
         >
-          <CarouselContent>
+          <CarouselContent
+            className={
+              posters.length <= 2
+                ? "justify-center"
+                : posters.length <= 4
+                  ? "md:justify-center"
+                  : ""
+            }
+          >
             {posters.map(poster => (
               <CarouselItem
                 key={`${poster.mediaUrl}-${poster.title}`}
-                className="basis-1/2 pl-0 md:basis-1/3"
+                className="basis-1/2 pl-0 md:basis-1/4"
               >
                 {posterLink(poster)}
               </CarouselItem>
