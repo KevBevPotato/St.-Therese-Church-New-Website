@@ -106,7 +106,6 @@
       if (files.length === 0) return;
 
       this.setState({ busy: true, error: "" });
-      const uploadedPosters = [];
 
       try {
         for (const file of files) {
@@ -119,16 +118,16 @@
             throw new Error(`"${file.name}" could not be uploaded.`);
           }
 
-          uploadedPosters.push({
+          const poster = {
             title: titleFromFile(file.name),
             mediaUrl,
             category: this.state.defaults.category,
             startsOn: this.state.defaults.startsOn || undefined,
             expiresOn: this.state.defaults.expiresOn || undefined,
-          });
-        }
+          };
 
-        this.updatePosters([...this.getPosters(), ...uploadedPosters]);
+          this.updatePosters([...this.getPosters(), poster]);
+        }
       } catch (error) {
         console.error("Uploading event gallery posters failed:", error);
         this.setState({
@@ -445,6 +444,17 @@
               },
             },
             "Choose multiple files. One editable gallery entry will be created for each file."
+          ),
+          h(
+            "p",
+            {
+              style: {
+                margin: 0,
+                color: "#53657a",
+                fontSize: "13px",
+              },
+            },
+            "Each uploaded file appears below as its own poster with separate title, category, start date, and expiration date fields."
           ),
           h(
             "div",
