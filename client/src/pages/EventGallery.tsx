@@ -108,15 +108,6 @@ function PosterMedia({ poster }: { poster: EventGalleryPoster }) {
   );
 }
 
-function formatDate(dateKey?: string): string | null {
-  if (!dateKey) return null;
-  return new Intl.DateTimeFormat("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  }).format(new Date(`${dateKey.slice(0, 10)}T00:00:00`));
-}
-
 function EventSlideshow({
   posters,
   category,
@@ -143,15 +134,6 @@ function EventSlideshow({
     setCurrentIndex(index => (index - 1 + posters.length) % posters.length);
   const showNext = () =>
     setCurrentIndex(index => (index + 1) % posters.length);
-  const startDate = formatDate(currentPoster.startsOn);
-  const expiration = formatDate(currentPoster.expiresOn);
-  const availabilityLabel =
-    category === "archived"
-      ? `Expired ${expiration}`
-      : expiration
-        ? `${startDate ? `Available ${startDate} through` : "Available through"} ${expiration}`
-        : "Recurring / perpetual";
-
   return (
     <div>
       <div className="relative overflow-hidden rounded-2xl border border-primary/12 bg-[#f2f0ea]">
@@ -183,9 +165,6 @@ function EventSlideshow({
 
       <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-accent">
-            {availabilityLabel}
-          </p>
           <h3 className="mt-1 font-serif text-2xl font-bold text-primary">
             {currentPoster.title}
           </h3>

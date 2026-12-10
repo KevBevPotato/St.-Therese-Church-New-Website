@@ -2,8 +2,7 @@
   "primaryLinks": [
     { "href": "/", "label": "Home" },
     { "href": "/about", "label": "About & Staff" },
-    { "href": "/bulletin", "label": "Bulletin" },
-    { "href": "/event-gallery", "label": "Event Gallery" }
+    { "href": "/bulletin", "label": "Bulletin" }
   ],
   "parishLifeLinks": [
     {
