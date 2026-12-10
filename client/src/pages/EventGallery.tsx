@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, ExternalLink, ImageIcon } from "lucide-react";
+import { ExternalLink, ImageIcon } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Card } from "@/components/ui/card";
@@ -9,6 +9,13 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 import eventGalleryDataRaw from "@/data/event_gallery.json";
 import {
   getArchivedEventGalleryPosters,
@@ -51,12 +58,11 @@ function PosterMedia({ poster }: { poster: EventGalleryPoster }) {
 
   if (failed) {
     return (
-      <div className="flex min-h-[340px] flex-col items-center justify-center gap-3 px-6 text-center">
+      <div className="flex h-[clamp(150px,20vh,240px)] flex-col items-center justify-center gap-2 px-3 text-center">
         <ImageIcon className="size-10 text-primary/35" aria-hidden="true" />
-        <p className="font-bold text-primary">Poster preview unavailable</p>
-        <p className="max-w-md text-sm text-muted-foreground">
-          The uploaded file could not be loaded. Open the full-size file or
-          replace it in the CMS.
+        <p className="font-bold text-primary">Preview unavailable</p>
+        <p className="max-w-md text-xs text-muted-foreground">
+          Open the full-size file or replace it in the CMS.
         </p>
         <a
           href={poster.mediaUrl}
@@ -76,7 +82,7 @@ function PosterMedia({ poster }: { poster: EventGalleryPoster }) {
       <iframe
         src={`${poster.mediaUrl}#view=FitH`}
         title={`${poster.title} poster`}
-        className="h-[70vh] min-h-[340px] w-full rounded-xl bg-white"
+        className="h-[clamp(150px,20vh,240px)] w-full rounded-xl bg-white"
         onError={() => setFailed(true)}
       />
     );
@@ -87,7 +93,7 @@ function PosterMedia({ poster }: { poster: EventGalleryPoster }) {
       <img
         src={poster.mediaUrl}
         alt={poster.title}
-        className="max-h-[70vh] w-full object-contain"
+        className="h-[clamp(150px,20vh,240px)] w-full object-contain"
         loading="eager"
         decoding="async"
         onError={() => setFailed(true)}
@@ -115,14 +121,7 @@ function EventSlideshow({
   posters: EventGalleryPoster[];
   category: EventGallerySection;
 }) {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const currentPoster = posters[currentIndex];
-
-  useEffect(() => {
-    setCurrentIndex(0);
-  }, [category, posters.length]);
-
-  if (!currentPoster) {
+  if (posters.length === 0) {
     return (
       <div className="rounded-2xl border border-dashed border-primary/20 bg-primary/[0.03] p-10 text-center text-muted-foreground">
         No posters are currently available in this category.
@@ -130,83 +129,52 @@ function EventSlideshow({
     );
   }
 
-  const showPrevious = () =>
-    setCurrentIndex(index => (index - 1 + posters.length) % posters.length);
-  const showNext = () =>
-    setCurrentIndex(index => (index + 1) % posters.length);
   return (
-    <div>
-      <div className="relative overflow-hidden rounded-2xl border border-primary/12 bg-[#f2f0ea]">
-        <div className="flex min-h-[340px] items-center justify-center p-3 sm:min-h-[520px] sm:p-6">
-          <PosterMedia poster={currentPoster} />
-        </div>
-
-        {posters.length > 1 && (
-          <>
-            <button
-              type="button"
-              onClick={showPrevious}
-              aria-label="Previous poster"
-              className="absolute left-3 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-white shadow-lg transition hover:bg-primary/90"
-            >
-              <ChevronLeft size={22} aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={showNext}
-              aria-label="Next poster"
-              className="absolute right-3 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-white shadow-lg transition hover:bg-primary/90"
-            >
-              <ChevronRight size={22} aria-hidden="true" />
-            </button>
-          </>
-        )}
-      </div>
-
-      <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <h3 className="mt-1 font-serif text-2xl font-bold text-primary">
-            {currentPoster.title}
-          </h3>
-          {currentPoster.description && (
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-              {currentPoster.description}
-            </p>
-          )}
-        </div>
-        <a
-          href={currentPoster.mediaUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-bold text-white shadow-md transition hover:bg-accent/90"
-        >
-          <ExternalLink size={16} aria-hidden="true" />
-          View full size
-        </a>
-      </div>
-
-      {posters.length > 1 && (
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-          {posters.map((poster, index) => (
-            <button
-              key={`${poster.mediaUrl}-${poster.title}`}
-              type="button"
-              onClick={() => setCurrentIndex(index)}
-              aria-label={`Show ${poster.title}`}
-              aria-current={index === currentIndex ? "true" : undefined}
-              className={`h-2.5 rounded-full transition-all ${
-                index === currentIndex
-                  ? "w-8 bg-accent"
-                  : "w-2.5 bg-primary/20 hover:bg-primary/40"
-              }`}
-            />
-          ))}
-          <span className="ml-2 text-xs font-semibold text-muted-foreground">
-            {currentIndex + 1} / {posters.length}
-          </span>
-        </div>
+    <Carousel
+      opts={{ align: "start", loop: posters.length > 3 }}
+      className="w-full"
+      aria-label={`${categoryLabels[category]} poster carousel`}
+    >
+      <CarouselContent className="-ml-3">
+        {posters.map(poster => (
+          <CarouselItem
+            key={`${poster.mediaUrl}-${poster.title}`}
+            className="basis-1/2 pl-3 md:basis-1/3"
+          >
+            <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-primary/12 bg-[#f2f0ea] shadow-sm">
+              <div className="flex h-[clamp(150px,20vh,240px)] items-center justify-center p-2">
+                <PosterMedia poster={poster} />
+              </div>
+              <div className="flex flex-1 flex-col gap-3 bg-white p-4">
+                <h3 className="font-serif text-lg font-bold leading-tight text-primary">
+                  {poster.title}
+                </h3>
+                {poster.description && (
+                  <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+                    {poster.description}
+                  </p>
+                )}
+                <a
+                  href={poster.mediaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-auto inline-flex items-center gap-2 text-sm font-bold text-accent hover:text-accent/80"
+                >
+                  <ExternalLink size={15} aria-hidden="true" />
+                  View full size
+                </a>
+              </div>
+            </article>
+          </CarouselItem>
+        ))}
+      </CarouselContent>
+      {posters.length > 2 && (
+        <>
+          <CarouselPrevious className="left-2 top-[clamp(75px,10vh,120px)] size-9 border-primary/20 bg-white/95 text-primary shadow-md hover:bg-white" />
+          <CarouselNext className="right-2 top-[clamp(75px,10vh,120px)] size-9 border-primary/20 bg-white/95 text-primary shadow-md hover:bg-white" />
+        </>
       )}
-    </div>
+    </Carousel>
   );
 }
 
