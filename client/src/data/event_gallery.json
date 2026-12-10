@@ -5,17 +5,80 @@
     {
       "title": "Advent Reconciliation",
       "mediaUrl": "/uploads/Advent%20Reconciliation.jpg",
-      "category": "upcoming"
+      "category": "upcoming",
+      "expiresOn": "2026-12-25",
+      "startsOn": "2026-12-01"
     },
     {
       "title": "Bingo And Burgers",
       "mediaUrl": "/uploads/Bingo%20and%20Burgers.png",
-      "category": "upcoming"
+      "category": "upcoming",
+      "startsOn": "2026-12-01",
+      "expiresOn": "2026-12-31"
     },
     {
       "title": "Christmas Bake Sale 2026",
       "mediaUrl": "/uploads/Christmas%20bake%20sale%202026.jpg",
-      "category": "upcoming"
+      "category": "upcoming",
+      "startsOn": "2026-12-01",
+      "expiresOn": "2026-12-14"
+    },
+    {
+      "title": "Christmas Carol 12 20 26",
+      "mediaUrl": "/uploads/Christmas%20carol%2012-20-26.jpg",
+      "category": "upcoming",
+      "startsOn": "2026-12-01",
+      "expiresOn": "2026-12-21"
+    },
+    {
+      "title": "Christmas Mass Times",
+      "mediaUrl": "/uploads/Christmas%20Mass%20Times.png",
+      "category": "upcoming",
+      "startsOn": "2026-12-01",
+      "expiresOn": "2026-12-26"
+    },
+    {
+      "title": "KC Bowling 1 9 27",
+      "mediaUrl": "/uploads/KC%20Bowling%201-9-27.jpg",
+      "category": "upcoming",
+      "startsOn": "2026-12-09",
+      "expiresOn": "2027-01-10"
+    },
+    {
+      "title": "KC BREAKFAST FLYER Dec 2026",
+      "mediaUrl": "/uploads/KC%20BREAKFAST%20FLYER%20dec%202026.jpg",
+      "category": "upcoming",
+      "startsOn": "2026-12-09",
+      "expiresOn": "2026-12-14"
+    },
+    {
+      "title": "Picture Directories",
+      "mediaUrl": "/uploads/Picture%20Directories.jpg",
+      "category": "recurring",
+      "startsOn": "2026-12-01"
+    },
+    {
+      "title": "Skating December 19 26",
+      "mediaUrl": "/uploads/Skating%20December%2019-26.jpg",
+      "category": "upcoming",
+      "startsOn": "2026-12-01",
+      "expiresOn": "2026-12-20"
+    },
+    {
+      "title": "Sodaltis Young Adult Events",
+      "mediaUrl": "/uploads/sodaltis%20young%20adult%20events.jpg",
+      "category": "recurring",
+      "startsOn": "2026-12-01"
+    },
+    {
+      "title": "What Is Formed Poster",
+      "mediaUrl": "/uploads/what%20is%20Formed%20Poster.jpeg",
+      "category": "recurring"
+    },
+    {
+      "title": "WSDCF",
+      "mediaUrl": "/uploads/WSDCF.jpg",
+      "category": "recurring"
     }
   ]
 }
