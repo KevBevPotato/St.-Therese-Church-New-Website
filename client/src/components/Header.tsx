@@ -719,15 +719,14 @@ export default function Header({
               </p>
               <p className="mt-0.5 flex flex-wrap items-center justify-center gap-x-1 break-words font-serif text-[clamp(0.48rem,2.2vw,0.875rem)] font-bold leading-tight sm:mt-1 sm:justify-start sm:text-sm lg:flex-nowrap lg:text-base">
                 <span>
-                  9:00 AM · {sundayEveningMassPhase === "temporary" ? "4:30 PM" : "5:30 PM"}
+                  9:00 AM · {sundayEveningMassPhase === "regular" ? "5:30 PM" : "4:30 PM"}
                 </span>
                 <span className="whitespace-nowrap font-sans text-[clamp(0.48rem,2vw,0.75rem)] sm:text-xs lg:text-sm">
                   | 11:30 AM (Spanish)
                 </span>
               </p>
               <p className="mt-1 hidden text-[10px] font-sans font-medium leading-tight opacity-80 lg:block">
-                Confession starts 8 AM,{" "}
-                {sundayEveningMassPhase === "upcoming" ? "4:30 PM" : "3:30 PM"}
+                Confession: 8 AM & 3:30–4:30 PM
               </p>
             </div>
             <div className="min-w-0 py-2 text-center sm:px-6 sm:py-3 sm:text-left">
@@ -808,7 +807,7 @@ export default function Header({
                     <div>
                       <p className="text-xs font-bold uppercase tracking-widest text-[#9b762f]">
                         {sundayEveningMassPhase === "upcoming"
-                          ? "Beginning December 13"
+                          ? "This Sunday, December 13"
                           : sundayEveningMassPhase === "temporary"
                             ? "Now through May 2"
                             : "Starting after May 2"}
@@ -816,7 +815,7 @@ export default function Header({
                       <p className="mt-2 font-serif text-xl font-bold text-primary">
                         {sundayEveningMassPhase === "regular"
                           ? "Sunday evening Mass returns to 5:30 PM"
-                          : "Sunday evening Mass moves to 4:30 PM"}
+                          : "Sunday evening Mass is 4:30 PM"}
                       </p>
                     </div>
                   </div>
@@ -850,8 +849,8 @@ export default function Header({
                       <p className="font-bold text-primary">Sunday Confession</p>
                       <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                         {sundayEveningMassPhase === "upcoming"
-                          ? "This weekend, Confession is at 8:00 AM and 4:30 PM. The 3:30 PM time begins December 13."
-                          : "Confession is available at 8:00 AM and 3:30 PM."}
+                          ? "This Sunday, Confession is available at 8:00 AM and from 3:30–4:30 PM."
+                          : "Confession is available at 8:00 AM and from 3:30–4:30 PM."}
                       </p>
                     </div>
                   </div>

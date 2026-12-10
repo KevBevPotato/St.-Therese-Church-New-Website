@@ -1,7 +1,8 @@
 (function () {
   const h = window.h;
   const sectionLabels = {
-    mass_times: "Mass Times",
+    mass_reconciliation_times: "Mass & Reconciliation",
+    adoration_times: "Adoration",
     announcements: "Announcements",
     new_parishioners: "New Parishioners",
     mass_intentions: "Mass Intentions",
