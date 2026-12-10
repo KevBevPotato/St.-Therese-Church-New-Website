@@ -292,6 +292,91 @@
   );
 
   window.CMS.registerPreviewTemplate(
+    "event_gallery_file",
+    Preview(data => {
+      const posters = (data.posters || []).filter(poster => !poster.isHidden);
+      return h(
+        "div",
+        { style: { display: "grid", gap: 16 } },
+        card(
+          data.title || "Parish Event Gallery",
+          h(
+            "p",
+            { style: { margin: 0, color: "#53657a" } },
+            data.description || "Event posters for parishioners."
+          )
+        ),
+        ...["upcoming", "recurring"].map(category => {
+          const categoryPosters = posters.filter(
+            poster => poster.category === category
+          );
+          const label =
+            category === "upcoming"
+              ? "Upcoming Parish Events"
+              : "Recurring Parish Events";
+          return card(
+            `${label} (${categoryPosters.length})`,
+            categoryPosters.length
+              ? h(
+                  "div",
+                  {
+                    style: {
+                      display: "grid",
+                      gridTemplateColumns:
+                        "repeat(auto-fit, minmax(190px, 1fr))",
+                      gap: 10,
+                    },
+                  },
+                  ...categoryPosters.map(poster =>
+                    card(
+                      poster.title || "Untitled poster",
+                      h(
+                        "div",
+                        null,
+                        h(
+                          "p",
+                          {
+                            style: {
+                              margin: "0 0 6px",
+                              color: "#8b6728",
+                              fontWeight: 700,
+                              fontSize: 12,
+                            },
+                          },
+                          poster.expiresOn
+                            ? `Through ${poster.expiresOn}`
+                            : "Perpetual"
+                        ),
+                        h(
+                          "p",
+                          {
+                            style: {
+                              margin: 0,
+                              color: "#53657a",
+                              overflowWrap: "anywhere",
+                            },
+                          },
+                          asText(poster.description, 160) ||
+                            poster.mediaUrl ||
+                            "No media selected"
+                        )
+                      ),
+                      { padding: 12, boxShadow: "none" }
+                    )
+                  )
+                )
+              : h(
+                  "p",
+                  { style: { margin: 0, color: "#64748b" } },
+                  "No posters in this category."
+                )
+          );
+        })
+      );
+    })
+  );
+
+  window.CMS.registerPreviewTemplate(
     "resources_file",
     Preview((data, getAsset) =>
       h(

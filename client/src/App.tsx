@@ -45,6 +45,7 @@ import AltarSociety from "./components/AltarSociety";
 import Sacraments from "./pages/Sacraments";
 import Resources from "./pages/Resources";
 import NewToStTherese from "./pages/NewToStTherese";
+import EventGallery from "./pages/EventGallery";
 
 const spriteFusionProxyBase = "/p/https/www.stthereserapidcity.org";
 
@@ -120,6 +121,7 @@ function Router() {
       <Route path={"/new-to-st-therese"} component={NewToStTherese} />
 
       <Route path={"/events"} component={UpcomingEventsCalendar} />
+      <Route path={"/event-gallery"} component={EventGallery} />
       <Route
         path="/events/wednesday-faith-formation"
         component={FaithFormation}

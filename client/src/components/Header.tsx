@@ -245,6 +245,12 @@ const searchablePages: SearchResult[] = [
     href: "/events",
     searchableText: "parish calendar events schedule",
   },
+  {
+    title: "Event Gallery",
+    type: "Page",
+    href: "/event-gallery",
+    searchableText: "event gallery posters flyers upcoming recurring parish events",
+  },
 ];
 
 const searchableSacraments: SearchResult[] = [
