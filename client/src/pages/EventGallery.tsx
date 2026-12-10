@@ -9,13 +9,16 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import eventGalleryData from "@/data/event_gallery.json";
+import eventGalleryDataRaw from "@/data/event_gallery.json";
 import {
   getArchivedEventGalleryPosters,
   getEventGalleryPosters,
   type EventGalleryCategory,
+  type EventGalleryData,
   type EventGalleryPoster,
 } from "@/lib/event-gallery";
+
+const eventGalleryData = eventGalleryDataRaw as EventGalleryData;
 
 type EventGallerySection = EventGalleryCategory | "archived";
 
