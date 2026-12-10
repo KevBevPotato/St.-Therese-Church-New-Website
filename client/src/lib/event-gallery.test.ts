@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  getArchivedEventGalleryPosters,
   getEventGalleryPosters,
   type EventGalleryPoster,
 } from "./event-gallery";
@@ -9,12 +10,14 @@ const posters: EventGalleryPoster[] = [
     title: "Farther away",
     mediaUrl: "/farther.jpg",
     category: "upcoming",
+    startsOn: "2026-12-01",
     expiresOn: "2026-12-31",
   },
   {
     title: "Soonest",
     mediaUrl: "/soonest.png",
     category: "upcoming",
+    startsOn: "2026-12-10",
     expiresOn: "2026-12-12",
   },
   {
@@ -27,6 +30,18 @@ const posters: EventGalleryPoster[] = [
     mediaUrl: "/series.jpg",
     category: "recurring",
     expiresOn: "2027-01-15",
+  },
+  {
+    title: "Completed event",
+    mediaUrl: "/completed.jpg",
+    category: "upcoming",
+    expiresOn: "2026-12-09",
+  },
+  {
+    title: "Completed recurring event",
+    mediaUrl: "/completed-series.jpg",
+    category: "recurring",
+    expiresOn: "2026-11-30",
   },
 ];
 
@@ -74,5 +89,32 @@ describe("event gallery", () => {
         new Date(2026, 11, 10)
       ).map(poster => poster.title)
     ).toEqual(["Soonest", "Farther away"]);
+  });
+
+  it("does not show posters before their start date", () => {
+    expect(
+      getEventGalleryPosters(
+        [
+          {
+            title: "Future",
+            mediaUrl: "/future.jpg",
+            category: "upcoming",
+            startsOn: "2026-12-11",
+            expiresOn: "2026-12-20",
+          },
+          ...posters,
+        ],
+        "upcoming",
+        new Date(2026, 11, 10)
+      ).map(poster => poster.title)
+    ).toEqual(["Soonest", "Farther away"]);
+  });
+
+  it("moves every expired poster into the archive, newest first", () => {
+    expect(
+      getArchivedEventGalleryPosters(posters, new Date(2026, 11, 10)).map(
+        poster => poster.title
+      )
+    ).toEqual(["Completed event", "Completed recurring event"]);
   });
 });

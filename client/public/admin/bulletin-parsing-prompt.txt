@@ -31,13 +31,15 @@ FILES AND FORMATS
 - Include every Mass and Reconciliation / Confession time for the bulletin date range.
 - Combine all Mass and Reconciliation services for each date into one bullet.
 - Sort date bullets chronologically from the first date through the final date.
-- Within each date bullet, list services in chronological time order.
+- Within each date bullet, always list every Mass first, then every Reconciliation / Confession.
+- Do not interleave Reconciliation between Mass entries, even when a Reconciliation time occurs earlier in the day.
+- Within the Mass group, list Masses in chronological time order. Within the Reconciliation group, list times in chronological time order.
 - Use `am`/`pm` in lowercase with a space before each abbreviation.
 - Separate services on the same date with a pipe (`|`).
 - Never add a separate Reconciliation bullet or a separate date bullet for the same date.
 - If a date has only a Mass or only Reconciliation, include only the service shown in the source.
 - Format:
-  - **Sat. Dec. 12th**: 9:00 am Mass | 8:00–9:00 am Reconciliation
+  - **Sat. Dec. 12th**: 9:00 am Mass | 8:00 am Reconciliation
   - **Sun. Dec. 13th**: 9:00 am Mass | 4:30 pm Mass | 8:00 am Reconciliation | 3:30–4:30 pm Reconciliation
 - Include location or special service details after the relevant service when stated in the source.
 - Include “By appointment” only when it appears in the source, preferably as its own item in the applicable date bullet.

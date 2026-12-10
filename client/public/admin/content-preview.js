@@ -28,6 +28,13 @@
     return text.length > limit ? `${text.slice(0, limit).trimEnd()}…` : text;
   }
 
+  function localDateKey(date) {
+    const year = String(date.getFullYear()).padStart(4, "0");
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  }
+
   function card(title, content, extraStyle = {}) {
     return h(
       "section",
@@ -306,14 +313,25 @@
             data.description || "Event posters for parishioners."
           )
         ),
-        ...["upcoming", "recurring"].map(category => {
+        ...["upcoming", "recurring", "archived"].map(category => {
+          const todayKey = localDateKey(new Date());
           const categoryPosters = posters.filter(
-            poster => poster.category === category
+            poster =>
+              category === "archived"
+                ? poster.expiresOn &&
+                  poster.expiresOn.slice(0, 10) < todayKey
+                : poster.category === category &&
+                  (!poster.startsOn ||
+                    poster.startsOn.slice(0, 10) <= todayKey) &&
+                  (!poster.expiresOn ||
+                    poster.expiresOn.slice(0, 10) >= todayKey)
           );
           const label =
             category === "upcoming"
               ? "Upcoming Parish Events"
-              : "Recurring Parish Events";
+              : category === "recurring"
+                ? "Recurring Parish Events"
+                : "Archived Parish Events";
           return card(
             `${label} (${categoryPosters.length})`,
             categoryPosters.length
@@ -343,8 +361,10 @@
                               fontSize: 12,
                             },
                           },
-                          poster.expiresOn
-                            ? `Through ${poster.expiresOn}`
+                          category === "archived"
+                            ? `Expired ${poster.expiresOn}`
+                            : poster.expiresOn
+                              ? `${poster.startsOn ? `From ${poster.startsOn} · ` : ""}Through ${poster.expiresOn}`
                             : "Perpetual"
                         ),
                         h(

@@ -1032,7 +1032,7 @@ collections:
             collapsed: true
             minimize_collapsed: true
             summary: "{{fields.title}} ({{fields.category}})"
-            hint: "Upcoming posters are sorted by expiration date, earliest first. Recurring posters can be perpetual or have a limited run."
+            hint: "Upcoming posters are sorted by expiration date, earliest first. Posters with expired dates move automatically to Archived Parish Events."
             fields:
               - {
                   label: "Hide this poster",
@@ -1071,6 +1071,16 @@ collections:
                     ],
                   default: "upcoming",
                   required: true,
+                }
+              - {
+                  label: "Start Date",
+                  name: "startsOn",
+                  widget: "date",
+                  format: "YYYY-MM-DD",
+                  date_format: "YYYY-MM-DD",
+                  time_format: false,
+                  required: false,
+                  hint: "Optional. The poster appears on this date and remains visible until its expiration date.",
                 }
               - {
                   label: "Expiration Date",
@@ -2494,13 +2504,6 @@ collections:
         label: "AI Prompts and Upload Instructions"
         name: "bulletin_tools_file"
         fields:
-          - {
-              label: "Bulletin AI Parsing Prompt",
-              name: "parsingPrompt",
-              widget: "text",
-              required: true,
-              hint: "Copy this prompt into your AI tool when converting a bulletin into CMS sections.",
-            }
           - {
               label: "Calendar AI Parsing Prompt",
               name: "calendarParsingPrompt",

@@ -4,6 +4,7 @@ export type EventGalleryPoster = {
   title: string;
   mediaUrl: string;
   category: EventGalleryCategory;
+  startsOn?: string;
   expiresOn?: string;
   description?: string;
   isHidden?: boolean;
@@ -22,16 +23,20 @@ function localDateKey(date: Date): string {
   return `${year}-${month}-${day}`;
 }
 
-function isValidDate(value: string): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+function dateKey(value: string): string | null {
+  const match = value.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!match) return null;
 
-  const [year, month, day] = value.split("-").map(Number);
+  const [, yearString, monthString, dayString] = match;
+  const year = Number(yearString);
+  const month = Number(monthString);
+  const day = Number(dayString);
   const date = new Date(year, month - 1, day);
-  return (
+  const isValid =
     date.getFullYear() === year &&
     date.getMonth() === month - 1 &&
-    date.getDate() === day
-  );
+    date.getDate() === day;
+  return isValid ? `${yearString}-${monthString}-${dayString}` : null;
 }
 
 function isValidPoster(poster: EventGalleryPoster): boolean {
@@ -40,7 +45,8 @@ function isValidPoster(poster: EventGalleryPoster): boolean {
     poster.mediaUrl?.trim() &&
     (poster.category === "upcoming" || poster.category === "recurring") &&
     (poster.category === "recurring" || Boolean(poster.expiresOn)) &&
-    (!poster.expiresOn || isValidDate(poster.expiresOn))
+    (!poster.startsOn || dateKey(poster.startsOn)) &&
+    (!poster.expiresOn || dateKey(poster.expiresOn))
   );
 }
 
@@ -48,7 +54,14 @@ function expirySort(first: EventGalleryPoster, second: EventGalleryPoster): numb
   if (!first.expiresOn && !second.expiresOn) return 0;
   if (!first.expiresOn) return 1;
   if (!second.expiresOn) return -1;
-  return first.expiresOn.localeCompare(second.expiresOn);
+  return dateKey(first.expiresOn)!.localeCompare(dateKey(second.expiresOn)!);
+}
+
+function archivedSort(
+  first: EventGalleryPoster,
+  second: EventGalleryPoster
+): number {
+  return dateKey(second.expiresOn!)!.localeCompare(dateKey(first.expiresOn!)!);
 }
 
 export function getEventGalleryPosters(
@@ -62,6 +75,21 @@ export function getEventGalleryPosters(
     .filter(poster => !poster.isHidden)
     .filter(isValidPoster)
     .filter(poster => poster.category === category)
-    .filter(poster => !poster.expiresOn || poster.expiresOn >= todayKey)
+    .filter(poster => !poster.startsOn || dateKey(poster.startsOn)! <= todayKey)
+    .filter(poster => !poster.expiresOn || dateKey(poster.expiresOn)! >= todayKey)
     .sort(expirySort);
+}
+
+export function getArchivedEventGalleryPosters(
+  posters: readonly EventGalleryPoster[] | undefined,
+  today = new Date()
+): EventGalleryPoster[] {
+  const todayKey = localDateKey(today);
+
+  return (posters ?? [])
+    .filter(poster => !poster.isHidden)
+    .filter(isValidPoster)
+    .filter(poster => Boolean(poster.expiresOn))
+    .filter(poster => dateKey(poster.expiresOn!)! < todayKey)
+    .sort(archivedSort);
 }

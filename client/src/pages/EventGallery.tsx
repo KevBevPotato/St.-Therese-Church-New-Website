@@ -11,14 +11,18 @@ import {
 } from "@/components/ui/accordion";
 import eventGalleryData from "@/data/event_gallery.json";
 import {
+  getArchivedEventGalleryPosters,
   getEventGalleryPosters,
   type EventGalleryCategory,
   type EventGalleryPoster,
 } from "@/lib/event-gallery";
 
-const categoryLabels: Record<EventGalleryCategory, string> = {
+type EventGallerySection = EventGalleryCategory | "archived";
+
+const categoryLabels: Record<EventGallerySection, string> = {
   upcoming: "Upcoming Parish Events",
   recurring: "Recurring Parish Events",
+  archived: "Archived Parish Events",
 };
 
 function mediaExtension(mediaUrl: string): string {
@@ -35,13 +39,13 @@ function isImage(mediaUrl: string): boolean {
   );
 }
 
-function formatExpiration(expiresOn?: string): string | null {
-  if (!expiresOn) return null;
+function formatDate(dateKey?: string): string | null {
+  if (!dateKey) return null;
   return new Intl.DateTimeFormat("en-US", {
     month: "long",
     day: "numeric",
     year: "numeric",
-  }).format(new Date(`${expiresOn}T00:00:00`));
+  }).format(new Date(`${dateKey.slice(0, 10)}T00:00:00`));
 }
 
 function EventSlideshow({
@@ -49,7 +53,7 @@ function EventSlideshow({
   category,
 }: {
   posters: EventGalleryPoster[];
-  category: EventGalleryCategory;
+  category: EventGallerySection;
 }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const currentPoster = posters[currentIndex];
@@ -70,7 +74,14 @@ function EventSlideshow({
     setCurrentIndex(index => (index - 1 + posters.length) % posters.length);
   const showNext = () =>
     setCurrentIndex(index => (index + 1) % posters.length);
-  const expiration = formatExpiration(currentPoster.expiresOn);
+  const startDate = formatDate(currentPoster.startsOn);
+  const expiration = formatDate(currentPoster.expiresOn);
+  const availabilityLabel =
+    category === "archived"
+      ? `Expired ${expiration}`
+      : expiration
+        ? `${startDate ? `Available ${startDate} through` : "Available through"} ${expiration}`
+        : "Recurring / perpetual";
 
   return (
     <div>
@@ -126,9 +137,7 @@ function EventSlideshow({
       <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-accent">
-            {expiration
-              ? `Available through ${expiration}`
-              : "Recurring / perpetual"}
+            {availabilityLabel}
           </p>
           <h3 className="mt-1 font-serif text-2xl font-bold text-primary">
             {currentPoster.title}
@@ -184,6 +193,9 @@ export default function EventGallery() {
     eventGalleryData.posters,
     "recurring"
   );
+  const archivedPosters = getArchivedEventGalleryPosters(
+    eventGalleryData.posters
+  );
 
   return (
     <div className="min-h-screen flex flex-col bg-[#fbfaf6]">
@@ -214,6 +226,7 @@ export default function EventGallery() {
               [
                 ["upcoming", upcomingPosters],
                 ["recurring", recurringPosters],
+                ["archived", archivedPosters],
               ] as const
             ).map(([category, posters]) => (
               <AccordionItem
