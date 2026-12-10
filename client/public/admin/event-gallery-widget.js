@@ -371,7 +371,7 @@
                 cursor: "pointer",
               },
             },
-            "Replace file",
+            poster.mediaUrl ? "Replace file" : "Upload file",
             h("input", {
               type: "file",
               accept: "image/*,.pdf",
