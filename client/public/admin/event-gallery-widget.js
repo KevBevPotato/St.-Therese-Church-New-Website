@@ -16,9 +16,25 @@
   }
 
   function publicMediaPath(mediaFile) {
+    if (typeof mediaFile === "string") {
+      return mediaFile.startsWith("/") ? mediaFile : `/uploads/${mediaFile}`;
+    }
     const path = mediaFile?.path || mediaFile?.file?.path;
     if (!path) return "";
     return path.startsWith("/") ? path : `/uploads/${path}`;
+  }
+
+  async function existingMediaUrl(file) {
+    const url = `/uploads/${encodeURIComponent(file.name)}`;
+    try {
+      const response = await fetch(url, {
+        method: "HEAD",
+        cache: "no-store",
+      });
+      return response.ok ? url : "";
+    } catch {
+      return "";
+    }
   }
 
   function fieldStyle(extra = {}) {
@@ -106,16 +122,22 @@
       if (files.length === 0) return;
 
       this.setState({ busy: true, error: "" });
+      const failures = [];
 
-      try {
-        for (const file of files) {
-          const result = await this.props.onPersistMedia(file, {
-            field: this.props.field,
-            privateUpload: this.props.field.get("private"),
-          });
-          const mediaUrl = publicMediaPath(result?.payload?.file || result?.payload);
+      for (const file of files) {
+        try {
+          let mediaUrl = await existingMediaUrl(file);
           if (!mediaUrl) {
-            throw new Error(`"${file.name}" could not be uploaded.`);
+            const result = await this.props.onPersistMedia(file, {
+              field: this.props.field,
+              privateUpload: this.props.field.get("private"),
+            });
+            mediaUrl = publicMediaPath(
+              result?.payload?.file || result?.payload
+            );
+          }
+          if (!mediaUrl) {
+            throw new Error(`"${file.name}" could not be added.`);
           }
 
           const poster = {
@@ -127,18 +149,19 @@
           };
 
           this.updatePosters([...this.getPosters(), poster]);
+        } catch (error) {
+          console.error(`Adding "${file.name}" to the event gallery failed:`, error);
+          failures.push(file.name);
         }
-      } catch (error) {
-        console.error("Uploading event gallery posters failed:", error);
-        this.setState({
-          error:
-            error instanceof Error
-              ? error.message
-              : "The posters could not be uploaded.",
-        });
-      } finally {
-        this.setState({ busy: false });
       }
+
+      this.setState({
+        busy: false,
+        error:
+          failures.length > 0
+            ? `${failures.join(", ")} could not be added.`
+            : "",
+      });
     },
 
     async replaceMedia(index, event) {
@@ -548,6 +571,7 @@
               type: "file",
               multiple: true,
               accept: "image/*,.pdf",
+              "data-event-gallery-multi": "true",
               disabled: this.state.busy,
               style: { display: "none" },
               onChange: event => this.uploadPosters(event),
