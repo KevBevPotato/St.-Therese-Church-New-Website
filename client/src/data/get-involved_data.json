@@ -1,0 +1,499 @@
+{
+  "settings": {
+    "pageTitle": "Get Involved",
+    "parishLifePages": {
+      "getInvolvedAccordion": {
+        "faithFormation": "Our Wednesday Family Faith Formation program helps children and families grow in the Catholic faith. Share your interest in serving as a catechist or helper, or request information about registering a participant.",
+        "youthFundraisers": "Explore youth ministry events and fundraising opportunities.",
+        "connectGroups": "Connect Groups are small communities where parishioners gather for prayer, fellowship, and faith-filled conversation. They help us grow in friendship, support one another, and bring the Gospel into everyday life.",
+        "sacraments": "Learn about the sacraments and prepare to receive them.",
+        "needHelp": "Share a little about the help you are looking for. Parish staff will follow up with you.",
+        "contribute": "Share your time and gifts with the parish community through these opportunities."
+      },
+      "navigation": {
+        "organizations": "Join an Organization",
+        "catholicDaughters": "Catholic Daughters",
+        "musicMinistry": "Music Ministry",
+        "resources": "Resources",
+        "knightsOfColumbus": "Knights of Columbus",
+        "liturgy": "Liturgy",
+        "stVincentDePaul": "St. Vincent de Paul",
+        "contribute": "Contribute towards a Project",
+        "lector": "Lector",
+        "altarSociety": "Altar Society",
+        "faithFormation": "Wednesday Family Faith Formation",
+        "sacraments": "Sacraments",
+        "needHelp": "Need Help",
+        "usher": "Usher",
+        "altarServer": "Altar Server",
+        "connectGroups": "Connect Groups"
+      },
+      "liturgy": {
+        "title": "Help with the Liturgy!",
+        "introduction": "Help our parish celebrate the Mass through one of these liturgical ministries. Learn more about each role and sign up to serve.",
+        "signUpButton": "Sign Up to Help",
+        "suggestionButton": "Suggestion",
+        "referralButton": "Refer",
+        "learnMoreButton": "Learn More"
+      },
+      "massPage": {
+        "eyebrow": "Sacramental Life",
+        "title": "The Holy Mass",
+        "introduction": "At every Mass, we gather as a parish family to worship God and receive Jesus Christ in the Eucharist. Whether you are a longtime parishioner or visiting for the first time, you are welcome.",
+        "heroImage": "/uploads/mystical-lamb.jpg",
+        "aboutTitle": "A Sacred Encounter",
+        "about": "The Mass is the source and summit of Christian life. In the Liturgy of the Word, we listen to Scripture and pray together. In the Liturgy of the Eucharist, we give thanks and receive Christ in Holy Communion.\n\nA good way to describe the Mass is to say that it is Holy Thursday, Good Friday and Easter Sunday made sacramentally present today in ritual.\nIt is not merely a meal which reminds us of the Last Supper, or a Passion\nplay which helps recall Good Friday, or a Sunrise Service which celebrates\nthe Lord’s Resurrection. \n\nThe Mass is, therefore, our opportunity as\nCatholics to praise and thank God for the gift of our salvation in Christ\nJesus. In short, the Mass is one way in which we share in the Paschal\nMystery (the Passion, Death and Resurrection) of Christ.\n\nThe basic “shape” of the ritual of the Mass can be described as a meal.\nThis is not to say it is “just another meal” or that we are ignoring the\nMass as sacrifice. Not at all. When friends gather for a meal,\nthey sit and talk. Eventually they move to the table, say grace, pass the\nfood and eat and drink, and finally take their leave and go home. On our\nwalk through the Mass, we will follow this same map: we will see ritual acts\nof 1) gathering, 2) storytelling, 3) meal sharing, and 4) commissioning. ",
+        "resourcesTitle": "Explore the Mass",
+        "resources": [
+          {
+            "title": "Prayer Before and After Mass",
+            "description": "Prayers to help you prepare for Mass and give thanks afterward.",
+            "document": "/uploads/prayer-before-and-after-mass-2026.pdf"
+          },
+          {
+            "title": "Explanation Guide to the Mass",
+            "description": "An overview of the parts of the Mass and their meaning.",
+            "document": "/uploads/explanation-guide-to-the-mass.pdf"
+          },
+          {
+            "title": "Concise Order of the Mass",
+            "description": "A brief reference to the order of the Mass.",
+            "document": "/uploads/concise-order-of-the-mass.pdf"
+          },
+          {
+            "title": "Longer Form Order of the Mass",
+            "description": "A fuller guide to the order and prayers of the Mass.",
+            "document": "/uploads/longer-form-order-of-the-mass.pdf"
+          },
+          {
+            "title": "Devotions Before and After Holy Communion",
+            "description": "Prayers for time before and after receiving Holy Communion.",
+            "document": "/uploads/devotions-before-and-after-holy-communion.pdf"
+          },
+          {
+            "title": "Stay with Me Prayer after Communion - Padre Pio",
+            "document": "/uploads/stay-with-me.pdf"
+          }
+        ]
+      },
+      "rosaryPage": {
+        "eyebrow": "Sacramental Life",
+        "title": "The Daily Rosary.",
+        "introduction": "Every weekday morning at **7:00 AM** in the Main Sanctuary, our parish family gathers to pray the rosary together before the day begins. All are welcome — join us for the full rosary, a single decade, or simply to sit in prayer.",
+        "heroImage": "/landingpagephotos/Rosary.png",
+        "resourcesTitle": "Scriptural Rosary Guides",
+        "resourcesIntroduction": "Pray with Scripture through the mysteries of the rosary. Download a guide for each Gospel.",
+        "resources": [
+          {
+            "title": "Scriptural Rosary - All Gospels",
+            "description": "",
+            "document": "/uploads/scriptural-rosary-all-gospels.pdf"
+          },
+          {
+            "title": "Scriptural Rosary — Matthew",
+            "description": "A Scripture-guided rosary using passages from the Gospel of Matthew.",
+            "document": "/uploads/scriptural-rosary-matthew.pdf"
+          },
+          {
+            "title": "Scriptural Rosary — Mark",
+            "description": "A Scripture-guided rosary using passages from the Gospel of Mark.",
+            "document": "/uploads/scriptural-rosary-mark.pdf"
+          },
+          {
+            "title": "Scriptural Rosary — Luke",
+            "description": "A Scripture-guided rosary using passages from the Gospel of Luke.",
+            "document": "/uploads/scriptural-rosary-luke.pdf"
+          },
+          {
+            "title": "Scriptural Rosary — John",
+            "description": "A Scripture-guided rosary using passages from the Gospel of John.",
+            "document": "/uploads/scriptural-rosary-john.pdf"
+          }
+        ]
+      },
+      "needHelp": {
+        "title": "Need Help",
+        "introduction": "Share a little about the help you are looking for. Parish staff will follow up with you.",
+        "requestButton": "Request Help"
+      },
+      "contribute": {
+        "title": "Contribute towards a Project",
+        "introduction": "Share your time and gifts with the parish community through these opportunities.",
+        "opportunities": [
+          {
+            "id": "wednesday-supper",
+            "title": "Wednesday Night Supper Signup",
+            "description": "Help with grocery pickup, food preparation, serving, or cleanup for Wednesday Night Supper.",
+            "button": "Sign Up",
+            "action": "wednesday_supper_signup",
+            "url": ""
+          },
+          {
+            "id": "lead-connect-group",
+            "title": "Lead a Connect Group",
+            "description": "Let parish staff know you are interested in helping lead a Connect Group.",
+            "button": "Share Your Interest",
+            "action": "lead_connect_group",
+            "url": ""
+          }
+        ]
+      },
+      "adorationConfessionPage": {
+        "eyebrow": "Sacramental Life",
+        "title": "Adoration & Confession",
+        "introduction": "Spend time in prayer before the Blessed Sacrament and encounter God's mercy in the Sacrament of Reconciliation.",
+        "heroImage": "/uploads/adorationpicture.webp",
+        "heroImageAlt": "Adoration before the Blessed Sacrament",
+        "resourcesTitle": "Guides for Prayer and Reconciliation",
+        "resourcesIntroduction": "Resources to help you prepare for confession and spend time in prayer during adoration.",
+        "resources": [
+          {
+            "title": "Examination of Conscience",
+            "description": "A guide to prayerfully preparing for the Sacrament of Reconciliation.",
+            "document": "/uploads/a-detailed-catholic-examination-of-conscience-2nd-ed.pdf"
+          },
+          {
+            "title": "15 Minutes Before the Blessed Sacrament",
+            "description": "A guide to spending time in prayer before the Blessed Sacrament.",
+            "document": "/uploads/fifteen-minutes-in-the-company-of-jesus-2026.pdf"
+          }
+        ]
+      }
+    },
+    "contactName": "Parish Office",
+    "contactPhone": "(605) 342-1556",
+    "serveHeading": "How Would You Like to Serve",
+    "interestHeading": "By Interest",
+    "tags": [
+      "Liturgy",
+      "Parish Events",
+      "Parish Organizations",
+      "Diocesan"
+    ],
+    "introduction": "Discover ways to serve, connect, and support our parish community.",
+    "categories": [
+      {
+        "id": "all",
+        "label": "All Ways"
+      },
+      {
+        "id": "sponsor",
+        "label": "Sponsor"
+      },
+      {
+        "id": "help",
+        "label": "Help"
+      },
+      {
+        "id": "join",
+        "label": "Join"
+      },
+      {
+        "id": "request",
+        "label": "Request"
+      }
+    ],
+    "contactEmail": "connie.heeren@strcstaff.org"
+  },
+  "opportunities": [
+    {
+      "signUpLinks": [],
+      "goalAmount": 2500,
+      "contactName": "Kelly Whartman",
+      "contactPhone": "(605) 867-5309",
+      "date": "Ongoing Project",
+      "constructionItems": [
+        {
+          "category": "2x4 Lumber & Construction Screws",
+          "items": [
+            {
+              "name": "2x4 Lumber & Construction Screws",
+              "cost": "$79.30"
+            }
+          ],
+          "subtotal": "$79.30"
+        },
+        {
+          "category": "Sheetrock & Drywall Screws",
+          "items": [
+            {
+              "name": "Sheetrock & Drywall Screws",
+              "cost": "$131.50"
+            }
+          ],
+          "subtotal": "$131.50"
+        },
+        {
+          "category": "Mudding, Tape & Sanding Supplies",
+          "items": [
+            {
+              "name": "Mudding, Tape & Sanding Supplies",
+              "cost": "$31.50"
+            }
+          ],
+          "subtotal": "$31.50"
+        }
+      ],
+      "currentAmount": 1200,
+      "constructionTotal": "~$242.30",
+      "organization": "Parish Council",
+      "title": "Nursery",
+      "tags": [
+        "Liturgy",
+        "Parish Events"
+      ],
+      "id": "nursery",
+      "categories": [
+        "sponsor",
+        "help",
+        "join"
+      ],
+      "description": "We are looking to update the old side chapel into a nursery while retaining a space for mothers during Mass. Donations and volunteers are welcome."
+    },
+    {
+      "signUpLinks": [],
+      "contactName": "Parish Office",
+      "contactPhone": "(605) 867-5309",
+      "date": "Ongoing Ministry",
+      "organization": "Liturgy Ministry",
+      "title": "Lector Sign-up",
+      "tags": [
+        "Liturgy"
+      ],
+      "id": "lector",
+      "categories": [
+        "help"
+      ],
+      "description": "Proclaim the Scriptures and lead the Prayers of the Faithful during Mass. Training and scheduling support are provided for new lectors."
+    },
+    {
+      "signUpLinks": [],
+      "contactName": "Parish Office",
+      "contactPhone": "(605) 867-5309",
+      "date": "Ongoing Ministry",
+      "organization": "Liturgy Ministry",
+      "title": "Usher Sign-up",
+      "tags": [
+        "Liturgy"
+      ],
+      "id": "usher",
+      "categories": [
+        "help"
+      ],
+      "description": "Ushers welcome parishioners, help people find seats in the pews—especially when the church is full—and assist with passing the offertory basket during Mass."
+    },
+    {
+      "signUpLinks": [],
+      "contactName": "Parish Office",
+      "contactPhone": "(605) 867-5309",
+      "date": "Ongoing Ministry",
+      "organization": "Liturgy Ministry",
+      "title": "Altar Server Sign-up",
+      "tags": [
+        "Liturgy"
+      ],
+      "id": "altar-server",
+      "categories": [
+        "help"
+      ],
+      "description": "Serve at the altar during Mass. Altar servers assist the priest with liturgical functions such as carrying the Book of the Gospels, presenting the chalice, and other sacred items. Training is provided for all new servers, and adults and children (typically 4th grade and up) are both welcome."
+    },
+    {
+      "signUpLinks": [],
+      "contactName": "Parish Office",
+      "contactPhone": "(605) 867-5309",
+      "date": "Ongoing Ministry",
+      "organization": "Liturgy & Music Ministry",
+      "title": "Music Ministry Sign-up",
+      "tags": [
+        "Liturgy"
+      ],
+      "id": "music",
+      "categories": [
+        "help"
+      ],
+      "description": "Help lead the parish in sung prayer. We welcome people interested in joining the choir, serving as an instrumentalist, or becoming a cantor."
+    },
+    {
+      "customPage": "supper-week",
+      "signUpLinks": [],
+      "contactName": "Parish Office",
+      "contactPhone": "(605) 867-5309",
+      "date": "Sept. 2, 2026 – May 19, 2027",
+      "landingPageTitle": "Wednesday Night Supper",
+      "organization": "Parish Hospitality",
+      "landingPageDescription": "Every Wednesday during the school year, our parish family gathers for supper from 5:30-6:00 PM before Wednesday Family Faith Formation classes. Sponsor a week for $200, or sign up to help with grocery pick-up, food prep, serving, or cleanup.",
+      "title": "Wednesday Night Supper",
+      "tags": [
+        "Parish Events"
+      ],
+      "id": "supper-week",
+      "categories": [
+        "sponsor",
+        "help"
+      ],
+      "description": "Sponsor a Wednesday supper for $200 per week, or sign up to help with grocery pick-up, food prep, serving, or cleanup. Every Wednesday during the school year."
+    },
+    {
+      "signUpLinks": [],
+      "contactName": "Jane Doe",
+      "contactPhone": "(605) 867-5309",
+      "date": "Starts Sept. 2026",
+      "organization": "Wednesday Family Faith Formation",
+      "title": "Youth Ministry Mentors",
+      "tags": [
+        "Parish Organizations"
+      ],
+      "id": "youth-ministry-mentors",
+      "categories": [
+        "help"
+      ],
+      "description": "Guide high school students in their faith journey as a small-group leader."
+    },
+    {
+      "signUpLinks": [],
+      "contactName": "Parish Office",
+      "contactPhone": "(605) 342-1556",
+      "contactEmail": "office@sttherese.org",
+      "date": "Details to come",
+      "location": "Location to be announced",
+      "landingPageTitle": "Damascus Camp",
+      "organization": "Youth Ministry",
+      "landingPageDescription": "Details, including location, camp dates, registration information, and fundraising resources, will be added here.",
+      "title": "Damascus Camp",
+      "tags": [
+        "Parish Events",
+        "Parish Organizations"
+      ],
+      "id": "damascus-camp",
+      "categories": [
+        "join",
+        "sponsor"
+      ],
+      "description": "Learn about Damascus Camp, upcoming youth ministry events, and fundraising opportunities. More details will be added soon."
+    },
+    {
+      "customPage": "connect-groups",
+      "signUpLinks": [],
+      "contactName": "Parish Office",
+      "contactPhone": "(605) 867-5309",
+      "date": "Year-round small groups",
+      "organization": "Parish Life",
+      "title": "Connect Groups",
+      "tags": [
+        "Parish Organizations"
+      ],
+      "id": "connect-groups",
+      "categories": [
+        "join"
+      ],
+      "contactEmail": "office@sttherese.org",
+      "description": "Join a small group for prayer, fellowship, and Gospel-centered discussion."
+    },
+    {
+      "signUpLinks": [],
+      "contactName": "Parish Office",
+      "contactPhone": "(605) 342-1556",
+      "date": "Wednesdays during the school year",
+      "landingPageTitle": "Wednesday Family Faith Formation",
+      "organization": "Wednesday Family Faith Formation",
+      "landingPageDescription": "Our Wednesday Family Faith Formation program helps children and families grow in the Catholic faith. Share your interest in serving as a catechist or helper, or request information about registering a participant.",
+      "title": "Wednesday Family Faith Formation",
+      "tags": [
+        "Parish Organizations"
+      ],
+      "id": "wednesday-faith-formation",
+      "categories": [
+        "help",
+        "join"
+      ],
+      "description": "Help form the faith of our parish children as a catechist or classroom helper, or register a participant for Wednesday Family Faith Formation."
+    },
+    {
+      "signUpLinks": [],
+      "expired": true,
+      "contactName": "John Doe",
+      "contactPhone": "(605) 867-5309",
+      "date": "August 23, 2026",
+      "organization": "Knights of Columbus",
+      "title": "Annual Parish Picnic",
+      "tags": [
+        "Parish Events"
+      ],
+      "id": "annual-parish-picnic",
+      "categories": [
+        "help"
+      ],
+      "description": "Help host our largest community event of the year."
+    },
+    {
+      "signUpLinks": [],
+      "contactName": "Jane Doe",
+      "contactPhone": "(605) 867-5309",
+      "date": "Every 1st Sunday",
+      "organization": "St. Vincent de Paul",
+      "title": "St. Vincent de Paul Food Drive",
+      "tags": [
+        "Parish Organizations"
+      ],
+      "id": "st-vincent-de-paul-food-drive",
+      "categories": [
+        "join"
+      ],
+      "description": "Help sort and distribute food donations to local families in need."
+    },
+    {
+      "customPage": "altar-society",
+      "signUpLinks": [],
+      "contactName": "President",
+      "contactPhone": "(605) 867-5309",
+      "date": "Quarterly",
+      "organization": "Altar Society",
+      "title": "Altar Society",
+      "tags": [
+        "Parish Organizations"
+      ],
+      "id": "altar-society",
+      "categories": [
+        "join"
+      ],
+      "description": "The women of the parish care for the sacred linens, altar vessels, flowers, and decorations of our church. A beautiful way to serve the Lord through care of His house.",
+      "orgIcon": "flower"
+    },
+    {
+      "customPage": "knights-of-columbus",
+      "signUpLinks": [],
+      "contactName": "Grand Knight: Doug Keyser",
+      "contactPhone": "",
+      "date": "2nd Monday of each Month",
+      "organization": "Knights of Columbus",
+      "title": "Knights of Columbus",
+      "tags": [
+        "Parish Organizations",
+        "Diocesan"
+      ],
+      "id": "knights-of-columbus",
+      "categories": [
+        "join"
+      ],
+      "description": "The Knights of Columbus is the world's largest Catholic fraternal service organization. Our local council serves Saint Thérèse parish through charitable works, Wednesday Family Faith Formation support, and community fellowship.",
+      "orgIcon": "shield"
+    },
+    {
+      "signUpLinks": [],
+      "contactName": "Jane Doe",
+      "contactPhone": "(605) 867-5309",
+      "date": "Monthly – 2nd Tuesday",
+      "organization": "Catholic Daughters",
+      "title": "Catholic Daughters of the Americas",
+      "tags": [
+        "Diocesan"
+      ],
+      "id": "catholic-daughters",
+      "categories": [
+        "join"
+      ],
+      "description": "Join us for prayer, fellowship, and planning charitable works."
+    }
+  ]
+}

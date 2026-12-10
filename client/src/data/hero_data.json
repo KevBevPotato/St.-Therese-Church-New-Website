@@ -1,0 +1,42 @@
+{
+  "videoUrl": "/StthereseinsidedroneH265.mp4",
+  "poster": "/manus-storage/ChurchwithPeopleoutside_V2_5702e1f6.png",
+  "desktopVideoUrl": "/StthereseinsidedroneH265.mp4",
+  "desktopPoster": "/manus-storage/ChurchwithPeopleoutside_V2_5702e1f6.png",
+  "mobileVideoUrl": "/StthereseinsidedroneH265.mp4",
+  "mobilePoster": "/manus-storage/ChurchwithPeopleoutside_V2_5702e1f6.png",
+  "mediaFit": "cover",
+  "mediaPosition": "left",
+  "backgroundColor": "#102a45",
+  "overlayColor": "#102a45",
+  "overlayStrength": 0.9,
+  "mobileOverlayStrength": 0,
+  "textColor": "#ffffff",
+  "accentColor": "#f1d99d",
+  "accentBorderColor": "#d4b36a",
+  "eyebrow": "Saint Thérèse · The Little Flower",
+  "title": "A parish family formed by prayer and little ways of love.",
+  "description": "Rooted in the Eucharist and serving Rapid City with the joyful, faithful spirit of Saint Thérèse of Lisieux.",
+  "primaryButtonLabel": "Become a Member",
+  "secondaryButtonLabel": "New to St. Therese?",
+  "secondaryButtonUrl": "/new-to-st-therese",
+  "showMonthlyCalendarButtons": true,
+  "monthlyCalendarArchiveLabel": "View Monthly PDF Archive",
+  "monthlyCalendarArchiveUrl": "",
+  "monthlyCalendarPdfs": [
+    {
+      "label": "Nov. Calendar",
+      "pdfUrl": "/uploads/untitled-design-4-.pdf",
+      "startDate": "2026-11-01",
+      "endDate": "2026-11-30"
+    },
+    {
+      "label": "Dec. Calendar",
+      "pdfUrl": "/uploads/december-2026-calendar.pdf",
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-31"
+    }
+  ],
+  "quote": "\"My vocation, at last I have found it; my vocation is love.\"",
+  "quoteAttribution": "Saint Thérèse of Lisieux"
+}

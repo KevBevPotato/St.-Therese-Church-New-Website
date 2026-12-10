@@ -13,7 +13,6 @@ import {
     User,
     UserPlus,
     MessageSquare,
-    Heart,
 } from 'lucide-react';
 import {
     type SponsorshipProject,
@@ -27,6 +26,7 @@ interface SponsorshipCardProps {
     onSignUpToHelp: () => void;
     onRefer: () => void;
     onSuggestion: () => void;
+    signUpLinks?: Array<{ label: string; url: string }>;
 }
 
 export default function SponsorshipCard({
@@ -35,6 +35,7 @@ export default function SponsorshipCard({
     onSignUpToHelp,
     onRefer,
     onSuggestion,
+    signUpLinks,
 }: SponsorshipCardProps) {
     const [isExpanded, setIsExpanded] = useState(false);
 
@@ -77,7 +78,7 @@ export default function SponsorshipCard({
                     )}
                 </div>
 
-                <Link href={`/get-involved/${project.id}`}>
+                <Link href={`/${project.id}`}>
                     <a className="block mb-3 group/title">
                         <h3 className="font-serif text-2xl font-bold text-primary leading-tight group-hover/title:text-accent transition-colors cursor-pointer">
                             {project.title}
@@ -266,7 +267,7 @@ export default function SponsorshipCard({
                     onClick={onContribute}
                     className="w-full bg-accent hover:bg-accent/90 text-white font-bold uppercase tracking-[0.2em] text-[10px] py-6 shadow-lg shadow-accent/20"
                 >
-                    <Heart size={14} className="mr-2" /> Contribute to {project.title}
+                    Contribute to {project.title}
                 </Button>
 
                 <Button
@@ -293,6 +294,21 @@ export default function SponsorshipCard({
                         <UserPlus size={12} /> Refer
                     </Button>
                 </div>
+                {signUpLinks && signUpLinks.length > 0 && (
+                    <div className="space-y-2">
+                        {signUpLinks.map((link) => (
+                            <a
+                                key={`${link.label}-${link.url}`}
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="block rounded-full border border-primary/20 bg-white px-4 py-2 text-center text-xs font-bold uppercase tracking-wider text-primary transition-colors hover:border-accent hover:text-accent"
+                            >
+                                {link.label}
+                            </a>
+                        ))}
+                    </div>
+                )}
             </div>
         </Card>
     );

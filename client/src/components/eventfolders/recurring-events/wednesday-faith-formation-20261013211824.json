@@ -1,0 +1,77 @@
+{
+  "id": "wednesday-faith-formation",
+  "isHidden": false,
+  "title": "Wednesday Family Faith Formation",
+  "time": "5:30-7:30pm",
+  "location": "St. Therese Church",
+  "schedule": {
+    "startDate": "2026-10-21",
+    "endDate": "2027-05-12",
+    "recurrenceType": "weekly",
+    "dayOfWeek": "Wednesday",
+    "exclusions": [
+      {
+        "date": "2026-11-04"
+      },
+      {
+        "date": "2026-12-02"
+      },
+      {
+        "date": "2026-12-23"
+      },
+      {
+        "date": "2026-12-30"
+      },
+      {
+        "date": "2027-01-06"
+      },
+      {
+        "date": "2027-01-27"
+      },
+      {
+        "date": "2027-02-03"
+      },
+      {
+        "date": "2027-03-03"
+      },
+      {
+        "date": "2027-03-31"
+      },
+      {
+        "date": "2027-05-05"
+      }
+    ],
+    "occurrenceOverrides": [
+      {
+        "date": "2026-11-25",
+        "action": "override",
+        "title": "No Wednesday Family Faith Formation!"
+      }
+    ]
+  },
+  "description": "Bobby will update",
+  "about": "Bobby will update this as well",
+  "contactPerson": "Bobby Myers",
+  "contactEmail": "bobby@strcstaff.org",
+  "categories": [
+    {
+      "isHidden": false,
+      "category": "parishEvents"
+    }
+  ],
+  "organizationTags": [
+    "faith-formation"
+  ],
+  "gallery": [
+    {
+      "isHidden": false
+    }
+  ],
+  "faqItems": [
+    {
+      "isHidden": false,
+      "question": "Will Bobby update this?",
+      "answer": "He sure will!"
+    }
+  ]
+}

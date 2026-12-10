@@ -1,3 +1,9 @@
+import altarSociety from './organization-pages/altar-society.json';
+import catholicDaughters from './organization-pages/catholic-daughters.json';
+import knightsOfColumbus from './organization-pages/knights-of-columbus.json';
+import stVincentDePaul from './organization-pages/st-vincent-de-paul.json';
+import { visibleContent } from './visible-content';
+
 // --- File: client/src/data/organizations.ts ---
 
 export interface Officer {
@@ -9,6 +15,7 @@ export interface Officer {
     email?: string;
     phone?: string;
     bio?: string;
+    isHidden?: boolean;
 }
 
 export interface Member {
@@ -17,6 +24,10 @@ export interface Member {
     photo?: string;
     photoPosition?: string;
     yearsAsMember?: number;
+    email?: string;
+    phone?: string;
+    bio?: string;
+    isHidden?: boolean;
 }
 
 export interface Organization {
@@ -24,134 +35,40 @@ export interface Organization {
     name: string;
     tagline: string;
     description: string;
-    audienceTag: "Men's" | "Women's";
-    audience: string; // For display: "Men of the Parish" | "Women of the Parish"
-    founded: number;
-    meetingSchedule: string;
+    audienceTag?: string;
+    audience?: string;
+    founded?: number;
+    meetingSchedule?: string;
+    room?: string;
     heroImage?: string;
+    gallery?: Array<{
+        photo: string;
+        caption?: string;
+        linkUrl?: string;
+        showInCarousel?: boolean;
+    }>;
+    hideMembersSection?: boolean;
+    hideUpcomingEventsSection?: boolean;
     contactName: string;
     contactPhone: string;
     contactEmail?: string;
-    stats: Array<{ label: string; value: string }>;
-    officers: Officer[];
-    members: Member[];
+    joinUrl?: string;
+    newsletters?: Array<{
+        title: string;
+        pdfUrl: string;
+        expiresOn: string;
+    }>;
+    stats?: Array<{ label: string; value: string }>;
+    officers?: Officer[];
+    members?: Member[];
 }
 
 export const organizations: Organization[] = [
-    {
-        id: 'knights-of-columbus',
-        name: 'Knights of Columbus',
-        tagline: 'Charity, Unity, Fraternity, and Patriotism',
-        description:
-            'The Knights of Columbus is the world\'s largest Catholic fraternal service organization. Our local council serves Saint Therese parish through charitable works, faith formation support, and community fellowship. All Catholic men 18 and older are invited to join.',
-        audienceTag: "Men's",
-        audience: 'Catholic Men of the Parish',
-        founded: 1900, // Replace with actual founding year of your council
-        meetingSchedule: '1st Thursday of each month',
-        contactName: 'Grand Knight',
-        contactPhone: '(605) 867-5309',
-        stats: [
-            { label: 'Active Members', value: '60+' },
-            { label: 'Years at Saint Therese', value: '50+' },
-            { label: 'Charity Funds Raised', value: '$15K+' },
-        ],
-        officers: [
-            {
-                id: 'gk',
-                name: '[Grand Knight Name]',
-                title: 'Grand Knight',
-                email: 'gk@kofc-sttherese.org',
-            },
-            {
-                id: 'dgk',
-                name: '[Deputy Grand Knight Name]',
-                title: 'Deputy Grand Knight',
-            },
-            {
-                id: 'chancellor',
-                name: '[Chancellor Name]',
-                title: 'Chancellor',
-            },
-            {
-                id: 'recorder',
-                name: '[Recorder Name]',
-                title: 'Recorder',
-            },
-            {
-                id: 'treasurer',
-                name: '[Treasurer Name]',
-                title: 'Treasurer',
-            },
-            {
-                id: 'warden',
-                name: '[Warden Name]',
-                title: 'Warden',
-            },
-            {
-                id: 'advocate',
-                name: '[Advocate Name]',
-                title: 'Advocate',
-            },
-            {
-                id: 'chaplain',
-                name: '[Chaplain Name]',
-                title: 'Chaplain',
-            },
-        ],
-        members: [
-            // Add members here as photos/names come in
-            { id: 'm1', name: 'Member Name 1' },
-            { id: 'm2', name: 'Member Name 2' },
-            { id: 'm3', name: 'Member Name 3' },
-            // ... add more
-        ],
-    },
-    {
-        id: 'altar-society',
-        name: 'Altar Society',
-        tagline: 'Serving the Altar, Serving the Parish',
-        description:
-            'The Altar Society is a long-standing tradition at Saint Therese, where the women of the parish care for the sacred linens, altar vessels, flowers, and decorations of our church. It is a beautiful way to serve the Lord through care of His house.',
-        audienceTag: "Women's",
-        audience: 'Catholic Women of the Parish',
-        founded: 1950, // Replace with actual founding year
-        meetingSchedule: 'Quarterly',
-        contactName: 'President',
-        contactPhone: '(605) 867-5309',
-        stats: [
-            { label: 'Active Members', value: '40+' },
-            { label: 'Years at Saint Therese', value: '70+' },
-            { label: 'Altars Cared For', value: '2' },
-        ],
-        officers: [
-            {
-                id: 'president',
-                name: '[President Name]',
-                title: 'President',
-            },
-            {
-                id: 'vp',
-                name: '[Vice President Name]',
-                title: 'Vice President',
-            },
-            {
-                id: 'secretary',
-                name: '[Secretary Name]',
-                title: 'Secretary',
-            },
-            {
-                id: 'treasurer',
-                name: '[Treasurer Name]',
-                title: 'Treasurer',
-            },
-        ],
-        members: [
-            // Add members here as photos/names come in
-            { id: 'm1', name: 'Member Name 1' },
-            { id: 'm2', name: 'Member Name 2' },
-        ],
-    },
-];
+    knightsOfColumbus,
+    altarSociety,
+    stVincentDePaul,
+    catholicDaughters,
+].flatMap((organization) => visibleContent([organization]));
 
 export function getOrganizationById(id: string): Organization | undefined {
     return organizations.find(o => o.id === id);

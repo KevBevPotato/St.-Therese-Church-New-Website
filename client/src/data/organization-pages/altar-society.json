@@ -1,0 +1,59 @@
+{
+  "founded": 1950,
+  "audience": "Catholic Women of the Parish",
+  "name": "Altar Society",
+  "contactName": "Elaine Kocher",
+  "contactPhone": "",
+  "tagline": "Serving the Altar, Serving the Parish",
+  "meetingSchedule": "Monthly",
+  "audienceTag": "Women's",
+  "members": [
+    {
+      "id": "m1",
+      "name": "Member Name 1"
+    },
+    {
+      "id": "m2",
+      "name": "Member Name 2"
+    }
+  ],
+  "room": "Room 103",
+  "id": "altar-society",
+  "description": "All lady’s from our parish ages 18+ are members. We meet the first Sunday of the month; unless its a holiday then we have the meeting on the second Sunday of the month. Not only do we serve funerals. We make sure the kitchen is supplied, Priests vestment and altar items are taken care of. Please join us!\n\nThe Altar Society is a long-standing tradition at Saint Thérèse, where the women of the parish care for the sacred linens, altar vessels, flowers, and decorations of our church. It is a beautiful way to serve the Lord through care of His house.",
+  "officers": [
+    {
+      "id": "president",
+      "name": "[President Name]",
+      "title": "President"
+    },
+    {
+      "id": "vp",
+      "name": "[Vice President Name]",
+      "title": "Vice President"
+    },
+    {
+      "id": "secretary",
+      "name": "[Secretary Name]",
+      "title": "Secretary"
+    },
+    {
+      "id": "treasurer",
+      "name": "[Treasurer Name]",
+      "title": "Treasurer"
+    }
+  ],
+  "stats": [
+    {
+      "label": "Active Members",
+      "value": ""
+    },
+    {
+      "label": "Years at Saint Thérèse",
+      "value": ""
+    },
+    {
+      "label": "Altars Cared For",
+      "value": ""
+    }
+  ]
+}

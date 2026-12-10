@@ -1,0 +1,291 @@
+import { useEffect, useState } from "react";
+import { ExternalLink, Grid3X3, Images, ImageIcon } from "lucide-react";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { Card } from "@/components/ui/card";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/components/ui/toggle-group";
+import eventGalleryDataRaw from "@/data/event_gallery.json";
+import {
+  getArchivedEventGalleryPosters,
+  getEventGalleryPosters,
+  type EventGalleryCategory,
+  type EventGalleryData,
+  type EventGalleryPoster,
+} from "@/lib/event-gallery";
+
+const eventGalleryData = eventGalleryDataRaw as EventGalleryData;
+
+type EventGallerySection = EventGalleryCategory | "archived";
+
+const categoryLabels: Record<EventGallerySection, string> = {
+  upcoming: "Upcoming Parish Events",
+  recurring: "Recurring Parish Events",
+  archived: "Archived Parish Events",
+};
+
+function mediaExtension(mediaUrl: string): string {
+  return mediaUrl.split("?")[0].split("#")[0].split(".").pop()?.toLowerCase() ?? "";
+}
+
+function isPdf(mediaUrl: string): boolean {
+  return mediaExtension(mediaUrl) === "pdf";
+}
+
+function isImage(mediaUrl: string): boolean {
+  return ["avif", "gif", "jpeg", "jpg", "png", "svg", "webp"].includes(
+    mediaExtension(mediaUrl)
+  );
+}
+
+function PosterMedia({ poster }: { poster: EventGalleryPoster }) {
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [poster.mediaUrl]);
+
+  if (failed) {
+    return (
+      <div className="flex h-[clamp(150px,20vh,240px)] flex-col items-center justify-center gap-2 px-3 text-center">
+        <ImageIcon className="size-10 text-primary/35" aria-hidden="true" />
+        <p className="font-bold text-primary">Preview unavailable</p>
+        <p className="max-w-md text-xs text-muted-foreground">
+          Open the full-size file or replace it in the CMS.
+        </p>
+        <a
+          href={poster.mediaUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-bold text-white"
+        >
+          <ExternalLink size={16} aria-hidden="true" />
+          Open file
+        </a>
+      </div>
+    );
+  }
+
+  if (isPdf(poster.mediaUrl)) {
+    return (
+      <iframe
+        src={`${poster.mediaUrl}#view=FitH`}
+        title={`${poster.title} poster`}
+        className="h-[clamp(150px,20vh,240px)] w-full rounded-xl bg-white"
+        onError={() => setFailed(true)}
+      />
+    );
+  }
+
+  if (isImage(poster.mediaUrl)) {
+    return (
+      <img
+        src={poster.mediaUrl}
+        alt={poster.title}
+        className="h-[clamp(180px,24vh,300px)] w-full object-contain"
+        loading="eager"
+        decoding="async"
+        onError={() => setFailed(true)}
+      />
+    );
+  }
+
+  return (
+    <a
+      href={poster.mediaUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex flex-col items-center gap-3 rounded-2xl bg-white p-8 text-center text-primary shadow-sm"
+    >
+      <ImageIcon size={40} aria-hidden="true" />
+      <span className="font-bold">Open {poster.title}</span>
+    </a>
+  );
+}
+
+function EventSlideshow({
+  posters,
+  category,
+}: {
+  posters: EventGalleryPoster[];
+  category: EventGallerySection;
+}) {
+  const [view, setView] = useState<"carousel" | "grid">("carousel");
+
+  if (posters.length === 0) {
+    return (
+      <div className="rounded-2xl border border-dashed border-primary/20 bg-primary/[0.03] p-10 text-center text-muted-foreground">
+        No posters are currently available in this category.
+      </div>
+    );
+  }
+
+  const posterLink = (poster: EventGalleryPoster) => (
+    <a
+      key={`${poster.mediaUrl}-${poster.title}`}
+      href={poster.mediaUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`View ${poster.title} full size`}
+      className="block overflow-hidden transition-opacity hover:opacity-90"
+    >
+      <PosterMedia poster={poster} />
+    </a>
+  );
+
+  return (
+    <div>
+      <div className="mb-4 flex justify-end">
+        <ToggleGroup
+          type="single"
+          value={view}
+          onValueChange={(nextView: "carousel" | "grid" | "") => {
+            if (nextView) setView(nextView);
+          }}
+          variant="outline"
+          aria-label={`${categoryLabels[category]} view`}
+          className="rounded-lg"
+        >
+          <ToggleGroupItem
+            value="carousel"
+            aria-label="Carousel view"
+            className="gap-2 px-3"
+          >
+            <Images size={16} aria-hidden="true" />
+            Carousel
+          </ToggleGroupItem>
+          <ToggleGroupItem
+            value="grid"
+            aria-label="Grid view"
+            className="gap-2 px-3"
+          >
+            <Grid3X3 size={16} aria-hidden="true" />
+            Grid
+          </ToggleGroupItem>
+        </ToggleGroup>
+      </div>
+
+      {view === "grid" ? (
+        <div className="grid grid-cols-3 gap-0">{posters.map(posterLink)}</div>
+      ) : (
+        <Carousel
+          opts={{ align: "start", loop: posters.length > 4 }}
+          className="w-full"
+          aria-label={`${categoryLabels[category]} poster carousel`}
+        >
+          <CarouselContent
+            className={
+              posters.length <= 2
+                ? "justify-center"
+                : posters.length <= 4
+                  ? "md:justify-center"
+                  : ""
+            }
+          >
+            {posters.map(poster => (
+              <CarouselItem
+                key={`${poster.mediaUrl}-${poster.title}`}
+                className="basis-1/2 pl-0 md:basis-1/4"
+              >
+                {posterLink(poster)}
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          {posters.length > 2 && (
+            <>
+              <CarouselPrevious className="left-2 top-[clamp(75px,10vh,120px)] size-9 border-primary/20 bg-white/95 text-primary shadow-md hover:bg-white" />
+              <CarouselNext className="right-2 top-[clamp(75px,10vh,120px)] size-9 border-primary/20 bg-white/95 text-primary shadow-md hover:bg-white" />
+            </>
+          )}
+        </Carousel>
+      )}
+    </div>
+  );
+}
+
+export default function EventGallery() {
+  const upcomingPosters = getEventGalleryPosters(
+    eventGalleryData.posters,
+    "upcoming"
+  );
+  const recurringPosters = getEventGalleryPosters(
+    eventGalleryData.posters,
+    "recurring"
+  );
+  const archivedPosters = getArchivedEventGalleryPosters(
+    eventGalleryData.posters
+  );
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#fbfaf6]">
+      <Header />
+      <div className="pt-[var(--header-height)]" />
+
+      <main className="container mx-auto flex-grow px-4 py-12">
+        <div className="mb-10">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-accent">
+            Parish Events
+          </p>
+          <h1 className="font-serif text-5xl font-bold text-primary md:text-6xl">
+            {eventGalleryData.title}
+          </h1>
+          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+            {eventGalleryData.description}
+          </p>
+        </div>
+
+        <Card className="rounded-3xl border border-primary/12 bg-white p-4 shadow-lg sm:p-8">
+          <Accordion
+            type="single"
+            collapsible
+            defaultValue="upcoming"
+            className="w-full"
+          >
+            {(
+              [
+                ["upcoming", upcomingPosters],
+                ["recurring", recurringPosters],
+                ["archived", archivedPosters],
+              ] as const
+            ).map(([category, posters]) => (
+              <AccordionItem
+                key={category}
+                value={category}
+                className="border-primary/15"
+              >
+                <AccordionTrigger className="py-6 font-serif text-xl font-bold text-primary hover:no-underline sm:text-2xl [&>svg]:size-6 [&>svg]:text-accent">
+                  <span className="flex items-center gap-3">
+                    {categoryLabels[category]}
+                    <span className="rounded-full bg-primary/10 px-2.5 py-1 font-sans text-xs font-bold text-primary">
+                      {posters.length}
+                    </span>
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="pb-8">
+                  <EventSlideshow posters={posters} category={category} />
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </Card>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}

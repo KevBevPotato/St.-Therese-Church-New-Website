@@ -1,0 +1,2462 @@
+# Use DecapBridge PKCE auth (required)
+backend:
+  name: git-gateway
+  repo: KevBevPotato/St.-Therese-Church-New-Website
+  branch: Website-View
+  auth_type: pkce
+  base_url: https://auth.decapbridge.com
+  auth_endpoint: /sites/0fa77363-844c-4462-9ed1-015aac8b5428/pkce
+  auth_token_endpoint: /sites/0fa77363-844c-4462-9ed1-015aac8b5428/token
+  gateway_url: https://gateway.decapbridge.com
+
+commit_messages:
+  create: Create {{collection}} “{{slug}}” - {{author-name}} <{{author-login}}> via DecapBridge
+  update: Update {{collection}} “{{slug}}” - {{author-name}} <{{author-login}}> via DecapBridge
+  delete: Delete {{collection}} “{{slug}}” - {{// author-name}} <{{author-login}}> via DecapBridge
+  uploadMedia: Upload “{{path}}” - {{author-name}} <{{author-login}}> via DecapBridge
+  deleteMedia: Delete “{{path}}” - {{author-name}} <{{author-login}}> via DecapBridge
+  openAuthoring: Message {{message}} - {{author-name}} <{{author-login}}> via DecapBridge
+
+auth:
+  email_claim: email
+  first_name_claim: first_name
+  last_name_claim: last_name
+  avatar_url_claim: avatar_url
+
+logo_url: https://decapbridge.com/decapcms-with-bridge.svg
+site_url: https://stthereserapidcity.org
+media_folder: "client/public/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: "homepage"
+    label: "Home Page"
+    files:
+      - file: "client/src/data/hero_data.json"
+        label: "Hero Video & Text Options"
+        name: "hero_video"
+        fields:
+          - {
+              label: "Hero Video File or URL",
+              name: "videoUrl",
+              widget: "file",
+              required: false,
+              hint: "Upload an MP4 or choose an existing video. Leave blank to show the poster image only.",
+            }
+          - {
+              label: "Fallback Poster Image",
+              name: "poster",
+              widget: "image",
+              required: false,
+            }
+          - {
+              label: "Desktop Video File or URL",
+              name: "desktopVideoUrl",
+              widget: "file",
+              required: false,
+              hint: "Shown on tablet and desktop screens. Leave blank to use the original Hero Video File or URL.",
+            }
+          - {
+              label: "Desktop Poster Image",
+              name: "desktopPoster",
+              widget: "image",
+              required: false,
+              hint: "Shown on tablet and desktop screens when video is unavailable.",
+            }
+          - {
+              label: "Mobile Video File or URL",
+              name: "mobileVideoUrl",
+              widget: "file",
+              required: false,
+              hint: "Shown on phones. Leave blank to use the desktop video.",
+            }
+          - {
+              label: "Mobile Poster Image",
+              name: "mobilePoster",
+              widget: "image",
+              required: false,
+              hint: "Shown on phones when the mobile video is unavailable.",
+            }
+          - {
+              label: "Media Fit",
+              name: "mediaFit",
+              widget: "select",
+              options:
+                [
+                  {
+                    label: "Cover — fills the hero; edges may be cropped",
+                    value: "cover",
+                  },
+                  {
+                    label: "Contain — shows the whole image; may leave empty space",
+                    value: "contain",
+                  },
+                ],
+              default: "cover",
+              hint: "Controls how the video or poster fits inside the hero area.",
+              required: false,
+            }
+          - {
+              label: "Video Focal Point",
+              name: "mediaPosition",
+              widget: "video-focal-point",
+              default: "center",
+              hint: "Controls the desktop and tablet framing. Mobile video stays centered and adjusts its crop to the screen.",
+              required: false,
+            }
+          - {
+              label: "Background Color",
+              name: "backgroundColor",
+              widget: "color",
+              default: "#102a45",
+              hint: "Shown behind the media, especially when it is set to Contain.",
+              required: false,
+            }
+          - {
+              label: "Overlay Color",
+              name: "overlayColor",
+              widget: "color",
+              default: "#102a45",
+              hint: "Tint placed over the media to keep the text readable.",
+              required: false,
+            }
+          - {
+              label: "Overlay Strength",
+              name: "overlayStrength",
+              widget: "number",
+              value_type: "float",
+              min: 0,
+              max: 1,
+              step: 0.05,
+              default: 0.9,
+              hint: "0 is transparent; 1 is strongest. Increase it if the text is hard to read.",
+              required: false,
+            }
+          - {
+              label: "Mobile Overlay Strength",
+              name: "mobileOverlayStrength",
+              widget: "number",
+              value_type: "float",
+              min: 0,
+              max: 1,
+              step: 0.05,
+              default: 0,
+              hint: "Mobile-only tint using the Overlay Color above. Keep at 0 for no tint, or raise it if text needs more contrast.",
+              required: false,
+            }
+          - {
+              label: "Text Color",
+              name: "textColor",
+              widget: "color",
+              default: "#ffffff",
+              required: false,
+            }
+          - {
+              label: "Accent Color",
+              name: "accentColor",
+              widget: "color",
+              default: "#f1d99d",
+              required: false,
+            }
+          - {
+              label: "Accent Border Color",
+              name: "accentBorderColor",
+              widget: "color",
+              default: "#d4b36a",
+              required: false,
+            }
+          - { label: "Eyebrow", name: "eyebrow", widget: "markdown" , required: false }
+          - { label: "Headline", name: "title", widget: "markdown" , required: false }
+          - { label: "Description", name: "description", widget: "markdown" , required: false }
+          - {
+              label: "Primary Button Label",
+              name: "primaryButtonLabel",
+              widget: "markdown",
+              hint: "This button opens the parish membership registration form.",
+              required: false,
+            }
+          - {
+              label: "Secondary Button Label",
+              name: "secondaryButtonLabel",
+              widget: "markdown",
+              required: false,
+            }
+          - {
+              label: "Secondary Button URL",
+              name: "secondaryButtonUrl",
+              widget: "string",
+              required: false,
+            }
+          - {
+              label: "Show Monthly Calendar PDF Buttons",
+              name: "showMonthlyCalendarButtons",
+              widget: "boolean",
+              default: true,
+              required: false,
+              hint: "Turn this off to hide the dated PDF buttons. The archive button is controlled separately.",
+            }
+          - {
+              label: "Monthly Calendar Archive Button Label",
+              name: "monthlyCalendarArchiveLabel",
+              widget: "string",
+              default: "View Monthly PDF Archive",
+              required: false,
+            }
+          - {
+              label: "Monthly Calendar Archive URL",
+              name: "monthlyCalendarArchiveUrl",
+              widget: "string",
+              required: false,
+              hint: "Optional destination for the archive button. Leave blank to use the monthly calendar archive page.",
+            }
+          - label: "Monthly Calendar PDFs"
+            name: "monthlyCalendarPdfs"
+            widget: "list"
+            required: false
+            summary: "{{fields.label}} ({{fields.startDate}} to {{fields.endDate}})"
+            hint: "Add PDFs in the order you want them shown. Up to two PDFs that have not expired appear as buttons; expired PDFs remain available in the archive."
+            fields:
+              - { label: "Button Label", name: "label", widget: "string", required: true }
+              - {
+                  label: "PDF Upload",
+                  name: "pdfUrl",
+                  widget: "file",
+                  required: true,
+                }
+              - {
+                  label: "Start Date",
+                  name: "startDate",
+                  widget: "datetime",
+                  format: "YYYY-MM-DD",
+                  date_format: "YYYY-MM-DD",
+                  time_format: false,
+                  picker_utc: false,
+                  required: true,
+                  hint: "First date this PDF should be shown.",
+                }
+              - {
+                  label: "End Date",
+                  name: "endDate",
+                  widget: "datetime",
+                  format: "YYYY-MM-DD",
+                  date_format: "YYYY-MM-DD",
+                  time_format: false,
+                  picker_utc: false,
+                  required: true,
+                  hint: "Last date this PDF should be shown.",
+                }
+          - { label: "Quote", name: "quote", widget: "markdown" , required: false }
+          - {
+              label: "Quote Attribution",
+              name: "quoteAttribution",
+              widget: "markdown",
+              required: false,
+            }
+      - file: "client/src/data/home_contact_data.json"
+        label: "Contact Info"
+        name: "home_contact"
+        fields:
+          - { label: "Eyebrow", name: "eyebrow", widget: "markdown" , required: false }
+          - { label: "Headline", name: "title", widget: "markdown" , required: false }
+          - { label: "Introduction", name: "description", widget: "markdown" , required: false }
+          - { label: "Office Hours", name: "officeHours", widget: "markdown" , required: false }
+          - { label: "Phone Display", name: "phone", widget: "string" , required: false }
+          - {
+              label: "Phone Link Number",
+              name: "phoneLink",
+              widget: "string",
+              hint: "Digits and optional leading +, e.g. +16053421556.",
+              required: false,
+            }
+          - { label: "Email", name: "email", widget: "string" , required: false }
+          - { label: "Address", name: "address", widget: "markdown" , required: false }
+  - name: "navigation"
+    label: "Header Navigation"
+    files:
+      - file: "client/src/data/header_data.json"
+        label: "Header Links and Branches"
+        name: "header_navigation"
+        fields:
+          - label: "Primary Links"
+            name: "primaryLinks"
+            widget: "list"
+            required: false
+            summary: "{{fields.label}}"
+            fields:
+              - { label: "Label", name: "label", widget: "markdown", required: false }
+              - { label: "URL", name: "href", widget: "string", required: false }
+          - label: "Parish Life Links"
+            name: "parishLifeLinks"
+            widget: "list"
+            required: false
+            summary: "{{fields.label}}"
+            hint: "Leave URL blank to create a branch heading. Add nested links under Children."
+            fields:
+              - { label: "Label", name: "label", widget: "markdown", required: false }
+              - { label: "URL", name: "href", widget: "string", required: false }
+              - label: "Children"
+                name: "children"
+                widget: "list"
+                required: false
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: "Label", name: "label", widget: "markdown", required: false }
+                  - { label: "URL", name: "href", widget: "string", required: false }
+                  - label: "Children"
+                    name: "children"
+                    widget: "list"
+                    required: false
+                    fields:
+                      - { label: "Label", name: "label", widget: "markdown", required: false }
+                      - { label: "URL", name: "href", widget: "string", required: false }
+          - label: "External Links"
+            name: "externalLinks"
+            widget: "list"
+            required: false
+            summary: "{{fields.label}}"
+            fields:
+              - { label: "Label", name: "label", widget: "markdown", required: false }
+              - { label: "URL", name: "href", widget: "string", required: false }
+          - {
+              label: "Donate URL",
+              name: "donateUrl",
+              widget: "string",
+              required: false,
+            }
+  - name: "staff"
+    label: "About & Staff"
+    files:
+      - file: "client/src/data/staff_data.json"
+        label: "Staff Directory"
+        name: "staff_file"
+        fields:
+          - label: "Staff Members"
+            name: "staff"
+            widget: "list"
+            required: false
+            summary: "{{fields.name}}"
+            fields:
+              - {
+                  label: "Full Name",
+                  name: "name",
+                  widget: "markdown",
+                  required: false,
+                } # MOVED TO TOP
+              - {
+                  label: "Hide from Directory",
+                  name: "isHidden",
+                  widget: "boolean",
+                  defaultValue: false,
+                  required: false,
+                }
+              - {
+                  label: "Slug (no spaces, e.g. kevin-baltzer)",
+                  name: "slug",
+                  widget: "string",
+                  required: false,
+                }
+              - label: "Titles"
+                name: "titles"
+                widget: "list"
+                required: false
+                fields:
+                  - {
+                      label: "Hide this title",
+                      name: "isHidden",
+                      widget: "boolean",
+                      default: false,
+                      required: false,
+                    }
+                  - { label: "Title", name: "title", widget: "markdown" , required: false }
+              - { label: "Email", name: "email", widget: "string" , required: false }
+              - { label: "Phone", name: "phone", widget: "string" , required: false }
+              - { label: "Office Room", name: "officeRoom", widget: "string" , required: false }
+              - label: "Categories"
+                name: "categories"
+                widget: "list"
+                required: false
+                fields:
+                  - {
+                      label: "Hide this category",
+                      name: "isHidden",
+                      widget: "boolean",
+                      default: false,
+                      required: false,
+                    }
+                  - label: "Category"
+                    name: "category"
+                    widget: "select"
+                    required: false
+                    options:
+                      [
+                        "clergy",
+                        "staff",
+                        "catechist",
+                        "council",
+                        "music",
+                        "ministries",
+                      ]
+              - { label: "Photo", name: "photo", widget: "image" , required: false }
+              - {
+                  label: "Photo Position (e.g. center 25%)",
+                  name: "photoPosition",
+                  widget: "string",
+                  required: false,
+                }
+              - {
+                  label: "Photo Fit",
+                  name: "photoFit",
+                  widget: "select",
+                  options: ["cover", "contain"],
+                  required: false,
+                }
+              - {
+                  label: "Directory Card Photo Aspect Ratio",
+                  name: "photoAspect",
+                  widget: "select",
+                  options: ["2/3", "3/4", "1/1"],
+                  default: "2/3",
+                  hint: "Controls the portrait image area on the About & Staff directory cards.",
+                  required: false,
+                }
+              - { label: "Duties", name: "duties", widget: "markdown" , required: false }
+              - { label: "Bio", name: "bio", widget: "markdown" , required: false }
+      - file: "client/src/data/about_page_data.json"
+        label: "About Page Text"
+        name: "about_page_text"
+        fields:
+          - { label: "Eyebrow", name: "eyebrow", widget: "markdown" , required: false }
+          - { label: "Headline", name: "title", widget: "markdown" , required: false }
+          - { label: "Description", name: "description", widget: "markdown" , required: false }
+          - { label: "Quote", name: "quote", widget: "markdown" , required: false }
+          - {
+              label: "Quote Attribution",
+              name: "quoteAttribution",
+              widget: "markdown",
+              required: false,
+            }
+          - label: "About Page Photo Carousel"
+            name: "gallery"
+            widget: "list"
+            required: false
+            summary: "{{fields.caption}}"
+            fields:
+              - { label: "Photo", name: "photo", widget: "image", required: true }
+              - { label: "Caption", name: "caption", widget: "markdown", required: false }
+              - { label: "Link URL (optional)", name: "linkUrl", widget: "string", required: false }
+              - {
+                  label: "Include in carousel",
+                  name: "showInCarousel",
+                  widget: "boolean",
+                  default: true,
+                  required: false,
+                }
+  - name: "one_time_events"
+    label: "Parish Events · One-Time Events"
+    folder: "client/src/components/eventfolders/one-time-events"
+    create: true
+    extension: "json"
+    format: "json"
+    slug: "{{slug}}-{{year}}{{month}}{{day}}{{hour}}{{minute}}{{second}}"
+    summary: "{{title}} · {{date}}"
+    sortable_fields:
+      - field: "date"
+        label: "Event date (oldest/newest)"
+        default_sort: "asc"
+    fields:
+      - {
+          label: "Hide this event",
+          name: "isHidden",
+          widget: "boolean",
+          default: false,
+          required: false,
+        }
+      - { label: "Automatic event ID", name: "id", widget: "hidden", required: false }
+      - {
+          label: "Title",
+          name: "title",
+          widget: "markdown",
+          required: false,
+          hint: "Use this collection for a separate one-time event, including an additional event on a recurring Mass date.",
+        }
+      - {
+          label: "Date",
+          name: "date",
+          widget: "datetime",
+          format: "YYYY-MM-DD",
+          date_format: "YYYY-MM-DD",
+          time_format: false,
+          picker_utc: false,
+          required: false,
+          hint: "To create another event with these details, choose Publish and Duplicate from the publish menu, then update the date and location. The duplicate keeps the same custom landing page.",
+        }
+      - { label: "Time", name: "time", widget: "string" , required: false }
+      - { label: "Location", name: "location", widget: "markdown" , required: false }
+      - label: "Categories"
+        name: "categories"
+        widget: "list"
+        required: false
+        fields:
+          - {
+              label: "Hide this category",
+              name: "isHidden",
+              widget: "boolean",
+              default: false,
+              required: false,
+            }
+          - label: "Category"
+            name: "category"
+            widget: "select"
+            required: false
+            options:
+              [
+                "sacramental",
+                "parishEvents",
+                "meeting",
+                "vocations",
+                "diocesan",
+              ]
+      - label: "Organization Calendars (Optional)"
+        name: "organizationTags"
+        widget: "list"
+        required: false
+        hint: "Recurring events tagged Faith Formation open the shared Wednesday Faith Formation landing page when clicked."
+        field:
+          label: "Organization"
+          name: "organization"
+          widget: "select"
+          required: false
+          options:
+            - { label: "Knights of Columbus", value: "knights-of-columbus" }
+            - { label: "Altar Society", value: "altar-society" }
+            - { label: "Catholic Daughters", value: "catholic-daughters" }
+            - { label: "St. Vincent de Paul", value: "st-vincent-de-paul" }
+            - { label: "Faith Formation", value: "faith-formation" }
+      - {
+          label: "Description",
+          name: "description",
+          widget: "markdown",
+          required: false,
+        }
+      - {
+          label: "About this event",
+          name: "about",
+          widget: "markdown",
+          required: false,
+        }
+      - {
+          label: "Sign-up URL",
+          name: "signupLink",
+          widget: "string",
+          required: false,
+        }
+      - {
+          label: "Contact Person",
+          name: "contactPerson",
+          widget: "markdown",
+          required: false,
+        }
+      - {
+          label: "Contact Email",
+          name: "contactEmail",
+          widget: "string",
+          required: false,
+        }
+      - {
+          label: "Contact Phone",
+          name: "contactPhone",
+          widget: "string",
+          required: false,
+        }
+      - label: "Event Photos (Flyers and Gallery)"
+        name: "gallery"
+        widget: "list"
+        required: false
+        hint: "Add flyers and pictures here; included photos appear in both the carousel and gallery. Turn off Include in carousel to show a picture only in the gallery."
+        summary: "{{fields.caption}}"
+        fields:
+          - {
+              label: "Hide this photo",
+              name: "isHidden",
+              widget: "boolean",
+              default: false,
+              required: false,
+            }
+          - { label: "Photo", name: "photo", widget: "image" , required: false }
+          - {
+              label: "Caption",
+              name: "caption",
+              widget: "markdown",
+              required: false,
+            }
+          - {
+              label: "Link URL (optional)",
+              name: "linkUrl",
+              widget: "string",
+              required: false,
+              hint: "Use a site path such as /about or a full https:// URL. Leave blank to open the photo.",
+            }
+          - {
+              label: "Include in carousel",
+              name: "showInCarousel",
+              widget: "boolean",
+              default: true,
+              required: false,
+              hint: "Turn off to show this photo only in the Event Gallery.",
+            }
+      - label: "Frequently Asked Questions (Optional)"
+        name: "faqItems"
+        widget: "list"
+        required: false
+        fields:
+          - {
+              label: "Hide this question",
+              name: "isHidden",
+              widget: "boolean",
+              default: false,
+              required: false,
+            }
+          - { label: "Question", name: "question", widget: "markdown" , required: false }
+          - { label: "Answer", name: "answer", widget: "markdown" , required: false }
+
+  - name: "recurring_events"
+    label: "Parish Events · Recurring Events"
+    folder: "client/src/components/eventfolders/recurring-events"
+    create: true
+    extension: "json"
+    format: "json"
+    slug: "{{slug}}-{{year}}{{month}}{{day}}{{hour}}{{minute}}{{second}}"
+    summary: "{{title}}"
+    sortable_fields:
+      - field: "schedule.startDate"
+        label: "Schedule start date (oldest/newest)"
+        default_sort: "asc"
+    fields:
+      - {
+          label: "Hide this recurring event",
+          name: "isHidden",
+          widget: "boolean",
+          default: false,
+          required: false,
+        }
+      - { label: "Automatic rule ID", name: "id", widget: "hidden", required: false }
+      - {
+          label: "Event Title",
+          name: "title",
+          widget: "markdown",
+          required: false,
+          hint: "Top-level event details are shared by every occurrence. Use Schedule, Previews, and Exceptions to customize or cancel one occurrence; use One-Time Events to add a separate event on the same date.",
+        }
+      - { label: "Time", name: "time", widget: "string" , required: false }
+      - { label: "Location", name: "location", widget: "markdown" , required: false }
+      - label: "Schedule, Previews, and Exceptions"
+        name: "schedule"
+        widget: "recurrence-schedule"
+        required: false
+        hint: "Choose a date range and pattern. Edit this date changes this event's occurrence (including its title); it does not add a second event. Use Parish Events · One-Time Events for a separate event on the same date."
+      - label: "Additional schedule sets"
+        name: "additionalSchedules"
+        widget: "list"
+        required: false
+        summary: "{{time}}"
+        hint: "Add another time or recurrence pattern for this same event, such as a Saturday Mass alongside the weekday schedule above."
+        fields:
+          - { label: "Time", name: "time", widget: "string", required: false }
+          - label: "Schedule, Previews, and Exceptions"
+            name: "schedule"
+            widget: "recurrence-schedule"
+            required: false
+      - {
+          label: "Description",
+          name: "description",
+          widget: "markdown",
+          required: false,
+        }
+      - {
+          label: "About this event",
+          name: "about",
+          widget: "markdown",
+          required: false,
+        }
+      - {
+          label: "Sign-up URL",
+          name: "signupLink",
+          widget: "string",
+          required: false,
+        }
+      - {
+          label: "Contact Person",
+          name: "contactPerson",
+          widget: "markdown",
+          required: false,
+        }
+      - {
+          label: "Contact Email",
+          name: "contactEmail",
+          widget: "string",
+          required: false,
+        }
+      - {
+          label: "Contact Phone",
+          name: "contactPhone",
+          widget: "string",
+          required: false,
+        }
+      - label: "Categories"
+        name: "categories"
+        widget: "list"
+        required: false
+        fields:
+          - {
+              label: "Hide this category",
+              name: "isHidden",
+              widget: "boolean",
+              default: false,
+              required: false,
+            }
+          - label: "Category"
+            name: "category"
+            widget: "select"
+            required: false
+            options:
+              [
+                "sacramental",
+                "parishEvents",
+                "meeting",
+                "vocations",
+                "diocesan",
+              ]
+      - label: "Organization Calendars (Optional)"
+        name: "organizationTags"
+        widget: "list"
+        required: false
+        field:
+          label: "Organization"
+          name: "organization"
+          widget: "select"
+          required: false
+          options:
+            - { label: "Knights of Columbus", value: "knights-of-columbus" }
+            - { label: "Altar Society", value: "altar-society" }
+            - { label: "Catholic Daughters", value: "catholic-daughters" }
+            - { label: "St. Vincent de Paul", value: "st-vincent-de-paul" }
+            - { label: "Faith Formation", value: "faith-formation" }
+      - label: "Event Photos (Flyers and Gallery)"
+        name: "gallery"
+        widget: "list"
+        required: false
+        hint: "Add flyers and pictures here; included photos appear in each occurrence's carousel and gallery. Turn off Include in carousel to show a picture only in the gallery."
+        summary: "{{fields.caption}}"
+        fields:
+          - {
+              label: "Hide this photo",
+              name: "isHidden",
+              widget: "boolean",
+              default: false,
+              required: false,
+            }
+          - { label: "Photo", name: "photo", widget: "image" , required: false }
+          - {
+              label: "Caption",
+              name: "caption",
+              widget: "markdown",
+              required: false,
+            }
+          - {
+              label: "Link URL (optional)",
+              name: "linkUrl",
+              widget: "string",
+              required: false,
+              hint: "Use a site path such as /about or a full https:// URL. Leave blank to open the photo.",
+            }
+          - {
+              label: "Include in carousel",
+              name: "showInCarousel",
+              widget: "boolean",
+              default: true,
+              required: false,
+              hint: "Turn off to show this photo only in the Event Gallery.",
+            }
+      - label: "Frequently Asked Questions (Optional)"
+        name: "faqItems"
+        widget: "list"
+        required: false
+        fields:
+          - {
+              label: "Hide this question",
+              name: "isHidden",
+              widget: "boolean",
+              default: false,
+              required: false,
+            }
+          - { label: "Question", name: "question", widget: "markdown" , required: false }
+          - { label: "Answer", name: "answer", widget: "markdown", required: false }
+          - {
+              label: "Link URL (optional)",
+              name: "linkUrl",
+              widget: "string",
+              required: false,
+              hint: "Use a site path such as /about or a full https:// URL. Leave blank to open the photo.",
+            }
+
+  - name: "bulletins"
+    label: "Parish Bulletins"
+    files:
+      - file: "client/src/data/bulletins_data.json"
+        label: "Weekly Bulletins"
+        name: "bulletins_file"
+        fields:
+          - label: "Bulletins List"
+            name: "bulletins"
+            widget: "list"
+            required: false
+            collapsed: true
+            minimize_collapsed: true
+            summary: "{{fields.title}} ({{fields.startDate}})"
+            fields:
+              - {
+                  label: "Hide this bulletin",
+                  name: "isHidden",
+                  widget: "boolean",
+                  default: false,
+                  required: false,
+                }
+              - {
+                  label: "Bulletin Title",
+                  name: "title",
+                  widget: "markdown",
+                  required: false,
+                  hint: "e.g., Oct 12 - Oct 19, 2024",
+                }
+              - {
+                  label: "Start Date",
+                  name: "startDate",
+                  widget: "datetime",
+                  format: "YYYY-MM-DD",
+                  date_format: "YYYY-MM-DD",
+                  time_format: false,
+                  picker_utc: false,
+                  required: false,
+                  hint: "Choose the Saturday that begins this bulletin week.",
+                }
+              - {
+                  label: "End Date",
+                  name: "endDate",
+                  widget: "datetime",
+                  format: "YYYY-MM-DD",
+                  date_format: "YYYY-MM-DD",
+                  time_format: false,
+                  picker_utc: false,
+                  required: false,
+                  hint: "Choose the Saturday that ends this bulletin week.",
+                }
+              - {
+                  label: "PDF Upload",
+                  name: "pdfUrl",
+                  widget: "file",
+                  required: false,
+                  hint: "Optional - leave blank if not yet available",
+                }
+              - {
+                  label: "Mass & Reconciliation",
+                  name: "mass_reconciliation_times",
+                  widget: "text",
+                  required: false,
+                  hint: "Sort entries by date. Suggested format: - **Sat. Dec. 12th**: 9:00 am Mass | 8:00–9:00 am Reconciliation.",
+                }
+              - {
+                  label: "Adoration",
+                  name: "adoration_times",
+                  widget: "text",
+                  required: false,
+                  hint: "Sort entries by date. Suggested format: - **Fri. Dec. 11th**: 6:00–7:00 pm.",
+                }
+              - {
+                  label: "Announcements",
+                  name: "announcements",
+                  widget: "text",
+                  required: false,
+                  hint: "Suggested format: **Event Title** on its own line, followed by the date, time, details, and contact information.",
+                }
+              - {
+                  label: "A Message from Fr. Mark",
+                  name: "message_from_fr_mark",
+                  widget: "text",
+                  required: false,
+                  hint: "Enter the message as it should appear in the bulletin section.",
+                }
+              - {
+                  label: "New Parishioners",
+                  name: "new_parishioners",
+                  widget: "text",
+                  required: false,
+                  hint: "Suggested format: - First Last (Baptism), followed by *Welcome to our parish family!*",
+                }
+              - {
+                  label: "Mass Intentions",
+                  name: "mass_intentions",
+                  widget: "text",
+                  required: false,
+                  hint: "Suggested format: - **Monday 7:30 am**: Name †. Add one bullet per Mass intention.",
+                }
+              - {
+                  label: "Daily Scriptures",
+                  name: "daily_scriptures",
+                  widget: "text",
+                  required: false,
+                  hint: "Suggested format: - **Monday**: First Reading, Psalm, Gospel. Add one bullet per day.",
+                }
+              - {
+                  label: "Lectors",
+                  name: "lectors",
+                  widget: "text",
+                  required: false,
+                  hint: "Suggested format: - **Saturday, Oct 3 (4:30 pm)**: Reader names.",
+                }
+              - {
+                  label: "Ushers",
+                  name: "ushers",
+                  widget: "text",
+                  required: false,
+                  hint: "Suggested format: - **Saturday, Oct 3 (4:30 pm)**: Usher names.",
+                }
+              - {
+                  label: "Altar Servers",
+                  name: "altar_servers",
+                  widget: "text",
+                  required: false,
+                  hint: "Suggested format: - **Saturday, Oct 3 (4:30 pm)**: Server names.",
+                }
+              - {
+                  label: "Contributions",
+                  name: "contributions",
+                  widget: "text",
+                  required: false,
+                  hint: "Suggested format: - General/Other: $4,625.00. Add one bullet per fund, then include Weekly Amount Needed and Total.",
+                }
+              - {
+                  label: "Prayer List",
+                  name: "prayer_list",
+                  widget: "text",
+                  required: false,
+                  hint: "Suggested format: - **Special Requests**: Names, then a **Bulletin List** heading and a bullet list of names.",
+                }
+              - {
+                  label: "A Little Laugh",
+                  name: "a_little_laugh",
+                  widget: "text",
+                  required: false,
+                  hint: "Suggested format: - *Write a short joke or riddle here.* Use one italicized bullet per joke.",
+                }
+              - {
+                  label: "Needs",
+                  name: "needs",
+                  widget: "text",
+                  required: false,
+                  hint: "Suggested format: - **Organization or category**: List the requested items or volunteer needs.",
+                }
+              - {
+                  label: "Sponsors",
+                  name: "sponsors",
+                  widget: "text",
+                  required: false,
+                  hint: "Suggested format: - Business Name (Business Type). Add one bullet per sponsor.",
+                }
+      - file: "client/src/data/liturgical_schedule.json"
+        label: "Liturgical Schedule"
+        name: "liturgical_schedules_file"
+        fields:
+          - label: "Liturgical Schedules"
+            name: "schedules"
+            widget: "list"
+            required: false
+            summary: "{{fields.title}}"
+            hint: "Add one row per schedule using Add Liturgical Schedules. The current and next non-expired uploaded schedules appear as buttons on the bulletin. Set each button's label, dates, and PDF here."
+            fields:
+              - {
+                  label: "Button Label",
+                  name: "title",
+                  widget: "string",
+                  required: true,
+                }
+              - {
+                  label: "Start Date",
+                  name: "startDate",
+                  widget: "datetime",
+                  format: "YYYY-MM-DD",
+                  date_format: "YYYY-MM-DD",
+                  time_format: false,
+                  picker_utc: false,
+                  required: false,
+                }
+              - {
+                  label: "End Date",
+                  name: "endDate",
+                  widget: "datetime",
+                  format: "YYYY-MM-DD",
+                  date_format: "YYYY-MM-DD",
+                  time_format: false,
+                  picker_utc: false,
+                  required: false,
+                }
+              - {
+                  label: "PDF Upload",
+                  name: "pdfUrl",
+                  widget: "file",
+                  required: false,
+                }
+  - name: "event_gallery"
+    label: "Event Gallery"
+    files:
+      - file: "client/src/data/event_gallery.json"
+        label: "Parish Event Posters"
+        name: "event_gallery_file"
+        fields:
+          - {
+              label: "Page Title",
+              name: "title",
+              widget: "string",
+              required: true,
+              default: "Parish Event Gallery",
+            }
+          - {
+              label: "Page Description",
+              name: "description",
+              widget: "text",
+              required: false,
+            }
+          - label: "Event Posters"
+            name: "posters"
+            widget: "event-gallery-posters"
+            required: false
+            hint: "Choose multiple files to create one gallery entry per upload. Leave expiration dates blank for ongoing posters."
+
+  - name: "resources"
+    label: "Resource Page"
+    files:
+      - file: "client/src/data/resources_data.json"
+        label: "Resource Categories and Cards"
+        name: "resources_file"
+        fields:
+          - label: "Page Settings"
+            name: "settings"
+            widget: "object"
+            required: false
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "markdown" , required: false }
+              - { label: "Page Title", name: "title", widget: "markdown" , required: false }
+              - { label: "Introduction", name: "introduction", widget: "markdown" , required: false }
+              - { label: "Quote", name: "quote", widget: "markdown" , required: false }
+              - {
+                  label: "Quote Attribution",
+                  name: "quoteAttribution",
+                  widget: "markdown",
+                  required: false,
+                }
+          - label: "Resource Categories (drag to reorder)"
+            name: "categories"
+            widget: "list"
+            required: false
+            summary: "{{fields.title}}"
+            fields:
+              - {
+                  label: "Hide this resource category",
+                  name: "isHidden",
+                  widget: "boolean",
+                  default: false,
+                  required: false,
+                }
+              - {
+                  label: "Category ID (URL-safe)",
+                  name: "id",
+                  widget: "string",
+                  hint: "Keep existing IDs unchanged so category anchors remain stable.",
+                  required: false,
+                }
+              - { label: "Title", name: "title", widget: "markdown" , required: false }
+              - { label: "Description", name: "description", widget: "markdown" , required: false }
+              - label: "Resource Cards (drag to reorder)"
+                name: "links"
+                widget: "list"
+                required: false
+                summary: "{{fields.title}}"
+                fields:
+                  - {
+                      label: "Hide this resource",
+                      name: "isHidden",
+                      widget: "boolean",
+                      default: false,
+                      required: false,
+                    }
+                  - {
+                      label: "Card ID (URL-safe)",
+                      name: "id",
+                      widget: "string",
+                      required: false,
+                    }
+                  - { label: "Title", name: "title", widget: "markdown" , required: false }
+                  - {
+                      label: "Description",
+                      name: "description",
+                      widget: "markdown",
+                      required: false,
+                    }
+                  - {
+                      label: "Link URL (internal path or external URL)",
+                      name: "href",
+                      widget: "string",
+                      required: false,
+                    }
+                  - {
+                      label: "External Link",
+                      name: "external",
+                      widget: "boolean",
+                      default: false,
+                      required: false,
+                    }
+                  - {
+                      label: "Card Background Image (optional)",
+                      name: "image",
+                      widget: "image",
+                      hint: "Upload an image, then use Background Image Appearance below to preview its crop, position, size, and transparency.",
+                      required: false,
+                    }
+                  - {
+                      label: "App Logo Image (optional)",
+                      name: "iconImage",
+                      widget: "image",
+                      hint: "Upload an icon/logo and use Logo Appearance below to preview its size, shape, border, and opacity.",
+                      required: false,
+                    }
+                  - {
+                      label: "Fallback Icon",
+                      name: "icon",
+                      widget: "select",
+                      options:
+                        [
+                          "BookOpen",
+                          "Calendar",
+                          "Church",
+                          "FileText",
+                          "GraduationCap",
+                          "Heart",
+                          "HelpCircle",
+                          "Phone",
+                          "Shield",
+                          "Users",
+                        ],
+                      default: "BookOpen",
+                      required: false,
+                    }
+                  - label: "Background Image Appearance"
+                    name: "imageSettings"
+                    widget: "object"
+                    required: false
+                    fields:
+                      - {
+                          label: "Image Size",
+                          name: "scale",
+                          widget: "select",
+                          options:
+                            [
+                              "scale-100",
+                              "scale-110",
+                              "scale-125",
+                              "scale-150",
+                            ],
+                          default: "scale-100",
+                          required: false,
+                        }
+                      - {
+                          label: "Image Transparency",
+                          name: "opacity",
+                          widget: "select",
+                          options:
+                            [
+                              "opacity-10",
+                              "opacity-20",
+                              "opacity-30",
+                              "opacity-40",
+                              "opacity-60",
+                            ],
+                          default: "opacity-40",
+                          required: false,
+                        }
+                      - {
+                          label: "Image Position",
+                          name: "position",
+                          widget: "select",
+                          options:
+                            [
+                              "object-center",
+                              "object-top",
+                              "object-bottom",
+                              "object-left",
+                              "object-right",
+                            ],
+                          default: "object-center",
+                          required: false,
+                        }
+                      - {
+                          label: "Background Blur",
+                          name: "blur",
+                          widget: "select",
+                          options:
+                            [
+                              "backdrop-blur-none",
+                              "backdrop-blur-[2px]",
+                              "backdrop-blur-sm",
+                              "backdrop-blur-md",
+                              "backdrop-blur-lg",
+                            ],
+                          default: "backdrop-blur-[2px]",
+                          required: false,
+                        }
+                  - label: "Logo Appearance"
+                    name: "logoSettings"
+                    widget: "object"
+                    required: false
+                    fields:
+                      - {
+                          label: "Logo Size",
+                          name: "scale",
+                          widget: "select",
+                          options:
+                            [
+                              "size-8",
+                              "size-10",
+                              "size-12",
+                              "size-14",
+                              "size-16",
+                            ],
+                          default: "size-12",
+                          required: false,
+                        }
+                      - {
+                          label: "Logo Shape",
+                          name: "rounded",
+                          widget: "select",
+                          options:
+                            [
+                              "rounded-none",
+                              "rounded-sm",
+                              "rounded-md",
+                              "rounded-lg",
+                              "rounded-xl",
+                              "rounded-2xl",
+                              "rounded-full",
+                            ],
+                          default: "rounded-xl",
+                          required: false,
+                        }
+                      - {
+                          label: "Logo Border",
+                          name: "border",
+                          widget: "select",
+                          options:
+                            [
+                              "border-none",
+                              "border-primary/10",
+                              "border-white",
+                              "border-accent",
+                            ],
+                          default: "border-primary/10",
+                          required: false,
+                        }
+                      - {
+                          label: "Logo Opacity",
+                          name: "opacity",
+                          widget: "select",
+                          options: ["opacity-50", "opacity-80", "opacity-100"],
+                          default: "opacity-100",
+                          required: false,
+                        }
+  - name: "faith_formation"
+    label: "Faith Formation"
+    files:
+      - file: "client/src/data/faith-formation.json"
+        label: "Wednesday Faith Formation Programs"
+        name: "faith_formation_file"
+        fields:
+          - label: "Page and Wednesday Schedule"
+            name: "settings"
+            widget: "object"
+            required: false
+            fields:
+              - { label: "Page Title", name: "pageTitle", widget: "markdown" , required: false }
+              - { label: "Introduction", name: "introduction", widget: "markdown" , required: false }
+              - { label: "Meal Time", name: "mealTime", widget: "markdown" , required: false }
+              - { label: "Class Time", name: "classTime", widget: "markdown" , required: false }
+              - { label: "Schedule Note", name: "classNote", widget: "markdown" , required: false }
+              - {
+                  label: "Show registration button",
+                  name: "showRegistrationButton",
+                  widget: "boolean",
+                  default: true,
+                  required: false,
+                }
+              - {
+                  label: "Registration button label",
+                  name: "registrationLabel",
+                  widget: "markdown",
+                  required: false,
+                }
+              - {
+                  label: "Registration button URL (optional)",
+                  name: "registrationUrl",
+                  widget: "string",
+                  required: false,
+                  hint: "If blank, the button opens the built-in registration form.",
+                }
+              - {
+                  label: "Registration flyer or image (optional)",
+                  name: "registrationFlyer",
+                  widget: "file",
+                  required: false,
+                }
+              - {
+                  label: "Show food signup button",
+                  name: "showSignupButton",
+                  widget: "boolean",
+                  default: true,
+                  required: false,
+                }
+              - {
+                  label: "Food Signup URL",
+                  name: "signupUrl",
+                  widget: "string",
+                  required: false,
+                }
+              - {
+                  label: "Food signup flyer or image (optional)",
+                  name: "signupFlyer",
+                  widget: "file",
+                  required: false,
+                }
+              - {
+                  label: "Food Signup Button",
+                  name: "signupLabel",
+                  widget: "markdown",
+                  required: false,
+                }
+              - {
+                  label: "Show classroom map button",
+                  name: "showClassroomMapButton",
+                  widget: "boolean",
+                  default: true,
+                  required: false,
+                }
+              - {
+                  label: "Classroom Map URL",
+                  name: "classroomMapUrl",
+                  widget: "string",
+                  required: false,
+                }
+              - {
+                  label: "Classroom map flyer or image (optional)",
+                  name: "classroomMapFlyer",
+                  widget: "file",
+                  required: false,
+                }
+              - {
+                  label: "Classroom Map Button",
+                  name: "classroomMapLabel",
+                  widget: "markdown",
+                  required: false,
+                }
+              - {
+                  label: "Classroom Map Note",
+                  name: "classroomNote",
+                  widget: "markdown",
+                  required: false,
+                }
+              - {
+                  label: "Contact Phone",
+                  name: "contactPhone",
+                  widget: "string",
+                  required: false,
+                }
+              - {
+                  label: "Program Photo Crop Position",
+                  name: "programPhotoPosition",
+                  widget: "string",
+                  default: "center",
+                  hint: "Controls the crop of the 16:9 program photo carousel images. Preview these under Programs.",
+                  required: false,
+                }
+          - label: "Potluck Sign-Up Links"
+            name: "potlucks"
+            widget: "list"
+            required: false
+            summary: "{{fields.label}}"
+            fields:
+              - { label: "Date / Link Label", name: "label", widget: "string" }
+              - { label: "Potluck Sign-Up URL", name: "url", widget: "string" }
+              - {
+                  label: "Expiration Date (hide starting on this date)",
+                  name: "expiresOn",
+                  widget: "datetime",
+                  format: "YYYY-MM-DD",
+                  date_format: "YYYY-MM-DD",
+                  time_format: false,
+                  picker_utc: false,
+                  required: true,
+                }
+          - label: "Forms and Downloads"
+            name: "documents"
+            widget: "list"
+            required: false
+            collapsed: true
+            summary: "{{fields.title}}"
+            hint: "Upload PDFs or other documents that should be available from the Faith Formation page. Publish the entry after uploading."
+            fields:
+              - { label: "Document title", name: "title", widget: "string", required: true }
+              - { label: "Description", name: "description", widget: "text", required: false }
+              - { label: "Document file", name: "file", widget: "file", required: true }
+          - label: "Frequently Asked Questions"
+            name: "faqs"
+            widget: "list"
+            required: false
+            collapsed: true
+            summary: "{{fields.question}}"
+            hint: "Add as many questions as needed. Each question can have any number of links or PDF uploads."
+            fields:
+              - { label: "Hide this question", name: "isHidden", widget: "boolean", default: false, required: false }
+              - { label: "Question", name: "question", widget: "string", required: true }
+              - { label: "Answer", name: "answer", widget: "markdown", required: false }
+              - label: "Links and PDFs"
+                name: "resources"
+                widget: "list"
+                required: false
+                collapsed: true
+                summary: "{{fields.title}}"
+                hint: "Add a URL, upload a PDF, or include both. You can add any number of resources."
+                fields:
+                  - { label: "Hide this resource", name: "isHidden", widget: "boolean", default: false, required: false }
+                  - { label: "Link or PDF label", name: "title", widget: "string", required: true }
+                  - { label: "Link URL (optional)", name: "url", widget: "string", required: false }
+                  - { label: "PDF upload (optional)", name: "file", widget: "file", required: false }
+          - label: "Upcoming Events & Fundraisers"
+            name: "eventsAndFundraisers"
+            widget: "list"
+            required: false
+            collapsed: true
+            summary: "{{fields.title}}"
+            hint: "Add as many events or fundraisers as needed, with any number of links or PDF uploads for each."
+            fields:
+              - { label: "Hide this event or fundraiser", name: "isHidden", widget: "boolean", default: false, required: false }
+              - { label: "Event or fundraiser name", name: "title", widget: "string", required: true }
+              - { label: "Date or date range", name: "date", widget: "string", required: false }
+              - { label: "Description", name: "description", widget: "markdown", required: false }
+              - label: "Links and PDFs"
+                name: "resources"
+                widget: "list"
+                required: false
+                collapsed: true
+                summary: "{{fields.title}}"
+                hint: "Add a URL, upload a PDF, or include both. You can add any number of resources."
+                fields:
+                  - { label: "Hide this resource", name: "isHidden", widget: "boolean", default: false, required: false }
+                  - { label: "Link or PDF label", name: "title", widget: "string", required: true }
+                  - { label: "Link URL (optional)", name: "url", widget: "string", required: false }
+                  - { label: "PDF upload (optional)", name: "file", widget: "file", required: false }
+          - label: "Programs (drag to reorder)"
+            name: "categories"
+            widget: "list"
+            required: false
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Program ID (URL-safe)", name: "id", widget: "string" , required: false }
+              - {
+                  label: "Hide this program",
+                  name: "isHidden",
+                  widget: "boolean",
+                  default: false,
+                  required: false,
+                }
+              - { label: "Title", name: "title", widget: "markdown" , required: false }
+              - {
+                  label: "Subtitle",
+                  name: "subtitle",
+                  widget: "markdown",
+                  required: false,
+                }
+              - {
+                  label: "Program Name",
+                  name: "programName",
+                  widget: "markdown",
+                  required: false,
+                }
+              - { label: "Age Range", name: "ageRange", widget: "markdown" , required: false }
+              - {
+                  label: "Group",
+                  name: "group",
+                  widget: "select",
+                  options:
+                    ["elementary", "middle-school", "high-school", "adult"],
+                  required: false,
+                }
+              - {
+                  label: "Short Description",
+                  name: "shortDescription",
+                  widget: "markdown",
+                  required: false,
+                }
+              - {
+                  label: "Long Description",
+                  name: "longDescription",
+                  widget: "markdown",
+                  required: false,
+                }
+              - { label: "Meeting Time", name: "meetingTime", widget: "markdown" , required: false }
+              - {
+                  label: "Classroom / Room",
+                  name: "location",
+                  widget: "markdown",
+                  required: false,
+                }
+              - {
+                  label: "About This Program",
+                  name: "aboutText",
+                  widget: "markdown",
+                  required: false,
+                }
+              - label: "Catechists"
+                name: "catechists"
+                widget: "list"
+                required: false
+                summary: "{{fields.name}}"
+                fields:
+                  - {
+                      label: "Hide this catechist",
+                      name: "isHidden",
+                      widget: "boolean",
+                      default: false,
+                      required: false,
+                    }
+                  - {
+                      label: "ID",
+                      name: "id",
+                      widget: "string",
+                      required: false,
+                    }
+                  - { label: "Name", name: "name", widget: "markdown" , required: false }
+                  - {
+                      label: "Role",
+                      name: "role",
+                      widget: "markdown",
+                      required: false,
+                    }
+                  - {
+                      label: "Photo",
+                      name: "photo",
+                      widget: "image",
+                      required: false,
+                    }
+                  - {
+                      label: "Photo Position",
+                      name: "photoPosition",
+                      widget: "string",
+                      required: false,
+                    }
+                  - {
+                      label: "Email",
+                      name: "email",
+                      widget: "string",
+                      required: false,
+                    }
+                  - {
+                      label: "Phone",
+                      name: "phone",
+                      widget: "string",
+                      required: false,
+                    }
+                  - {
+                      label: "Safe Environment PDF",
+                      name: "safeEnvironmentPdf",
+                      widget: "file",
+                      required: false,
+                    }
+                  - {
+                      label: "Bio",
+                      name: "bio",
+                      widget: "markdown",
+                      required: false,
+                    }
+              - label: "Program Photos"
+                name: "photos"
+                widget: "list"
+                required: false
+                field: { label: "Photo", name: "photo", widget: "image" , required: false }
+              - label: "Resources"
+                name: "resources"
+                widget: "list"
+                required: false
+                summary: "{{fields.title}}"
+                fields:
+                  - {
+                      label: "Hide this resource",
+                      name: "isHidden",
+                      widget: "boolean",
+                      default: false,
+                      required: false,
+                    }
+                  - { label: "Title", name: "title", widget: "markdown" , required: false }
+                  - {
+                      label: "Description",
+                      name: "description",
+                      widget: "markdown",
+                      required: false,
+                    }
+                  - {
+                      label: "Publisher",
+                      name: "publisher",
+                      widget: "markdown",
+                      required: false,
+                    }
+                  - {
+                      label: "Link",
+                      name: "link",
+                      widget: "string",
+                      required: false,
+                    }
+  - name: "get_involved"
+    label: "Parish Life"
+    files:
+      - file: "client/src/data/get-involved_data.json"
+        label: "Get Involved and Ways to Serve"
+        name: "get_involved_file"
+        fields:
+          - label: "Get Involved Page"
+            name: "settings"
+            widget: "object"
+            required: false
+            hint: "Page title, introduction, accordion copy, and directory filters. Organization descriptions and Connect Groups content are edited in their own Parish Life entries."
+            fields:
+              - { label: "Page Title", name: "pageTitle", widget: "markdown" , required: false }
+              - { label: "Introduction", name: "introduction", widget: "markdown" , required: false }
+              - {
+                  label: "Serve Filter Heading",
+                  name: "serveHeading",
+                  widget: "markdown",
+                  required: false,
+                }
+              - {
+                  label: "Interest Filter Heading",
+                  name: "interestHeading",
+                  widget: "markdown",
+                  required: false,
+                }
+              - { label: "Contact Name", name: "contactName", widget: "markdown" , required: false }
+              - {
+                  label: "Contact Phone",
+                  name: "contactPhone",
+                  widget: "string",
+                  required: false,
+                }
+              - {
+                  label: "Contact Email",
+                  name: "contactEmail",
+                  widget: "string",
+                  required: false,
+                }
+              - label: "Page Content and Accordion Summaries"
+                name: "parishLifePages"
+                widget: "object"
+                required: false
+                collapsed: true
+                fields:
+                  - label: "Get Involved Accordion Summaries"
+                    name: "getInvolvedAccordion"
+                    widget: "object"
+                    required: false
+                    hint: "Edit the text shown inside each expandable row on Get Involved. Section headings are managed under Header Navigation."
+                    fields:
+                      - { label: "Liturgy", name: "liturgy", widget: "markdown", required: false }
+                      - { label: "Faith Formation", name: "faithFormation", widget: "markdown", required: false }
+                      - { label: "Youth Fundraisers/Events", name: "youthFundraisers", widget: "markdown", required: false }
+                      - { label: "Connect Groups", name: "connectGroups", widget: "markdown", required: false }
+                      - { label: "Sacraments", name: "sacraments", widget: "markdown", required: false }
+                      - { label: "Need Help", name: "needHelp", widget: "markdown", required: false }
+                      - { label: "Contribute towards a Project", name: "contribute", widget: "markdown", required: false }
+                  - label: "Navigation Labels"
+                    name: "navigation"
+                    widget: "object"
+                    required: false
+                    collapsed: true
+                    fields:
+                      - { label: "Join an Organization", name: "organizations", widget: "markdown", required: false }
+                      - { label: "Knights of Columbus", name: "knightsOfColumbus", widget: "markdown", required: false }
+                      - { label: "Catholic Daughters", name: "catholicDaughters", widget: "markdown", required: false }
+                      - { label: "Altar Society", name: "altarSociety", widget: "markdown", required: false }
+                      - { label: "St. Vincent de Paul", name: "stVincentDePaul", widget: "markdown", required: false }
+                      - { label: "Faith Formation", name: "faithFormation", widget: "markdown", required: false }
+                      - { label: "Liturgy", name: "liturgy", widget: "markdown", required: false }
+                      - { label: "Lector", name: "lector", widget: "markdown", required: false }
+                      - { label: "Usher", name: "usher", widget: "markdown", required: false }
+                      - { label: "Altar Server", name: "altarServer", widget: "markdown", required: false }
+                      - { label: "Music Ministry", name: "musicMinistry", widget: "markdown", required: false }
+                      - { label: "Connect Groups", name: "connectGroups", widget: "markdown", required: false }
+                      - { label: "Sacraments", name: "sacraments", widget: "markdown", required: false }
+                      - { label: "Resources", name: "resources", widget: "markdown", required: false }
+                      - { label: "Need Help", name: "needHelp", widget: "markdown", required: false }
+                      - { label: "Contribute", name: "contribute", widget: "markdown", required: false }
+                  - label: "Help with the Liturgy Page"
+                    name: "liturgy"
+                    widget: "object"
+                    required: false
+                    collapsed: true
+                    fields:
+                      - { label: "Page Title", name: "title", widget: "markdown", required: false }
+                      - { label: "Introduction", name: "introduction", widget: "markdown", required: false }
+                      - { label: "Sign Up Button", name: "signUpButton", widget: "markdown", required: false }
+                      - { label: "Suggestion Button", name: "suggestionButton", widget: "markdown", required: false }
+                      - { label: "Refer Button", name: "referralButton", widget: "markdown", required: false }
+                      - { label: "Learn More Link", name: "learnMoreButton", widget: "markdown", required: false }
+                  - label: "Mass Page"
+                    name: "massPage"
+                    widget: "object"
+                    required: false
+                    collapsed: true
+                    fields:
+                      - { label: "Eyebrow", name: "eyebrow", widget: "string", required: false }
+                      - { label: "Page Title", name: "title", widget: "markdown", required: false }
+                      - { label: "Introduction", name: "introduction", widget: "markdown", required: false }
+                      - { label: "Mystical Lamb Hero Image", name: "heroImage", widget: "image", required: false, hint: "Upload the Mystical Lamb image to feature it in the Mass page hero." }
+                      - { label: "About the Mass Heading", name: "aboutTitle", widget: "markdown", required: false }
+                      - { label: "About the Mass", name: "about", widget: "markdown", required: false }
+                      - { label: "Resources Heading", name: "resourcesTitle", widget: "markdown", required: false }
+                      - label: "Mass Resources"
+                        name: "resources"
+                        widget: "list"
+                        required: false
+                        summary: "{{fields.title}}"
+                        fields:
+                          - { label: "Resource Title", name: "title", widget: "string", required: true }
+                          - { label: "Description", name: "description", widget: "markdown", required: false }
+                          - { label: "PDF File", name: "document", widget: "file", required: false, hint: "Upload the PDF for this resource. It will appear as a download on the Mass page." }
+                  - label: "Rosary Page"
+                    name: "rosaryPage"
+                    widget: "object"
+                    required: false
+                    collapsed: true
+                    fields:
+                      - { label: "Eyebrow", name: "eyebrow", widget: "string", required: false }
+                      - { label: "Page Title", name: "title", widget: "markdown", required: false }
+                      - { label: "Introduction", name: "introduction", widget: "markdown", required: false }
+                      - { label: "Hero Image", name: "heroImage", widget: "image", required: false }
+                      - { label: "Resources Heading", name: "resourcesTitle", widget: "markdown", required: false }
+                      - { label: "Resources Introduction", name: "resourcesIntroduction", widget: "markdown", required: false }
+                      - label: "Rosary Resources"
+                        name: "resources"
+                        widget: "list"
+                        required: false
+                        summary: "{{fields.title}}"
+                        fields:
+                          - { label: "Resource Title", name: "title", widget: "string", required: true }
+                          - { label: "Description", name: "description", widget: "markdown", required: false }
+                          - { label: "PDF File", name: "document", widget: "file", required: false, hint: "Upload the PDF for this resource. It will appear as a download on the Rosary page." }
+                  - label: "Adoration & Confession Page"
+                    name: "adorationConfessionPage"
+                    widget: "object"
+                    required: false
+                    collapsed: true
+                    fields:
+                      - { label: "Eyebrow", name: "eyebrow", widget: "string", required: false }
+                      - { label: "Page Title", name: "title", widget: "markdown", required: false }
+                      - { label: "Introduction", name: "introduction", widget: "markdown", required: false }
+                      - { label: "Header Picture", name: "heroImage", widget: "image", required: false }
+                      - { label: "Header Picture Alt Text", name: "heroImageAlt", widget: "string", required: false }
+                      - { label: "Resources Heading", name: "resourcesTitle", widget: "markdown", required: false }
+                      - { label: "Resources Introduction", name: "resourcesIntroduction", widget: "markdown", required: false }
+                      - label: "Adoration & Confession Resources"
+                        name: "resources"
+                        widget: "list"
+                        required: false
+                        summary: "{{fields.title}}"
+                        fields:
+                          - { label: "Resource Title", name: "title", widget: "string", required: true }
+                          - { label: "Description", name: "description", widget: "markdown", required: false }
+                          - { label: "PDF File", name: "document", widget: "file", required: false, hint: "Upload the PDF for this resource. It will appear as a download on the Adoration & Confession page." }
+                  - label: "Need Help Page"
+                    name: "needHelp"
+                    widget: "object"
+                    required: false
+                    collapsed: true
+                    fields:
+                      - { label: "Page Title", name: "title", widget: "markdown", required: false }
+                      - { label: "Introduction", name: "introduction", widget: "markdown", required: false }
+                      - { label: "Request Help Button", name: "requestButton", widget: "markdown", required: false }
+                  - label: "Project Contributions Page"
+                    name: "contribute"
+                    widget: "object"
+                    required: false
+                    collapsed: true
+                    fields:
+                      - { label: "Page Title", name: "title", widget: "markdown", required: false }
+                      - { label: "Introduction", name: "introduction", widget: "markdown", required: false }
+                      - label: "Contribution Ideas"
+                        name: "opportunities"
+                        widget: "list"
+                        required: false
+                        summary: "{{fields.title}}"
+                        fields:
+                          - { label: "ID", name: "id", widget: "string", required: false }
+                          - { label: "Title", name: "title", widget: "markdown", required: false }
+                          - { label: "Description", name: "description", widget: "markdown", required: false }
+                          - { label: "Button Label", name: "button", widget: "markdown", required: false }
+                          - {
+                              label: "Button Action",
+                              name: "action",
+                              widget: "select",
+                              options:
+                                [
+                                  "wednesday_supper_signup",
+                                  "lead_connect_group",
+                                  "external_link",
+                                  "none",
+                                ],
+                              required: false,
+                              hint: "Use External Link for a custom URL, or None to show a card without a button.",
+                            }
+                          - {
+                              label: "External URL",
+                              name: "url",
+                              widget: "string",
+                              required: false,
+                            }
+              - label: "Serve Categories"
+                name: "categories"
+                widget: "list"
+                required: false
+                collapsed: true
+                summary: "{{fields.label}}"
+                fields:
+                  - {
+                      label: "Hide this category",
+                      name: "isHidden",
+                      widget: "boolean",
+                      default: false,
+                      required: false,
+                    }
+                  - {
+                      label: "ID",
+                      name: "id",
+                      widget: "select",
+                      options: ["all", "sponsor", "help", "join", "request"],
+                      required: false,
+                    }
+                  - { label: "Label", name: "label", widget: "markdown" , required: false }
+              - label: "Interest Tags"
+                name: "tags"
+                widget: "list"
+                required: false
+                collapsed: true
+                field:
+                  {
+                    label: "Tag",
+                    name: "tag",
+                    widget: "select",
+                    options:
+                      [
+                        "Liturgy",
+                        "Diocesan",
+                        "Parish Events",
+                        "Parish Organizations",
+                      ],
+                    required: false,
+                  }
+          - label: "Opportunities (drag to reorder)"
+            name: "opportunities"
+            widget: "list"
+            required: false
+            collapsed: true
+            hint: "Edit ministry descriptions, dates, contact details, and signup links here. Use the ID / URL slug carefully; changing it can break existing links."
+            summary: "{{fields.title}}"
+            fields:
+              - {
+                  label: "Hide this opportunity",
+                  name: "isHidden",
+                  widget: "boolean",
+                  default: false,
+                  required: false,
+                }
+              - {
+                  label: "ID / URL Slug (do not change after publishing)",
+                  name: "id",
+                  widget: "string",
+                  required: false,
+                }
+              - { label: "Title", name: "title", widget: "markdown" , required: false }
+              - {
+                  label: "Opportunity / Directory Summary",
+                  name: "description",
+                  widget: "markdown",
+                  required: false,
+                  hint: "This short description is used in directory listings. Connect Groups landing-page content is managed in its separate CMS entry.",
+                }
+              - {
+                  label: "Categories",
+                  name: "categories",
+                  widget: "list",
+                  field:
+                    {
+                      label: "Category",
+                      name: "category",
+                      widget: "select",
+                      required: false,
+                      options: ["sponsor", "help", "join"],
+                    },
+                  required: false,
+                }
+              - {
+                  label: "Interest Tags",
+                  name: "tags",
+                  widget: "list",
+                  field:
+                    {
+                      label: "Tag",
+                      name: "tag",
+                      widget: "select",
+                      options:
+                        [
+                          "Liturgy",
+                          "Diocesan",
+                          "Parish Events",
+                          "Parish Organizations",
+                        ],
+                      required: false,
+                    },
+                  required: false,
+                }
+              - {
+                  label: "Organization",
+                  name: "organization",
+                  widget: "string",
+                  required: false,
+                }
+              - {
+                  label: "Date / Schedule",
+                  name: "date",
+                  widget: "date-or-schedule",
+                  required: false,
+                  hint: "Type a recurring schedule such as “Every 1st Sunday,” or pick a specific date with the calendar.",
+                }
+              - {
+                  label: "Location",
+                  name: "location",
+                  widget: "string",
+                  required: false,
+                }
+              - { label: "Contact Name", name: "contactName", widget: "markdown" , required: false }
+              - {
+                  label: "Contact Phone",
+                  name: "contactPhone",
+                  widget: "string",
+                  required: false,
+                }
+              - {
+                  label: "Contact Email",
+                  name: "contactEmail",
+                  widget: "string",
+                  required: false,
+                }
+              - {
+                  label: "Landing Page Title (other opportunities)",
+                  name: "landingPageTitle",
+                  widget: "markdown",
+                  required: false,
+                  hint: "Connect Groups has a dedicated landing-page CMS entry.",
+                }
+              - {
+                  label: "Hide / Expired",
+                  name: "expired",
+                  widget: "boolean",
+                  default: false,
+                  required: false,
+                }
+              - {
+                  label: "Special Landing Page",
+                  name: "customPage",
+                  widget: "select",
+                  required: false,
+                  options:
+                    [
+                      "",
+                      "supper-week",
+                      "altar-society",
+                      "knights-of-columbus",
+                      "connect-groups",
+                    ],
+                }
+              - {
+                  label: "Special Organization Icon",
+                  name: "orgIcon",
+                  widget: "select",
+                  required: false,
+                  options: ["shield", "flower"],
+                }
+              - {
+                  label: "Landing Page Description (other opportunities)",
+                  name: "landingPageDescription",
+                  widget: "markdown",
+                  required: false,
+                  hint: "Connect Groups has a dedicated landing-page CMS entry.",
+                }
+              - {
+                  label: "Audience Panel Heading",
+                  name: "audienceHeading",
+                  widget: "markdown",
+                  required: false,
+                }
+              - label: "Audience Panel Items"
+                name: "audienceItems"
+                widget: "list"
+                required: false
+                field: { label: "Item", name: "item", widget: "markdown", required: false }
+              - {
+                  label: "Landing Page Hero Image",
+                  name: "landingPageImage",
+                  widget: "image",
+                  required: false,
+                }
+              - label: "Landing Page Content Blocks"
+                name: "contentBlocks"
+                widget: "list"
+                required: false
+                collapsed: true
+                summary: "{{fields.heading}}"
+                fields:
+                  - {
+                      label: "Hide this block",
+                      name: "isHidden",
+                      widget: "boolean",
+                      default: false,
+                      required: false,
+                      hint: "Hide this block without deleting it.",
+                    }
+                  - {
+                      label: "Block Layout",
+                      name: "layout",
+                      widget: "select",
+                      options:
+                        [
+                          { label: "Card / grid tile", value: "card" },
+                          { label: "Full-width section", value: "full" },
+                        ],
+                      default: "card",
+                      required: false,
+                      hint: "Card blocks form a responsive two-column grid. Full-width blocks span the page.",
+                    }
+                  - { label: "Heading", name: "heading", widget: "markdown", required: false }
+                  - { label: "Text", name: "body", widget: "markdown", required: false }
+                  - { label: "Image", name: "image", widget: "image", required: false }
+                  - { label: "Image Alt Text", name: "imageAlt", widget: "string", required: false }
+                  - { label: "Link Label", name: "linkLabel", widget: "markdown", required: false }
+                  - { label: "Link URL", name: "linkUrl", widget: "string", required: false }
+              - {
+                  label: "Requirements",
+                  name: "requirements",
+                  widget: "list",
+                  required: false,
+                  field:
+                    {
+                      label: "Requirement",
+                      name: "requirement",
+                      widget: "markdown",
+                      required: false,
+                    },
+                }
+              - label: "Landing Page FAQs"
+                name: "faqs"
+                widget: "list"
+                required: false
+                summary: "{{fields.question}}"
+                fields:
+                  - {
+                      label: "Hide this question",
+                      name: "isHidden",
+                      widget: "boolean",
+                      default: false,
+                      required: false,
+                    }
+                  - { label: "Question", name: "question", widget: "markdown" , required: false }
+                  - { label: "Answer", name: "answer", widget: "markdown" , required: false }
+              - label: "Legacy Landing Page Photos"
+                name: "images"
+                widget: "list"
+                required: false
+                field: { label: "Photo", name: "photo", widget: "image" , required: false }
+              - label: "Landing Page Carousel and Gallery"
+                name: "gallery"
+                widget: "list"
+                required: false
+                summary: "{{fields.caption}}"
+                fields:
+                  - { label: "Photo", name: "photo", widget: "image", required: true }
+                  - { label: "Caption", name: "caption", widget: "markdown", required: false }
+                  - {
+                      label: "Link URL (optional)",
+                      name: "linkUrl",
+                      widget: "string",
+                      required: false,
+                    }
+                  - {
+                      label: "Include in carousel",
+                      name: "showInCarousel",
+                      widget: "boolean",
+                      default: true,
+                      required: false,
+                      hint: "Turn off to show this photo in the gallery below the carousel.",
+                    }
+              - label: "Sign-up / Event Links"
+                name: "signUpLinks"
+                widget: "list"
+                required: false
+                summary: "{{fields.label}}"
+                fields:
+                  - {
+                      label: "Hide this signup link",
+                      name: "isHidden",
+                      widget: "boolean",
+                      default: false,
+                      required: false,
+                    }
+                  - { label: "Button Label", name: "label", widget: "markdown" , required: false }
+                  - {
+                      label: "External Sign-up URL",
+                      name: "url",
+                      widget: "string",
+                      required: false,
+                    }
+              - {
+                  label: "Fundraising Goal",
+                  name: "goalAmount",
+                  widget: "number",
+                  required: false,
+                }
+              - {
+                  label: "Current Amount",
+                  name: "currentAmount",
+                  widget: "number",
+                  required: false,
+                }
+              - {
+                  label: "Construction Total",
+                  name: "constructionTotal",
+                  widget: "markdown",
+                  required: false,
+                }
+              - label: "Construction Items"
+                name: "constructionItems"
+                widget: "list"
+                required: false
+                summary: "{{fields.category}}"
+                fields:
+                  - {
+                      label: "Hide this construction category",
+                      name: "isHidden",
+                      widget: "boolean",
+                      default: false,
+                      required: false,
+                    }
+                  - { label: "Category", name: "category", widget: "string" , required: false }
+                  - { label: "Subtotal", name: "subtotal", widget: "markdown" , required: false }
+                  - label: "Items"
+                    name: "items"
+                    widget: "list"
+                    required: false
+                    fields:
+                      - {
+                          label: "Hide this item",
+                          name: "isHidden",
+                          widget: "boolean",
+                          default: false,
+                          required: false,
+                        }
+                      - { label: "Name", name: "name", widget: "markdown" , required: false }
+                      - { label: "Cost", name: "cost", widget: "markdown" , required: false }
+      - file: "client/src/data/connect-groups-page.json"
+        label: "Connect Groups Landing Page"
+        name: "connect_groups_page"
+        fields:
+          - { label: "Page Title", name: "title", widget: "markdown", required: true }
+          - { label: "Introduction", name: "description", widget: "markdown", required: false }
+          - { label: "Audience Panel Heading", name: "audienceHeading", widget: "markdown", required: false }
+          - label: "Audience Panel Items"
+            name: "audienceItems"
+            widget: "list"
+            required: false
+            field: { label: "Item", name: "item", widget: "markdown", required: false }
+          - label: "Landing Page Content Blocks"
+            name: "contentBlocks"
+            widget: "list"
+            required: false
+            collapsed: true
+            summary: "{{fields.heading}}"
+            fields:
+              - { label: "Hide this block", name: "isHidden", widget: "boolean", default: false, required: false }
+              - label: "Block Layout"
+                name: "layout"
+                widget: "select"
+                options:
+                  - { label: "Card / grid tile", value: "card" }
+                  - { label: "Full-width section", value: "full" }
+                default: "card"
+                required: false
+              - { label: "Heading", name: "heading", widget: "markdown", required: false }
+              - { label: "Text", name: "body", widget: "markdown", required: false }
+              - { label: "Image", name: "image", widget: "image", required: false }
+              - { label: "Image Alt Text", name: "imageAlt", widget: "string", required: false }
+              - { label: "Link Label", name: "linkLabel", widget: "markdown", required: false }
+              - { label: "Link URL", name: "linkUrl", widget: "string", required: false }
+          - label: "Sign-up Links"
+            name: "signUpLinks"
+            widget: "list"
+            required: false
+            summary: "{{fields.label}}"
+            fields:
+              - { label: "Hide this sign-up link", name: "isHidden", widget: "boolean", default: false, required: false }
+              - { label: "Button Label", name: "label", widget: "markdown", required: true }
+              - { label: "External Sign-up URL", name: "url", widget: "string", required: true }
+          - label: "Potluck Sign-up Links"
+            name: "potlucks"
+            widget: "list"
+            required: false
+            collapsed: true
+            summary: "{{fields.label}} (expires {{fields.expiresOn}})"
+            hint: "Each link is automatically hidden on its expiration date. Add a new item for each potluck sign-up."
+            fields:
+              - { label: "Hide this potluck link", name: "isHidden", widget: "boolean", default: false, required: false }
+              - { label: "Potluck Name", name: "label", widget: "string", required: true }
+              - { label: "Sign-up URL", name: "url", widget: "string", required: true }
+              - {
+                  label: "Expiration Date",
+                  name: "expiresOn",
+                  widget: "date",
+                  format: "YYYY-MM-DD",
+                  date_format: "YYYY-MM-DD",
+                  time_format: false,
+                  required: true,
+                  hint: "This link will no longer appear starting on this date.",
+                }
+          - label: "Page Photo Carousel and Gallery"
+            name: "gallery"
+            widget: "list"
+            required: false
+            summary: "{{fields.caption}}"
+            fields:
+              - { label: "Hide this photo", name: "isHidden", widget: "boolean", default: false, required: false }
+              - { label: "Photo", name: "photo", widget: "image", required: true }
+              - { label: "Caption", name: "caption", widget: "markdown", required: false }
+              - { label: "Link URL (optional)", name: "linkUrl", widget: "string", required: false }
+              - { label: "Include in carousel", name: "showInCarousel", widget: "boolean", default: true, required: false }
+  - name: "organizations"
+    label: "Organization Landing Pages"
+    folder: "client/src/data/organization-pages"
+    create: false
+    summary: "{{name}}"
+    extension: "json"
+    format: "json"
+    fields:
+      - { label: "ID (do not change)", name: "id", widget: "string" , required: false }
+      - {
+          label: "Hide this organization",
+          name: "isHidden",
+          widget: "boolean",
+          default: false,
+          required: false,
+        }
+      - { label: "Name", name: "name", widget: "markdown" , required: false }
+      - { label: "Tagline", name: "tagline", widget: "markdown", required: false }
+      - { label: "Description", name: "description", widget: "markdown" , required: false }
+      - {
+          label: "Audience Tag",
+          name: "audienceTag",
+          widget: "select",
+          options: ["Men's", "Women's"],
+          required: false,
+        }
+      - {
+          label: "Audience",
+          name: "audience",
+          widget: "markdown",
+          required: false,
+        }
+      - { label: "Founded", name: "founded", widget: "number", required: false }
+      - {
+          label: "Meeting Schedule",
+          name: "meetingSchedule",
+          widget: "markdown",
+          required: false,
+        }
+      - { label: "Room", name: "room", widget: "string", required: false }
+      - {
+          label: "Hero Image",
+          name: "heroImage",
+          widget: "image",
+          required: false,
+        }
+      - label: "Page Photo Carousel and Gallery"
+        name: "gallery"
+        widget: "list"
+        required: false
+        summary: "{{fields.caption}}"
+        fields:
+          - { label: "Photo", name: "photo", widget: "image", required: true }
+          - { label: "Caption", name: "caption", widget: "markdown", required: false }
+          - {
+              label: "Link URL (optional)",
+              name: "linkUrl",
+              widget: "string",
+              required: false,
+            }
+          - {
+              label: "Include in carousel",
+              name: "showInCarousel",
+              widget: "boolean",
+              default: true,
+              required: false,
+              hint: "Turn off to show this photo in the gallery below the carousel.",
+            }
+      - { label: "Contact Name", name: "contactName", widget: "markdown" , required: false }
+      - { label: "Contact Phone", name: "contactPhone", widget: "string" , required: false }
+      - {
+          label: "Contact Email",
+          name: "contactEmail",
+          widget: "string",
+          required: false,
+        }
+      - {
+          label: "Organization Join / Signup URL",
+          name: "joinUrl",
+          widget: "string",
+          required: false,
+        }
+      - label: "Knights Newsletters"
+        name: "newsletters"
+        widget: "list"
+        required: false
+        collapsed: true
+        summary: "{{fields.title}} (expires {{fields.expiresOn}})"
+        hint: "Add each newsletter here with its expiration date. Unexpired newsletters appear as buttons on the Knights page; expired newsletters automatically move to the archive."
+        fields:
+          - { label: "Newsletter Title", name: "title", widget: "string", required: true }
+          - { label: "Newsletter PDF", name: "pdfUrl", widget: "file", required: true }
+          - {
+              label: "Expiration Date",
+              name: "expiresOn",
+              widget: "date",
+              format: "YYYY-MM-DD",
+              date_format: "YYYY-MM-DD",
+              time_format: false,
+              required: true,
+              hint: "The newsletter remains current through this date and moves to the archive the following day.",
+            }
+      - {
+          label: "Hide Knights Members Section",
+          name: "hideMembersSection",
+          widget: "boolean",
+          default: false,
+          required: false,
+          hint: "Only applies to the Knights of Columbus page.",
+        }
+      - {
+          label: "Hide Knights Upcoming Events Section",
+          name: "hideUpcomingEventsSection",
+          widget: "boolean",
+          default: false,
+          required: false,
+          hint: "Also hides the View Upcoming Calendar button. Only applies to the Knights of Columbus page.",
+        }
+      - label: "Statistics"
+        name: "stats"
+        widget: "list"
+        required: false
+        fields:
+          - {
+              label: "Hide this statistic",
+              name: "isHidden",
+              widget: "boolean",
+              default: false,
+              required: false,
+            }
+          - { label: "Label", name: "label", widget: "markdown" , required: false }
+          - { label: "Value", name: "value", widget: "markdown" , required: false }
+      - label: "Officers"
+        name: "officers"
+        widget: "list"
+        required: false
+        summary: "{{fields.name}}"
+        fields:
+          - {
+              label: "Hide this officer",
+              name: "isHidden",
+              widget: "boolean",
+              default: false,
+              required: false,
+            }
+          - { label: "ID", name: "id", widget: "string" , required: false }
+          - { label: "Name", name: "name", widget: "markdown" , required: false }
+          - { label: "Title", name: "title", widget: "markdown" , required: false }
+          - { label: "Photo", name: "photo", widget: "image", required: false }
+          - {
+              label: "Photo Position",
+              name: "photoPosition",
+              widget: "string",
+              required: false,
+            }
+          - { label: "Email", name: "email", widget: "string", required: false }
+          - { label: "Phone", name: "phone", widget: "string", required: false }
+          - { label: "Bio", name: "bio", widget: "markdown", required: false }
+      - label: "Members"
+        name: "members"
+        widget: "list"
+        required: false
+        summary: "{{fields.name}}"
+        fields:
+          - { label: "ID", name: "id", widget: "string" , required: false }
+          - { label: "Name", name: "name", widget: "markdown" , required: false }
+          - { label: "Photo", name: "photo", widget: "image", required: false }
+          - {
+              label: "Photo Position",
+              name: "photoPosition",
+              widget: "string",
+              required: false,
+            }
+          - {
+              label: "Years as Member",
+              name: "yearsAsMember",
+              widget: "number",
+              required: false,
+            }
+          - { label: "Email", name: "email", widget: "string", required: false }
+          - { label: "Phone", name: "phone", widget: "string", required: false }
+          - { label: "Bio", name: "bio", widget: "markdown", required: false }
+          - {
+              label: "Hide from Members Gallery",
+              name: "isHidden",
+              widget: "boolean",
+              default: false,
+              required: false,
+            }
+  - name: "admin_tools"
+    label: "Tools"
+    files:
+      - file: "client/public/admin/bulletin-tools.json"
+        label: "AI Prompts and Upload Instructions"
+        name: "bulletin_tools_file"
+        fields:
+          - {
+              label: "Calendar AI Parsing Prompt",
+              name: "calendarParsingPrompt",
+              widget: "text",
+              required: true,
+              hint: "The Calendar AI Prompt download uses this text.",
+            }
+          - {
+              label: "Bulletin Uploading Instructions",
+              name: "uploadingInstructions",
+              widget: "text",
+              required: true,
+            }

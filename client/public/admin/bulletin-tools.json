@@ -1,0 +1,3 @@
+{
+  "uploadingInstructions": "Download the bulletin you want to upload\n    - Import into Google Docs\n    - Copy the Text\n    - Open any AI: [Whether Ollama (with GemmaBCloud), ChatGPT, Gemini] & Paste into AI (but don't submit the prompt!)\n    - Paste the \"Download AI Prompt text into it\"\n    - You should get Markdown Files for each category. Paste those and make sure the toggle is at \"Markdown File\" (NOT RICH TEXT)"
+}

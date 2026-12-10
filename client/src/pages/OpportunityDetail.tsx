@@ -6,15 +6,49 @@ import { Button } from '@/components/ui/button';
 import {
     ArrowLeft,
     Calendar,
-    Building2,
     Phone,
     Mail,
     CheckCircle2,
     HelpCircle,
     Users,
-    Heart
+    MessageSquare,
+    UserPlus
 } from 'lucide-react';
 import { Link } from 'wouter';
+import getInvolvedData from '@/data/get-involved';
+import { staticEvents, generateRecurringEventsForMonth, type EventOrganizationTag } from '@/components/eventfolders/events';
+import UpcomingOrgEvents from '@/components/UpcomingOrgEvents';
+import { getOrganizationById } from '@/data/organizations';
+import { useInterestSignup } from '@/contexts/InterestSignupContext';
+import { EventMedia } from '@/components/EventMedia';
+import CmsMarkdown from '@/components/CmsMarkdown';
+
+interface OpportunityGalleryItem {
+    photo: string;
+    caption?: string;
+    linkUrl?: string;
+    showInCarousel?: boolean;
+}
+
+interface OpportunityDetailData {
+    id: string;
+    title: string;
+    categories?: string[];
+    organization?: string;
+    landingPageTitle?: string;
+    date?: string;
+    location?: string;
+    contactName: string;
+    contactPhone: string;
+    contactEmail?: string;
+    description: string;
+    landingPageDescription?: string;
+    faqs?: Array<{ question: string; answer: string }>;
+    requirements?: string[];
+    images?: Array<string | { photo?: string }>;
+    gallery?: OpportunityGalleryItem[];
+    signUpLinks?: Array<{ label: string; url: string }>;
+}
 
 /**
  * Opportunity Detail Page
@@ -22,66 +56,95 @@ import { Link } from 'wouter';
  */
 
 export default function OpportunityDetail() {
-    const [match, params] = useRoute('/get-involved/:id');
+    const [match, params] = useRoute('/:id');
+    const { openSignup, openEngagement } = useInterestSignup();
 
-    // In a real application, you would fetch data from a database or a shared constant file.
-    // For this prototype, we map the ID to the correct content.
     const id = params?.id;
-
-    // Mock data mapping
-    const getDetailData = (id: string | undefined) => {
-        switch (id) {
-            case '2':
-                return {
-                    title: "Youth Ministry Mentors",
-                    organization: "Faith Formation",
-                    contact: { name: "Jane Doe", phone: "(605) 867-5309", email: "office@sttherese.org" },
-                    description: "Our Youth Ministry is more than just a class; it's a community where high schoolers can encounter Christ. Mentors provide a consistent, loving presence that helps teens navigate their faith in the modern world.",
-                    faqs: [
-                        { q: "What is the time commitment?", a: "Mentors meet every Wednesday evening from 6:30 PM to 8:30 PM during the school year." },
-                        { q: "Do I need special training?", a: "Yes, all volunteers must complete Safe Environment Training (Safe Haven). We provide the resources for this." }
-                    ],
-                    requirements: ["Active member of the parish", "Vibrant personal prayer life", "Safe Environment Training completion"]
-                };
-            case '1':
-                return {
-                    title: "Sanctuary Renovation",
-                    organization: "Parish Council",
-                    contact: { name: "John Doe", phone: "(605) 867-5309", email: "office@sttherese.org" },
-                    description: "Help us preserve the beauty of our sacred space. This project involves restoring liturgical elements and upgrading sanctuary technology.",
-                    faqs: [
-                        { q: "How can I contribute?", a: "You can sponsor specific items or make a general donation to the renovation fund." },
-                        { q: "When will the project be finished?", a: "We aim to complete the primary restorations by Easter 2027." }
-                    ],
-                    requirements: ["A heart for liturgical beauty", "Financial support or specialized craft skills"]
-                };
-            default:
-                return {
-                    title: "Parish Opportunity",
-                    organization: "St. Therese Parish",
-                    contact: { name: "Parish Office", phone: "(605) 348-6808", email: "office@sttherese.org" },
-                    description: "Join this vital parish mission to serve our community and grow in faith together.",
-                    faqs: [
-                        { q: "How do I get started?", a: "Fill out the interest form on the Get Involved page or contact the coordinator listed here." }
-                    ],
-                    requirements: ["Active parishioner", "Willingness to serve"]
-                };
-        }
-    };
-
-    const details = getDetailData(id);
+    const opportunities = getInvolvedData.opportunities as OpportunityDetailData[];
+    const opportunity = opportunities.find((item) => item.id === id);
+    const organizationId = id === 'st-vincent-de-paul-food-drive' ? 'st-vincent-de-paul' : id;
+    const cmsOrganization = organizationId ? getOrganizationById(organizationId) : undefined;
 
     if (!match) return null;
+    if (!opportunity) {
+        return (
+            <div className="min-h-screen flex flex-col bg-[#fbfaf6]">
+                <Header />
+                <div className="pt-[var(--header-height)]" />
+                <main className="container mx-auto flex-grow px-4 py-16 text-center">
+                    <h1 className="font-serif text-4xl font-bold text-primary">Opportunity Not Found</h1>
+                    <Link href="/get-involved">
+                        <Button className="mt-6">Explore Get Involved</Button>
+                    </Link>
+                </main>
+                <Footer />
+            </div>
+        );
+    }
+
+    const details = {
+        title: cmsOrganization?.name ?? opportunity.landingPageTitle ?? opportunity.title,
+        organization: cmsOrganization?.name ?? opportunity.organization ?? 'St. Thérèse Parish',
+        contact: {
+            name: cmsOrganization?.contactName ?? opportunity.contactName,
+            phone: cmsOrganization?.contactPhone ?? opportunity.contactPhone,
+            email: opportunity.contactEmail ?? getInvolvedData.settings.contactEmail,
+        },
+        description: cmsOrganization?.description ?? opportunity.landingPageDescription ?? opportunity.description,
+        date: opportunity.date,
+        location: opportunity.location,
+        faqs: opportunity.faqs ?? [],
+        requirements: opportunity.requirements ?? [],
+        gallery: [
+            ...(cmsOrganization?.gallery ?? []),
+            ...(opportunity.images ?? [])
+                .map((image) => typeof image === 'string' ? { photo: image } : image)
+                .filter((image): image is { photo: string } => Boolean(image?.photo))
+                .map((image) => ({ photo: image.photo })),
+            ...(opportunity.gallery ?? []).filter((item) => Boolean(item.photo)),
+        ],
+        signUpLinks: opportunity.signUpLinks ?? [],
+    };
+    const isLiturgyOpportunity = ['lector', 'usher', 'altar-server', 'music'].includes(opportunity.id);
+    const liturgyPageSettings = getInvolvedData.settings.parishLifePages?.liturgy;
+    const calendarTagByOpportunityId: Record<string, EventOrganizationTag> = {
+        'catholic-daughters': 'catholic-daughters',
+        'st-vincent-de-paul-food-drive': 'st-vincent-de-paul',
+    };
+    const organizationTag = calendarTagByOpportunityId[id ?? ''];
+    const now = new Date();
+    const calendarCutoff = new Date();
+    calendarCutoff.setDate(calendarCutoff.getDate() + 90);
+    const calendarEvents = organizationTag
+        ? [
+            ...staticEvents,
+            ...[0, 1, 2].flatMap((monthOffset) => {
+                const date = new Date(now.getFullYear(), now.getMonth() + monthOffset, 1);
+                return generateRecurringEventsForMonth(date.getMonth(), date.getFullYear());
+            }),
+        ]
+            .filter((event) =>
+                event.organizationTags?.includes(organizationTag) &&
+                event.date >= now &&
+                event.date <= calendarCutoff
+            )
+            .sort((a, b) => a.date.getTime() - b.date.getTime())
+            .slice(0, 6)
+        : [];
+
 
     return (
         <div className="min-h-screen flex flex-col bg-[#fbfaf6]">
             <Header />
-            <div className="pt-[69px]" />
+            <div className="pt-[var(--header-height)]" />
 
             <main className="flex-grow container mx-auto px-4 py-12">
-                <Link href="/get-involved">
+                <Link href={isLiturgyOpportunity ? '/liturgy' : '/get-involved'}>
                     <button className="flex items-center gap-2 text-primary/60 hover:text-accent transition-colors mb-8 font-bold uppercase tracking-widest text-xs">
-                        <ArrowLeft size={16} /> Back to Opportunities
+                        <ArrowLeft size={16} />{' '}
+                        {isLiturgyOpportunity
+                            ? 'Back to Liturgy Ministries'
+                            : 'Back to Get Involved'}
                     </button>
                 </Link>
 
@@ -96,55 +159,129 @@ export default function OpportunityDetail() {
                             <h1 className="font-serif text-5xl md:text-6xl font-bold text-primary mb-6 leading-tight">
                                 {details.title}
                             </h1>
-                            <p className="text-xl text-muted-foreground leading-relaxed">
+                            <CmsMarkdown className="text-xl text-muted-foreground">
                                 {details.description}
-                            </p>
+                            </CmsMarkdown>
+                            {(details.date || details.location) && (
+                                <dl className="mt-6 grid gap-4 rounded-2xl border border-primary/10 bg-white p-5 text-sm sm:grid-cols-2">
+                                    {details.date && (
+                                        <div>
+                                            <dt className="font-bold text-primary">Date</dt>
+                                            <dd className="mt-1 text-muted-foreground">{details.date}</dd>
+                                        </div>
+                                    )}
+                                    {details.location && (
+                                        <div>
+                                            <dt className="font-bold text-primary">Location</dt>
+                                            <dd className="mt-1 text-muted-foreground">{details.location}</dd>
+                                        </div>
+                                    )}
+                                </dl>
+                            )}
+                            {details.requirements.length > 0 && (
+                                <ul className="mt-6 space-y-3">
+                                    {details.requirements.map((requirement, index) => (
+                                        <li key={`${requirement}-${index}`} className="flex items-start gap-3 text-sm text-muted-foreground">
+                                            <CheckCircle2 className="mt-0.5 shrink-0 text-green-500" size={18} />
+                                            <span>{requirement}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                            {isLiturgyOpportunity && (
+                                <div className="mt-8 max-w-xl space-y-3">
+                                    <Button
+                                        onClick={() =>
+                                            openSignup({
+                                                id: opportunity.id,
+                                                title: details.title,
+                                                kind: 'volunteer',
+                                            })
+                                        }
+                                        className="w-full bg-primary py-6 text-sm font-bold uppercase tracking-widest text-white shadow-lg shadow-primary/20 hover:bg-primary/90"
+                                    >
+                                        {liturgyPageSettings?.signUpButton ?? 'Sign Up to Help'}
+                                    </Button>
+                                    <div className="grid grid-cols-2 gap-3">
+                                        <Button
+                                            variant="outline"
+                                            onClick={() => openEngagement('suggestion', details.title)}
+                                            className="gap-2 border-primary/15 text-xs font-bold uppercase tracking-widest"
+                                        >
+                                            <MessageSquare size={14} /> {liturgyPageSettings?.suggestionButton ?? 'Suggestion'}
+                                        </Button>
+                                        <Button
+                                            variant="outline"
+                                            onClick={() => openEngagement('referral', details.title)}
+                                            className="gap-2 border-primary/15 text-xs font-bold uppercase tracking-widest"
+                                        >
+                                            <UserPlus size={14} /> {liturgyPageSettings?.referralButton ?? 'Refer'}
+                                        </Button>
+                                    </div>
+                                </div>
+                            )}
+                            {!isLiturgyOpportunity && (
+                                <div className="mt-8 max-w-xl space-y-3">
+                                    <Button
+                                        onClick={() =>
+                                            openSignup({
+                                                id: opportunity.id,
+                                                title: details.title,
+                                                kind:
+                                                    opportunity.id === 'wednesday-faith-formation'
+                                                        ? 'choose'
+                                                        : opportunity.categories?.includes('help')
+                                                          ? 'volunteer'
+                                                          : 'join',
+                                            })
+                                        }
+                                        className="w-full bg-primary py-6 text-sm font-bold uppercase tracking-widest shadow-lg shadow-primary/20 hover:bg-primary/90"
+                                    >
+                                        Fill Interest Form
+                                    </Button>
+                                    {details.signUpLinks.map((link) => (
+                                        <a
+                                            key={`${link.label}-${link.url}`}
+                                            href={link.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="block rounded-full border border-primary/20 bg-white px-4 py-3 text-center text-xs font-bold uppercase tracking-wider text-primary transition-colors hover:border-accent hover:text-accent"
+                                        >
+                                            {link.label}
+                                        </a>
+                                    ))}
+                                </div>
+                            )}
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div className="aspect-video bg-gray-200 rounded-3xl overflow-hidden relative group">
-                                <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&q=80&w=800" alt="Parish Life" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                                <div className="absolute inset-0 bg-primary/20" />
-                            </div>
-                            <div className="aspect-video bg-gray-200 rounded-3xl overflow-hidden relative group">
-                                <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&q=80&w=800" alt="Fellowship" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                                <div className="absolute inset-0 bg-primary/20" />
-                            </div>
-                        </div>
+                        {details.gallery.length > 0 && (
+                            <EventMedia
+                                event={{
+                                    title: details.title,
+                                    image: undefined,
+                                    photos: [],
+                                    gallery: details.gallery,
+                                }}
+                                galleryTitle="Photo Gallery"
+                            />
+                        )}
 
-                        <div className="space-y-8 pt-8">
+                        {details.faqs.length > 0 && <div className="space-y-8 pt-8">
                             <h2 className="font-serif text-3xl font-bold text-primary flex items-center gap-3">
                                 <HelpCircle className="text-accent" /> Frequently Asked Questions
                             </h2>
                             <div className="space-y-6">
                                 {details.faqs.map((faq, i) => (
                                     <div key={i} className="bg-white p-8 rounded-3xl border border-primary/5 shadow-sm">
-                                        <h4 className="font-bold text-primary mb-3">{faq.q}</h4>
-                                        <p className="text-muted-foreground leading-relaxed">{faq.a}</p>
+                                        <h4 className="font-bold text-primary mb-3">{faq.question}</h4>
+                                        <CmsMarkdown className="text-muted-foreground">{faq.answer}</CmsMarkdown>
                                     </div>
                                 ))}
                             </div>
-                        </div>
+                        </div>}
                     </div>
 
                     <div className="space-y-8">
-                        <Card className="p-8 border-none shadow-xl bg-white rounded-[2rem]">
-                            <h3 className="font-serif text-2xl font-bold text-primary mb-6">Ready to Serve?</h3>
-                            <div className="space-y-4 mb-8">
-                                {details.requirements.map((req, i) => (
-                                    <div key={i} className="flex items-start gap-3 text-sm text-muted-foreground">
-                                        <CheckCircle2 className="text-green-500 shrink-0 mt-0.5" size={18} />
-                                        <span>{req}</span>
-                                    </div>
-                                ))}
-                            </div>
-                            <Link href="/get-involved">
-                                <Button className="w-full bg-primary hover:bg-primary/90 py-8 text-sm font-bold uppercase tracking-widest shadow-lg shadow-primary/20">
-                                    Fill Interest Form
-                                </Button>
-                            </Link>
-                        </Card>
-
                         <Card className="p-8 border-none shadow-lg bg-primary text-white rounded-[2rem] relative overflow-hidden">
                             <div className="absolute top-0 right-0 p-4 opacity-10">
                                 <Users size={80} />
@@ -153,7 +290,6 @@ export default function OpportunityDetail() {
                             <div className="space-y-4 relative z-10">
                                 <div className="flex items-center gap-3">
                                     <div className="size-10 rounded-full bg-white/10 flex items-center justify-center">
-                                        <Heart size={20} />
                                     </div>
                                     <div>
                                         <p className="font-bold">{details.contact.name}</p>
@@ -164,14 +300,31 @@ export default function OpportunityDetail() {
                                     <a href={`tel:${details.contact.phone.replace(/\D/g, '')}`} className="flex items-center gap-3 text-sm hover:text-accent transition-colors">
                                         <Phone size={16} /> {details.contact.phone}
                                     </a>
-                                    <a href={`mailto:${details.contact.email}`} className="flex items-center gap-3 text-sm hover:text-accent transition-colors">
-                                        <Mail size={16} /> {details.contact.email}
-                                    </a>
+                                    {details.contact.email && (
+                                        <a href={`mailto:${details.contact.email}`} className="flex items-center gap-3 text-sm hover:text-accent transition-colors">
+                                            <Mail size={16} /> {details.contact.email}
+                                        </a>
+                                    )}
                                 </div>
                             </div>
                         </Card>
                     </div>
                 </div>
+
+                {organizationTag && (
+                    <section className="mt-16 border-t border-primary/10 pt-16">
+                        <div className="mb-10 text-center">
+                            <p className="mb-3 flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-[#9b762f]">
+                                <Calendar size={14} /> On the Calendar
+                            </p>
+                            <h2 className="mb-4 font-serif text-4xl font-bold text-primary">Upcoming Events</h2>
+                        </div>
+                        <UpcomingOrgEvents
+                            events={calendarEvents}
+                            orgName={details.organization}
+                        />
+                    </section>
+                )}
             </main>
 
             <Footer />

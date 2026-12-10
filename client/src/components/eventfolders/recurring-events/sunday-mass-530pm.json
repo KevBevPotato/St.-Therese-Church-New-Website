@@ -1,0 +1,19 @@
+{
+  "time": "5:30 PM",
+  "oneTimeOccurrences": [],
+  "isHidden": false,
+  "location": "Main Sanctuary",
+  "schedule": {
+    "startDate": "2026-11-15",
+    "endDate": "2026-12-06",
+    "recurrenceType": "weekly",
+    "dayOfWeek": "Sunday",
+    "exclusions": []
+  },
+  "title": "Sunday Mass (5:30 PM)",
+  "categories": [
+    {
+      "category": "sacramental"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "isHidden": false,
+  "title": "Daily Mass",
+  "time": "7:30 AM",
+  "location": "Chapel",
+  "schedule": {
+    "startDate": "2026-11-13",
+    "recurrenceType": "weekly",
+    "dayOfWeek": "Monday",
+    "daysOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "exclusions": [],
+    "occurrenceOverrides": [
+      {
+        "date": "2026-11-27",
+        "action": "cancelled",
+        "title": "No Daily Mass"
+      },
+      {
+        "date": "2026-11-26",
+        "action": "override",
+        "title": "Thanksgiving Mass",
+        "time": "9 am"
+      },
+      {
+        "date": "2026-12-08",
+        "action": "override",
+        "title": "Immaculate Conception Holy Day Mass",
+        "time": "7:30am or 7pm",
+        "description": "Holy Day of Oblig-get-to!"
+      },
+      {
+        "date": "2026-12-24",
+        "action": "override",
+        "title": "4pm & 9pm Christmas Mass",
+        "time": "4pm/9pm"
+      },
+      {
+        "date": "2026-12-25",
+        "action": "override",
+        "title": "9am Christmas Mass",
+        "time": "9am"
+      },
+      {
+        "date": "2026-12-31",
+        "action": "override",
+        "title": "Solemnity of Mary 5:30pm",
+        "time": "5:30pm "
+      },
+      {
+        "date": "2027-01-01",
+        "action": "override",
+        "title": "Solemnity of Mary ",
+        "time": "8:30am"
+      }
+    ]
+  },
+  "additionalSchedules": [
+    {
+      "time": "8am",
+      "schedule": {
+        "startDate": "2026-11-07",
+        "recurrenceType": "weekly",
+        "dayOfWeek": "Saturday",
+        "daysOfWeek": [
+          "Saturday"
+        ],
+        "exclusions": [],
+        "occurrenceOverrides": [
+          {
+            "date": "2026-12-26",
+            "action": "override",
+            "title": "No Daily Mass"
+          }
+        ]
+      }
+    }
+  ],
+  "description": "Join us for Daily Mass, Monday through Saturday!",
+  "categories": [
+    {
+      "isHidden": false,
+      "category": "sacramental"
+    }
+  ],
+  "gallery": [
+    {
+      "isHidden": false,
+      "showInCarousel": true
+    }
+  ],
+  "faqItems": [
+    {
+      "isHidden": false
+    }
+  ],
+  "oneTimeOccurrences": []
+}

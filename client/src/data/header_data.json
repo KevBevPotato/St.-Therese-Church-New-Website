@@ -1,0 +1,55 @@
+{
+  "primaryLinks": [
+    { "href": "/", "label": "Home" },
+    { "href": "/about", "label": "About & Staff" },
+    { "href": "/bulletin", "label": "Bulletin" }
+  ],
+  "parishLifeLinks": [
+    {
+      "href": "/join-an-organization",
+      "label": "Join an Organization",
+      "children": [
+        {
+          "href": "/knights-of-columbus",
+          "label": "Knights of Columbus"
+        },
+        {
+          "href": "/catholic-daughters",
+          "label": "Catholic Daughters"
+        },
+        { "href": "/altar-society", "label": "Altar Society" },
+        {
+          "href": "/st-vincent-de-paul-food-drive",
+          "label": "St. Vincent de Paul"
+        }
+      ]
+    },
+    {
+      "href": "/get-involved",
+      "label": "Get Involved",
+      "children": [
+        {
+          "href": "/liturgy",
+          "label": "Liturgy",
+          "children": [
+            { "href": "/lector", "label": "Lector" },
+            { "href": "/usher", "label": "Usher" },
+            { "href": "/altar-server", "label": "Altar Server" },
+            { "href": "/music", "label": "Music Ministry" }
+          ]
+        },
+        { "href": "/connect-groups", "label": "Connect Groups" },
+        { "href": "/faith-formation", "label": "Wednesday Family Faith Formation" },
+        { "href": "/sacraments", "label": "Sacraments" },
+        { "href": "/need-help", "label": "Need Help" },
+        {
+          "href": "/contribute",
+          "label": "Contribute towards a Project"
+        }
+      ]
+    },
+    { "href": "/resources", "label": "Resources" }
+  ],
+  "externalLinks": [{ "href": "https://gods-call.com/", "label": "Vocations" }],
+  "donateUrl": "https://secure.myvanco.com/L-ZAYT/home"
+}

@@ -1,0 +1,16 @@
+{
+  "schedules": [
+    {
+      "title": "Liturgy Sep - Nov",
+      "startDate": "2026-09-06",
+      "endDate": "2026-11-29",
+      "pdfUrl": "/resources/Liturgical+Schedule+SEPT.+6+thru+NOV.+29,+2026.pdf"
+    },
+    {
+      "title": "Liturgy Dec - Jan",
+      "startDate": "2026-11-22",
+      "endDate": "2027-01-31",
+      "pdfUrl": "/uploads/liturgical-schedule-december-2026-thru-february-2027-2-.pdf"
+    }
+  ]
+}

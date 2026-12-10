@@ -11,19 +11,14 @@ import {
     Flower,
     Users,
     Calendar,
-    Heart,
     Cross,
-    Flower2,
 } from 'lucide-react';
 import { getOrganizationById } from '@/data/organizations';
 // ✅ Fixed: use relative path since events.ts is in the same directory
-import { staticEvents, generateRecurringEventsForMonth, type CalendarEvent } from './events';
+import { staticEvents, generateRecurringEventsForMonth, type CalendarEvent } from './eventfolders/events';
 import UpcomingOrgEvents from './UpcomingOrgEvents';
-
-const FORM_URLS = {
-    signUpToHelp: 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=4_1Q5hq9wkK9ouKfeVo9ueKRp4Y-VxtLvUss1gz4yg5UQkFRRTFRUDIzWkcwT0JOODc2MzdaNlVERy4u',
-    referral: 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=4_1Q5hq9wkK9ouKfeVo9ueKRp4Y-VxtLvUss1gz4yg5UNFFTRkFRVkNXWU1VMkc4S1JXVU0yUFFRQy4u',
-};
+import { useInterestSignup } from '@/contexts/InterestSignupContext';
+import { EventMedia } from '@/components/EventMedia';
 
 function getAltarSocietyEvents(): CalendarEvent[] {
     const now = new Date();
@@ -48,6 +43,7 @@ function getAltarSocietyEvents(): CalendarEvent[] {
 }
 
 export default function AltarSociety() {
+    const { openSignup, openEngagement } = useInterestSignup();
     const org = getOrganizationById('altar-society');
     const upcomingEvents = getAltarSocietyEvents();
 
@@ -55,7 +51,7 @@ export default function AltarSociety() {
         return (
             <div className="min-h-screen flex flex-col bg-background">
                 <Header />
-                <div className="pt-[69px]" />
+                <div className="pt-[var(--header-height)]" />
                 <main className="flex-grow py-20 text-center">
                     <p className="text-muted-foreground">Organization not found.</p>
                 </main>
@@ -67,7 +63,7 @@ export default function AltarSociety() {
     return (
         <div className="min-h-screen flex flex-col bg-background">
             <Header />
-            <div className="pt-[69px]" />
+            <div className="pt-[var(--header-height)]" />
 
             {/* Hero */}
             <section className="relative py-20 bg-[#fbfaf6] border-b border-primary/10 overflow-hidden">
@@ -83,13 +79,6 @@ export default function AltarSociety() {
                             <ArrowLeft size={16} /> Back
                         </button>
 
-                        <span className="text-primary/20">|</span>
-
-                        <Link href="/get-involved">
-                            <a className="inline-flex items-center gap-2 text-primary/60 hover:text-accent transition-colors font-bold uppercase tracking-widest text-xs">
-                                All Opportunities
-                            </a>
-                        </Link>
                     </div>
 
                     <div className="max-w-3xl">
@@ -109,11 +98,20 @@ export default function AltarSociety() {
                 </div>
             </section>
 
+            {org.gallery?.length ? (
+                <section className="container mx-auto w-full max-w-6xl px-4 py-12">
+                    <EventMedia
+                        event={{ title: org.name, image: undefined, photos: [], gallery: org.gallery }}
+                        galleryTitle={`${org.name} Gallery`}
+                    />
+                </section>
+            ) : null}
+
             {/* Stats Bar */}
             <section className="bg-primary text-white py-8">
                 <div className="container mx-auto px-4">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-                        {org.stats.map((stat, idx) => (
+                        {(org.stats ?? []).map((stat, idx) => (
                             <div key={idx}>
                                 <p className="text-4xl font-serif font-bold text-accent">{stat.value}</p>
                                 <p className="text-xs uppercase tracking-widest text-white/60 mt-1">{stat.label}</p>
@@ -135,6 +133,11 @@ export default function AltarSociety() {
                                 <div>
                                     <p className="text-xs uppercase tracking-widest text-muted-foreground font-bold mb-1">Meetings</p>
                                     <p className="text-lg font-serif font-bold text-primary">{org.meetingSchedule}</p>
+                                    {org.room && (
+                                        <p className="text-sm text-muted-foreground mt-2">
+                                            Location: <span className="font-semibold text-primary">{org.room}</span>
+                                        </p>
+                                    )}
                                     <p className="text-sm text-muted-foreground mt-1">All women of the parish are welcome.</p>
                                 </div>
                             </div>
@@ -151,6 +154,11 @@ export default function AltarSociety() {
                                     <a href={`tel:${org.contactPhone.replace(/\D/g, '')}`} className="text-sm text-accent hover:underline inline-flex items-center gap-1 mt-1">
                                         <Phone size={12} /> {org.contactPhone}
                                     </a>
+                                    {org.contactEmail && (
+                                        <a href={`mailto:${org.contactEmail}`} className="text-sm text-accent hover:underline inline-flex items-center gap-1 mt-1">
+                                            <Mail size={12} /> {org.contactEmail}
+                                        </a>
+                                    )}
                                 </div>
                             </div>
                         </Card>
@@ -158,17 +166,17 @@ export default function AltarSociety() {
 
                     <div className="flex flex-wrap gap-4 mt-8 justify-center">
                         <Button
-                            onClick={() => window.open(FORM_URLS.signUpToHelp, '_blank', 'noopener,noreferrer')}
+                            onClick={() => openSignup({ id: 'altar-society', title: org.name, kind: 'join' })}
                             className="bg-primary hover:bg-primary/90 text-white px-8 py-6 font-bold uppercase tracking-widest shadow-lg"
                         >
                             <Users size={16} className="mr-2" /> Become a Member
                         </Button>
                         <Button
-                            onClick={() => window.open(FORM_URLS.referral, '_blank', 'noopener,noreferrer')}
+                            onClick={() => openEngagement('referral', org.name)}
                             variant="outline"
                             className="px-8 py-6 font-bold uppercase tracking-widest border-2"
                         >
-                            <Heart size={16} className="mr-2" /> Refer a Member
+                            Refer a Member
                         </Button>
                     </div>
                 </div>
@@ -190,7 +198,7 @@ export default function AltarSociety() {
                     </div>
 
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
-                        {org.officers.map(officer => (
+                        {(org.officers ?? []).map(officer => (
                             <Card
                                 key={officer.id}
                                 className="group overflow-hidden border-2 border-primary/12 bg-white shadow-sm transition-all hover:-translate-y-1 hover:border-primary/30"
@@ -249,15 +257,14 @@ export default function AltarSociety() {
                         </p>
                     </div>
 
-                    {org.members.length === 0 ? (
+                    {(org.members ?? []).length === 0 ? (
                         <div className="text-center py-16 bg-white rounded-2xl border-2 border-dashed border-primary/15">
-                            <Flower2 className="size-12 text-primary/20 mx-auto mb-4" />
                             <p className="text-muted-foreground font-bold">Member gallery coming soon.</p>
                             <p className="text-sm text-muted-foreground mt-2">Photos will be added as they become available.</p>
                         </div>
                     ) : (
                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                            {org.members.map(member => (
+                            {(org.members ?? []).map(member => (
                                 <div key={member.id} className="group">
                                     <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-primary/5 mb-3 flex items-center justify-center shadow-sm border border-primary/10 group-hover:shadow-md transition-all">
                                         {member.photo ? (

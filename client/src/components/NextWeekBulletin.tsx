@@ -15,26 +15,21 @@ import {
     getPdfUrlForWeek,
     formatBulletinRange,
     formatShortDateRange,
+    buildBulletinForRange,
 } from '@/data/bulletins';
 
 /**
  * Bulletin Page - Next Week (Preview)
  *
  * Shows the upcoming bulletin week using the same layout as the current
- * week. If the PDF has not been uploaded yet, displays an "available
- * Saturday morning" banner instead of a "View PDF" button.
+ * week.
  */
 
 function buildNextBulletin(): Bulletin {
     const { start, end } = getNextWeekRange();
-    return {
-        id: `next-${formatBulletinRange(start, end)}`,
-        week: formatBulletinRange(start, end),
-        startDate: start,
-        endDate: end,
-        pdfUrl: getPdfUrlForWeek(start),
-        sections: [],
-    };
+
+    // ✅ Use the shared builder from bulletins.ts instead of the deleted bulletinContent file
+    return buildBulletinForRange(start, end);
 }
 
 export default function NextWeekBulletin() {
@@ -45,7 +40,7 @@ export default function NextWeekBulletin() {
     return (
         <div className="min-h-screen flex flex-col bg-[#fbfaf6]">
             <Header />
-            <div className="pt-[69px]" />
+            <div className="pt-[var(--header-height)]" />
 
             <main className="flex-grow container mx-auto px-4 py-12">
                 {/* Hero Section */}

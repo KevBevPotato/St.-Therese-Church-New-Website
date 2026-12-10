@@ -1,0 +1,42 @@
+{
+  "isHidden": false,
+  "title": "Blood Drive",
+  "time": "3-6:15pm",
+  "location": "St. Therese Parking Lot",
+  "schedule": {
+    "startDate": "2026-12-01",
+    "dayOfWeek": "Monday",
+    "daysOfWeek": [
+      "Monday"
+    ],
+    "recurrenceType": "monthly",
+    "exclusions": [
+      {
+        "date": "2026-12-07"
+      }
+    ],
+    "occurrenceOverrides": [
+      {
+        "date": "2026-12-01",
+        "action": "override"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "isHidden": false,
+      "category": "parishEvents"
+    }
+  ],
+  "gallery": [
+    {
+      "isHidden": false,
+      "showInCarousel": true
+    }
+  ],
+  "faqItems": [
+    {
+      "isHidden": false
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+Please parse the uploaded parish bulletin source into the 14 categories below. Return one valid Markdown (.md) file per category. Use the exact filenames listed here. In your response, show each filename as a label outside its fenced code block, then put only that file's Markdown content inside a ```md code block. Do not put the filename, a title, or any explanation inside the code block. If a category has no source information, show an empty code block for that file.
+
+CMS BULLETIN TITLE
+Also provide the title to enter in the CMS using exactly this format:
+October 10 - October 17th, 2026 (2026-10-10)
+
+Use the bulletin's actual first Saturday, final Saturday, and year. The date in parentheses must be the start date in YYYY-MM-DD format. Use this same title format for every bulletin.
+
+Bulletin date range:
+- Start date (first Saturday): October 10, 2026
+- End date (final Saturday): October 17, 2026
+- These dates are prefilled from the example CMS title. Before parsing a different bulletin, replace both dates above with that bulletin's actual first and final Saturday, and update the CMS title to match.
+
+GENERAL RULES
+- Use only information present in the uploaded files. Do not invent missing names, times, readings, amounts, or details.
+- Preserve names, dates, times, dollar amounts, and wording accurately. Correct obvious OCR errors only when the intended text is unambiguous.
+- If a category has no source information, return an empty file for it.
+- Use Markdown syntax literally. For example, bold text must use two asterisks on each side: **Bolded**. Italic text must use one asterisk on each side: *Italicized*.
+- Do not return HTML in place of Markdown.
+- Use Markdown bullets where specified. Put each entry on its own line.
+- Do not combine separate entries into paragraphs.
+- For schedule categories, use the exact abbreviated date format in the examples below.
+- Do not create or return a `mass_times.md` file. Use `mass_reconciliation_times.md` instead.
+- Do not put Adoration in `mass_reconciliation_times.md`; use `adoration_times.md`.
+- Keep the dates within the requested bulletin range. Use the actual dates in the source; do not guess the year or weekday.
+- At the end, list any unclear or unreadable source details separately under “Questions for staff”. Do not put those questions into the category files.
+
+FILES AND FORMATS
+
+1. mass_reconciliation_times.md
+- Include every Mass and Reconciliation / Confession time for the bulletin date range.
+- Combine all Mass and Reconciliation services for each date into one bullet.
+- Sort date bullets chronologically from the first date through the final date.
+- Within each date bullet, always list every Mass first, then every Reconciliation / Confession.
+- Do not interleave Reconciliation between Mass entries, even when a Reconciliation time occurs earlier in the day.
+- Within the Mass group, list Masses in chronological time order. Within the Reconciliation group, list times in chronological time order.
+- Use `am`/`pm` in lowercase with a space before each abbreviation.
+- Separate services on the same date with a pipe (`|`).
+- Never add a separate Reconciliation bullet or a separate date bullet for the same date.
+- If a date has only a Mass or only Reconciliation, include only the service shown in the source.
+- Format:
+  - **Sat. Dec. 12th**: 9:00 am Mass | 8:00 am Reconciliation
+  - **Sun. Dec. 13th**: 9:00 am Mass | 4:30 pm Mass | 8:00 am Reconciliation | 3:30–4:30 pm Reconciliation
+- Include location or special service details after the relevant service when stated in the source.
+- Include “By appointment” only when it appears in the source, preferably as its own item in the applicable date bullet.
+
+2. adoration_times.md
+- Include every Adoration time for the bulletin date range.
+- Use one bullet per date, combining multiple Adoration periods on the same date.
+- Sort date bullets chronologically from the first date through the final date.
+- Within each date bullet, list Adoration periods in chronological time order.
+- Use `am`/`pm` in lowercase with a space before each abbreviation.
+- Separate multiple periods on the same date with a pipe (`|`).
+- Use the same abbreviated date format as mass_reconciliation_times.md.
+- Format:
+  - **Fri. Dec. 11th**: 8:00–9:00 am with Morning Prayer | 6:00–7:00 pm
+- Include location or special details after the relevant period when stated in the source.
+
+3. announcements.md
+- Include each announcement as a separate bullet.
+- Bold the announcement title, followed by its dates, times, details, and contact information.
+- Format:
+  - **Announcement title** — Date and time. Details. Contact information.
+- Do not omit sign-up instructions, deadlines, or URLs that appear in the source.
+
+4. mass_intentions.md
+- Include intentions chronologically, starting with the first Saturday (start date) and ending with the final Saturday (end date), inclusive.
+- Use one bullet per intention, in this format:
+  - **Saturday, Oct 17th**: Name
+- Include the Mass time after the date if it is given.
+- Preserve intention names and symbols such as † when shown in the source.
+- If an intention is not provided for a day, do not make one up.
+
+5. daily_scriptures.md
+- Include the daily scripture readings chronologically from the first Saturday through the final Saturday, inclusive.
+- Use one bullet per day, in this format:
+  - **Saturday, Oct 17th**: First Reading; Psalm; Second Reading (if listed); Gospel.
+- Preserve book names, chapter and verse references, and reading titles as given.
+- Do not substitute readings from a calendar or another source. If the source does not provide a day’s readings, leave that day out and note it under “Questions for staff”.
+
+6. lectors.md
+- Separate assignments into “This Weekend” and “Next Weekend,” using the actual dates from the source.
+- Under each heading, list each Mass separately in chronological order.
+- Format:
+  ## This Weekend — [date range]
+  - **Saturday, Oct 17th, 4:30 pm**: Reader name(s)
+  - **Sunday, Oct 18th, 8:00 am**: Reader name(s)
+  ## Next Weekend — [date range]
+  - **Saturday, Oct 24th, 4:30 pm**: Reader name(s)
+- Include only assignments supported by the source. Do not infer missing assignments.
+
+7. ushers.md
+- Use the same “This Weekend” / “Next Weekend” structure and date/Mass formatting as lectors.md.
+- List usher assignments for each Mass separately.
+- Do not infer missing assignments.
+
+8. altar_servers.md
+- Use the same “This Weekend” / “Next Weekend” structure and date/Mass formatting as lectors.md.
+- List altar server assignments for each Mass separately.
+- Do not infer missing assignments.
+
+9. contributions.md
+- This section is rendered by the website as one row per line. Each row must use:
+  - Label: $1,234.56
+- Include one bullet per fund or collection, for example:
+  - General/Other: $4,625.00
+  - Building Improvements: $2,639.56
+  - Cash Collections: $200.00
+- Include these summary rows when provided:
+  - Weekly Amount Needed: $16,500.00
+  - Total: $17,738.61
+- Always spell the summary labels exactly “Weekly Amount Needed” and “Total”.
+- Use a colon between the label and amount. Include the dollar sign and two decimal places.
+- Do not put extra colons in a row’s label.
+- Do not calculate, adjust, or assume amounts. If the source provides a total, preserve it exactly; if it does not, do not calculate one.
+- The website compares Total with Weekly Amount Needed to color the total, so keep both labels and amounts on their own lines.
+
+10. prayer_list.md
+- If the source separates urgent/special requests from the regular bulletin prayer list, preserve that distinction.
+- Use this format:
+  **Special Requests**
+  - Name or request as printed
+  **Bulletin List**
+  - Name as printed in long list (i don't want each name bulleted, but rather a huge paragraph)
+- Do not add people from other sources or silently change names.
+
+11. a_little_laugh.md
+- Put each joke or riddle in its own block. Separate joke blocks with a Markdown horizontal rule (`---`) and a blank line before and after the rule. Do not use HTML such as `<br>`.
+- Format the joke/question in bold and its answer in italics:
+  **Why did ...?**
+
+  *Because ...*
+
+  ---
+
+  **What ...?**
+
+  *Answer ...*
+- Preserve the original wording and do not invent punchlines. If the source does not identify an answer, do not make one up.
+
+12. needs.md
+- Include each organization, category, or volunteer need as its own bullet.
+- Format:
+  - **Organization or category**: Requested items, volunteer roles, dates, and contact details.
+- Preserve quantities, deadlines, and contact information from the source.
+
+13. sponsors.md
+- Include one sponsor per bullet.
+- Format:
+  - Business Name (Business Type)
+- If the source includes a sponsorship message or recognition detail, include it after the business type.
+- Do not infer a business type that is not stated.
+
+14. FrMarksMessage.md
+- Include the title in the format `## A Message from Fr. Mark ##`.
+- Break the text into natural paragraphs.
+- Do not change any wording from the source.
+
+OUTPUT
+- First provide the bulletin date range (start date and end date) and the CMS Bulletin Title as a single separate line in the specified format. The title and dates are metadata, not a category file.
+- Then return exactly these 14 Markdown files, in the order listed above. Clearly label each file with its filename outside the code block. Put only that file's Markdown content inside a fenced ```md code block; do not include the filename or any heading in the code block. Use literal Markdown syntax in the code, for example **Bolded Text**.
+- After the files and title, provide “Questions for staff” only if source information was missing, unclear, or unreadable.

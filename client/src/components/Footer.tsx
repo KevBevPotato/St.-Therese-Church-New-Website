@@ -8,9 +8,9 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           {/* About */}
           <div>
-            <h3 className="font-serif font-bold text-lg mb-4">Saint Therese Church</h3>
+            <h3 className="font-serif font-bold text-lg mb-4">Saint Thérèse Church</h3>
             <p className="text-sm opacity-90">
-              The Church of St. Therese the Little Flower, serving the Rapid City community with faith, worship, and service.
+              The Church of St. Thérèse the Little Flower, serving the Rapid City community with faith, worship, and service.
             </p>
           </div>
 
@@ -29,8 +29,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/get-involved" className="hover:opacity-80 transition-opacity block">
-                  Get Involved
+                <Link href="/liturgy" className="hover:opacity-80 transition-opacity block">
+                  Help with the Liturgy
                 </Link>
               </li>
               <li>
@@ -62,8 +62,8 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2">
                 <Mail size={16} />
-                <a href="mailto:sttherese@diorc.org" className="hover:opacity-80 transition-opacity">
-                  sttherese@diorc.org
+                <a href="connie.heeren@strcstaff.org" className="hover:opacity-80 transition-opacity">
+                  connie.heeren@strcstaff.org
                 </a>
               </div>
             </div>
@@ -71,7 +71,20 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-primary-foreground/20 pt-8 text-center text-sm opacity-80">
-          <p>&copy; 2026 Saint Therese Church. All rights reserved.</p>
+          <p>&copy; 2026 Saint Thérèse Church. All rights reserved.</p>
+          <a
+            href="https://destroy.spritefusion.com/?from=badge&url=https%3A%2F%2Fwww.stthereserapidcity.org%2F"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-block"
+          >
+            <img
+              src="https://destroy.spritefusion.com/badge.svg"
+              alt="Destroy this website"
+              width="180"
+              height="40"
+            />
+          </a>
         </div>
       </div>
     </footer>

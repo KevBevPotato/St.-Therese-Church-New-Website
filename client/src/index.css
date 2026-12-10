@@ -166,6 +166,11 @@
     min-width: 0;
   }
 
+  .prose ul {
+    padding-left: 1.5rem;
+    list-style-type: disc;
+  }
+
   @media (min-width: 640px) {
     .container {
       padding-left: 1.5rem; /* 24px - tablet padding */
@@ -179,5 +184,13 @@
       padding-right: 2rem;
       max-width: 1280px; /* Standard content width */
     }
+  }
+
+}
+
+@media (max-width: 639px) {
+  .calendar-grid-cell {
+    aspect-ratio: auto;
+    min-height: 6rem;
   }
 }

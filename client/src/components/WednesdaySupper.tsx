@@ -11,19 +11,13 @@ import {
     Users,
     Utensils,
     ShoppingCart,
-    Sparkles,
     Phone,
     ArrowLeft,
-    Heart,
 } from 'lucide-react';
 import { Link } from 'wouter';
-
-const FORM_URLS = {
-    contribute: 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=4_1Q5hq9wkK9ouKfeVo9ueKRp4Y-VxtLvUss1gz4yg5UMU5XQlRRNEE4TVFXOFdQM0JBODFXWUhURy4u',
-    signUpToHelp: 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=4_1Q5hq9wkK9ouKfeVo9ueKRp4Y-VxtLvUss1gz4yg5UQkFRRTFRUDIzWkcwT0JOODc2MzdaNlVERy4u',
-    suggestion: 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=4_1Q5hq9wkK9ouKfeVo9ueKRp4Y-VxtLvUss1gz4yg5UMjBVRk5PNFk0S0lQS041NjdCNVo2QlkxNS4u',
-    referral: 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=4_1Q5hq9wkK9ouKfeVo9ueKRp4Y-VxtLvUss1gz4yg5UNFFTRkFRVkNXWU1VMkc4S1JXVU0yUFFRQy4u',
-};
+import getInvolvedData from '@/data/get-involved';
+import SupperVolunteerModal from '@/components/SupperVolunteerModal';
+import { useInterestSignup } from '@/contexts/InterestSignupContext';
 
 type RoleName = 'Grocery Pick-up' | 'Food Prep' | 'Food Server' | 'Clean-up Crew';
 
@@ -53,7 +47,7 @@ const roleIcons: Record<RoleName, React.ReactNode> = {
     'Grocery Pick-up': <ShoppingCart size={14} />,
     'Food Prep': <Utensils size={14} />,
     'Food Server': <Users size={14} />,
-    'Clean-up Crew': <Sparkles size={14} />,
+    'Clean-up Crew': null,
 };
 
 // ============================================================
@@ -290,8 +284,19 @@ const monthGroups: MonthGroup[] = (() => {
 })();
 
 export default function WednesdaySupper() {
+    const { openEngagement } = useInterestSignup();
+    const configuredOpportunities = getInvolvedData.opportunities as Array<{
+        id: string;
+        landingPageTitle?: string;
+        landingPageDescription?: string;
+        contactName: string;
+        contactPhone: string;
+    }>;
+    const supperPage = configuredOpportunities.find((item) => item.id === 'supper-week');
     const [expandedMonth, setExpandedMonth] = useState<string>('September-2026');
     const [expandedWeek, setExpandedWeek] = useState<string | null>(null);
+    const [volunteerModalOpen, setVolunteerModalOpen] = useState(false);
+    const [volunteerWeek, setVolunteerWeek] = useState<WednesdayWeek | null>(null);
 
     const totalWeeks = allWeeks.length;
     const sponsoredWeeks = allWeeks.filter(w => w.sponsored).length;
@@ -304,21 +309,22 @@ export default function WednesdaySupper() {
         0
     );
 
-    const openForm = (url: string) => {
-        window.open(url, '_blank', 'noopener,noreferrer');
+    const openVolunteerSignup = (week: WednesdayWeek | null = null) => {
+        setVolunteerWeek(week);
+        setVolunteerModalOpen(true);
     };
 
     return (
         <div className="min-h-screen flex flex-col bg-background">
             <Header />
-            <div className="pt-[69px]" />
+            <div className="pt-[var(--header-height)]" />
 
             {/* Hero */}
             <section className="relative py-20 bg-[#fbfaf6] border-b border-primary/10 overflow-hidden">
                 <div className="container mx-auto px-4">
                     <Link href="/get-involved">
                         <a className="inline-flex items-center gap-2 text-primary/60 hover:text-accent transition-colors mb-6 font-bold uppercase tracking-widest text-xs">
-                            <ArrowLeft size={16} /> Back to All Opportunities
+                            <ArrowLeft size={16} /> Back to Get Involved
                         </a>
                     </Link>
                     <div className="max-w-3xl">
@@ -326,10 +332,10 @@ export default function WednesdaySupper() {
                             Parish Hospitality
                         </p>
                         <h1 className="font-serif text-5xl md:text-6xl font-bold text-primary mb-6 leading-tight">
-                            Wednesday Night Supper
+                            {supperPage?.landingPageTitle ?? 'Wednesday Night Supper'}
                         </h1>
                         <p className="text-lg text-muted-foreground leading-relaxed">
-                            Every Wednesday during the school year, our parish family gathers for supper from 5:30-6:00 PM before Faith Formation classes. Sponsor a week for $200, or sign up to help with grocery pick-up, food prep, serving, or cleanup.
+                            {supperPage?.landingPageDescription ?? 'Every Wednesday during the school year, our parish family gathers for supper from 5:30-6:00 PM before Wednesday Family Faith Formation classes. Sponsor a week for $200, or sign up to help with grocery pick-up, food prep, serving, or cleanup.'}
                         </p>
                     </div>
                 </div>
@@ -361,13 +367,13 @@ export default function WednesdaySupper() {
                     {/* Action Buttons */}
                     <div className="flex flex-wrap gap-4 mb-12 justify-center">
                         <Button
-                            onClick={() => openForm(FORM_URLS.contribute)}
+                            onClick={() => openEngagement('pledge-supper-week')}
                             className="bg-accent hover:bg-accent/90 text-white px-8 py-6 font-bold uppercase tracking-widest shadow-lg"
                         >
-                            <Heart size={16} className="mr-2" /> Sponsor a Week
+                            Sponsor a Week
                         </Button>
                         <Button
-                            onClick={() => openForm(FORM_URLS.signUpToHelp)}
+                            onClick={() => openVolunteerSignup()}
                             variant="outline"
                             className="px-8 py-6 font-bold uppercase tracking-widest border-2"
                         >
@@ -472,7 +478,7 @@ export default function WednesdaySupper() {
                                                                     </div>
                                                                     {!week.sponsored && (
                                                                         <Button
-                                                                            onClick={() => openForm(FORM_URLS.contribute)}
+                                                                            onClick={() => openEngagement('pledge-supper-week')}
                                                                             size="sm"
                                                                             className="bg-accent hover:bg-accent/90 text-white text-xs font-bold uppercase tracking-widest"
                                                                         >
@@ -511,7 +517,7 @@ export default function WednesdaySupper() {
                                                                                     </div>
                                                                                     {!isFull && (
                                                                                         <Button
-                                                                                            onClick={() => openForm(FORM_URLS.signUpToHelp)}
+                                                                                            onClick={() => openVolunteerSignup(week)}
                                                                                             size="sm"
                                                                                             variant="outline"
                                                                                             className="text-xs font-bold uppercase tracking-widest shrink-0"
@@ -539,15 +545,24 @@ export default function WednesdaySupper() {
                     {/* Contact */}
                     <div className="mt-16 text-center bg-white p-8 rounded-2xl border border-primary/10">
                         <p className="text-xs uppercase tracking-widest text-muted-foreground font-bold mb-2">Questions?</p>
-                        <p className="text-lg font-bold text-primary mb-1">Parish Office</p>
-                        <a href="tel:6058675309" className="inline-flex items-center gap-2 text-accent hover:underline">
-                            <Phone size={14} /> (605) 867-5309
+                        <p className="text-lg font-bold text-primary mb-1">{supperPage?.contactName ?? getInvolvedData.settings.contactName}</p>
+                        <a href={`tel:${(supperPage?.contactPhone ?? getInvolvedData.settings.contactPhone).replace(/\D/g, '')}`} className="inline-flex items-center gap-2 text-accent hover:underline">
+                            <Phone size={14} /> {supperPage?.contactPhone ?? getInvolvedData.settings.contactPhone}
                         </a>
                     </div>
                 </div>
             </main>
 
             <Footer />
+            <SupperVolunteerModal
+                isOpen={volunteerModalOpen}
+                onClose={() => {
+                    setVolunteerModalOpen(false);
+                    setVolunteerWeek(null);
+                }}
+                week={volunteerWeek}
+                allWeeks={allWeeks}
+            />
         </div>
     );
 }

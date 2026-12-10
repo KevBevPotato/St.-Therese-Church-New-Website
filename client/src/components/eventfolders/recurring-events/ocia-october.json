@@ -1,0 +1,18 @@
+{
+  "id": "ocia-october",
+  "title": "OCIA",
+  "time": "6:30pm-7:30pm",
+  "location": "Rm 103",
+  "schedule": {
+    "recurrenceType": "weekly",
+    "dayOfWeek": "Monday",
+    "startDate": "2026-10-05",
+    "endDate": "2027-03-28",
+    "exclusions": []
+  },
+  "categories": [
+    {
+      "category": "sacramental"
+    }
+  ]
+}

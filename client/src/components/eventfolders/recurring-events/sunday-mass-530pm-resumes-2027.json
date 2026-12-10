@@ -1,0 +1,18 @@
+{
+  "time": "5:30 PM",
+  "oneTimeOccurrences": [],
+  "isHidden": false,
+  "location": "Main Sanctuary",
+  "schedule": {
+    "startDate": "2027-05-09",
+    "recurrenceType": "weekly",
+    "dayOfWeek": "Sunday",
+    "exclusions": []
+  },
+  "title": "Sunday Mass (5:30 PM)",
+  "categories": [
+    {
+      "category": "sacramental"
+    }
+  ]
+}

@@ -9,21 +9,16 @@ import {
     Phone,
     Mail,
     Shield,
-    Users,
     Calendar,
-    Heart,
     Cross,
-    Flower2,
+    Newspaper,
 } from 'lucide-react';
 import { getOrganizationById } from '@/data/organizations';
-import { staticEvents, generateRecurringEventsForMonth, type CalendarEvent } from '@/components/events';
+import { getCurrentKnightsNewsletters } from '@/lib/knights-newsletters';
+import { staticEvents, generateRecurringEventsForMonth, type CalendarEvent } from '@/components/eventfolders/events';
 import UpcomingOrgEvents from './UpcomingOrgEvents';
-
-const FORM_URLS = {
-    referral: 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=4_1Q5hq9wkK9ouKfeVo9ueKRp4Y-VxtLvUss1gz4yg5UNFFTRkFRVkNXWU1VMkc4S1JXVU0yUFFRQy4u',
-};
-
-const KOC_SIGNUP_URL = 'https://www.kofc.org/get-involved/join-kofc/';
+import { useInterestSignup } from '@/contexts/InterestSignupContext';
+import { EventMedia } from '@/components/EventMedia';
 
 /**
  * Pulls only events tagged with the 'knights-of-columbus' invisible org tag
@@ -52,14 +47,20 @@ function getKoCRelevantEvents(): CalendarEvent[] {
 }
 
 export default function KnightsOfColumbus() {
+    const { openSignup, openEngagement } = useInterestSignup();
     const org = getOrganizationById('knights-of-columbus');
     const upcomingEvents = getKoCRelevantEvents();
+    const visibleMembers = org?.members?.filter((member) => !member.isHidden) ?? [];
+    const visibleOfficers =
+        org?.officers?.filter(
+            officer => !officer.isHidden && !/^\[.*\]$/.test(officer.name.trim()),
+        ) ?? [];
 
     if (!org) {
         return (
             <div className="min-h-screen flex flex-col bg-background">
                 <Header />
-                <div className="pt-[69px]" />
+                <div className="pt-[var(--header-height)]" />
                 <main className="flex-grow py-20 text-center">
                     <p className="text-muted-foreground">Organization not found.</p>
                 </main>
@@ -72,11 +73,15 @@ export default function KnightsOfColumbus() {
         const target = document.getElementById('upcoming-events');
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
+    const showMembersSection = org.hideMembersSection !== true;
+    const showUpcomingEventsSection = org.hideUpcomingEventsSection !== true;
+    const currentNewsletters = getCurrentKnightsNewsletters(org.newsletters);
+    const hasNewsletters = Boolean(org.newsletters?.length);
 
     return (
         <div className="min-h-screen flex flex-col bg-background">
             <Header />
-            <div className="pt-[69px]" />
+            <div className="pt-[var(--header-height)]" />
 
             {/* ✅ NEW HERO: photo background + logo + calendar button */}
             <section
@@ -102,13 +107,6 @@ export default function KnightsOfColumbus() {
                             <ArrowLeft size={16} /> Back
                         </button>
 
-                        <span className="text-white/30">|</span>
-
-                        <Link href="/get-involved">
-                            <a className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors font-bold uppercase tracking-widest text-xs">
-                                All Opportunities
-                            </a>
-                        </Link>
                     </div>
 
                     <div className="flex flex-col md:flex-row items-center gap-8 mb-10">
@@ -145,25 +143,73 @@ export default function KnightsOfColumbus() {
                                 {org.description}
                             </p>
                         </div>
+
+                        <div className="w-full max-w-[260px] shrink-0">
+                            <img
+                                src="/KnightsofColumbus/Knights%20of%20Columbus%20Flyer%20(1024%20x%201536%20px)_Compressed.png"
+                                alt="Knights of Columbus flyer"
+                                className="w-full rounded-2xl border border-white/20 shadow-xl object-cover"
+                            />
+                        </div>
                     </div>
 
                     {/* ✅ Calendar button at the bottom of the hero */}
-                    <div className="flex justify-center md:justify-start">
-                        <button
-                            onClick={scrollToUpcomingEvents}
-                            className="inline-flex items-center gap-2 bg-white hover:bg-[#f4ead5] text-primary px-8 py-4 rounded-full font-bold uppercase tracking-widest text-xs shadow-lg transition-all hover:scale-[1.02] active:scale-95"
-                        >
-                            <Calendar size={16} /> View Upcoming Calendar
-                        </button>
-                    </div>
+                    {(showUpcomingEventsSection || hasNewsletters) && (
+                        <div className="flex flex-wrap justify-center gap-3 md:justify-start">
+                            {showUpcomingEventsSection && (
+                                <Button
+                                    type="button"
+                                    onClick={scrollToUpcomingEvents}
+                                    className="h-12 rounded-full bg-white px-5 py-0 text-[10px] font-bold uppercase tracking-wide text-primary shadow-lg transition-all hover:scale-[1.02] hover:bg-[#f4ead5] active:scale-95 sm:px-8 sm:text-xs sm:tracking-widest"
+                                >
+                                    <Calendar size={16} /> View Upcoming Calendar
+                                </Button>
+                            )}
+                            {currentNewsletters.map((newsletter) => (
+                                <Button
+                                    key={newsletter.pdfUrl}
+                                    asChild
+                                    className="h-12 rounded-full bg-accent px-5 py-0 text-[10px] font-bold uppercase tracking-wide text-white shadow-lg hover:bg-accent/90 sm:px-8 sm:text-xs sm:tracking-widest"
+                                >
+                                    <a
+                                        href={newsletter.pdfUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        <Newspaper size={16} /> {newsletter.title}
+                                    </a>
+                                </Button>
+                            ))}
+                            {hasNewsletters && (
+                                <Button
+                                    asChild
+                                    variant="outline"
+                                    className="h-12 rounded-full border-white/60 bg-white/10 px-5 py-0 text-[10px] font-bold uppercase tracking-wide text-white shadow-lg hover:bg-white/20 hover:text-white sm:px-8 sm:text-xs sm:tracking-widest"
+                                >
+                                    <Link href="/knights-of-columbus/newsletter-archive">
+                                        <Newspaper size={16} /> Newsletter Archive
+                                    </Link>
+                                </Button>
+                            )}
+                        </div>
+                    )}
                 </div>
             </section>
 
-            {/* Stats Bar */}
+            {org.gallery?.length ? (
+                <section className="container mx-auto w-full max-w-6xl px-4 py-12">
+                    <EventMedia
+                        event={{ title: org.name, image: undefined, photos: [], gallery: org.gallery }}
+                        galleryTitle={`${org.name} Gallery`}
+                    />
+                </section>
+            ) : null}
+
+            {/* Stats Bar - Temporarily hidden; keep for future updates.
             <section className="bg-primary text-white py-8">
                 <div className="container mx-auto px-4">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-                        {org.stats.map((stat, idx) => (
+                        {(org.stats ?? []).map((stat, idx) => (
                             <div key={idx}>
                                 <p className="text-4xl font-serif font-bold text-accent">{stat.value}</p>
                                 <p className="text-xs uppercase tracking-widest text-white/60 mt-1">{stat.label}</p>
@@ -172,6 +218,7 @@ export default function KnightsOfColumbus() {
                     </div>
                 </div>
             </section>
+            */}
 
             {/* Meeting Info & CTAs */}
             <section className="py-12 bg-secondary/20 border-b border-primary/10">
@@ -185,6 +232,11 @@ export default function KnightsOfColumbus() {
                                 <div>
                                     <p className="text-xs uppercase tracking-widest text-muted-foreground font-bold mb-1">Meetings</p>
                                     <p className="text-lg font-serif font-bold text-primary">{org.meetingSchedule}</p>
+                                    {org.room && (
+                                        <p className="text-sm text-muted-foreground mt-2">
+                                            Location: <span className="font-semibold text-primary">{org.room}</span>
+                                        </p>
+                                    )}
                                     <p className="text-sm text-muted-foreground mt-1">All Catholic men are welcome to attend.</p>
                                 </div>
                             </div>
@@ -201,33 +253,51 @@ export default function KnightsOfColumbus() {
                                     <a href={`tel:${org.contactPhone.replace(/\D/g, '')}`} className="text-sm text-accent hover:underline inline-flex items-center gap-1 mt-1">
                                         <Phone size={12} /> {org.contactPhone}
                                     </a>
+                                    {org.contactEmail && (
+                                        <a href={`mailto:${org.contactEmail}`} className="text-sm text-accent hover:underline inline-flex items-center gap-1 mt-1">
+                                            <Mail size={12} /> {org.contactEmail}
+                                        </a>
+                                    )}
                                 </div>
                             </div>
                         </Card>
                     </div>
 
-                    <div className="flex flex-wrap gap-4 mt-8 justify-center">
-                        <a
-                            href={KOC_SIGNUP_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white px-8 py-6 font-bold uppercase tracking-widest shadow-lg rounded-md transition-colors"
-                        >
-                            <Users size={16} /> Join the Knights
-                        </a>
+                    <div className="mx-auto mt-8 flex max-w-5xl flex-nowrap items-stretch justify-center gap-3">
                         <Button
-                            onClick={() => window.open(FORM_URLS.referral, '_blank', 'noopener,noreferrer')}
-                            variant="outline"
-                            className="px-8 py-6 font-bold uppercase tracking-widest border-2"
+                            onClick={() =>
+                                openSignup({
+                                    id: 'knights-of-columbus',
+                                    title: org.name,
+                                    kind: 'join',
+                                })
+                            }
+                            className="h-auto min-h-14 min-w-0 flex-1 whitespace-normal break-words bg-accent px-3 py-3 text-center text-xs font-bold uppercase tracking-wide text-white shadow-lg hover:bg-accent/90 sm:px-5 sm:text-sm sm:tracking-widest"
                         >
-                            <Heart size={16} className="mr-2" /> Refer a Knight
+                            Request Local Follow-up
+                        </Button>
+                        {org.joinUrl && (
+                            <a
+                                href={org.joinUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex min-h-14 min-w-0 flex-1 items-center justify-center gap-2 rounded-md bg-primary px-3 py-3 text-center text-xs font-bold uppercase tracking-wide text-white shadow-lg transition-colors hover:bg-primary/90 sm:px-5 sm:text-sm sm:tracking-widest"
+                            >
+                                Official Membership Application
+                            </a>
+                        )}
+                        <Button
+                            onClick={() => openEngagement('referral', org.name)}
+                            variant="outline"
+                            className="h-auto min-h-14 min-w-0 flex-1 whitespace-normal break-words border-2 px-3 py-3 text-center text-xs font-bold uppercase tracking-wide sm:px-5 sm:text-sm sm:tracking-widest"
+                        >
+                            Refer a Knight
                         </Button>
                     </div>
                 </div>
             </section>
 
-            {/* Officers Section */}
-            <section className="py-16 md:py-20 bg-background">
+            {visibleOfficers.length > 0 && <section className="py-16 md:py-20 bg-background">
                 <div className="container mx-auto px-4 max-w-6xl">
                     <div className="text-center mb-12">
                         <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#9b762f] mb-3 flex items-center justify-center gap-2">
@@ -242,7 +312,7 @@ export default function KnightsOfColumbus() {
                     </div>
 
                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-                        {org.officers.map(officer => (
+                        {visibleOfficers.map(officer => (
                             <Card
                                 key={officer.id}
                                 className="group overflow-hidden border-2 border-primary/12 bg-white shadow-sm transition-all hover:-translate-y-1 hover:border-primary/30"
@@ -279,19 +349,31 @@ export default function KnightsOfColumbus() {
                                             <Mail size={11} /> <span className="truncate">{officer.email}</span>
                                         </a>
                                     )}
+                                    {officer.phone && (
+                                        <a
+                                            href={`tel:${officer.phone.replace(/\D/g, '')}`}
+                                            className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary transition-colors mt-2"
+                                        >
+                                            <Phone size={11} /> <span>{officer.phone}</span>
+                                        </a>
+                                    )}
+                                    {officer.bio && (
+                                        <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                                            {officer.bio}
+                                        </p>
+                                    )}
                                 </div>
                             </Card>
                         ))}
                     </div>
                 </div>
-            </section>
+            </section>}
 
-            {/* Members Gallery */}
-            <section className="py-16 md:py-20 bg-secondary/20 border-t border-primary/10">
+            {showMembersSection && <section className="py-16 md:py-20 bg-secondary/20 border-t border-primary/10">
                 <div className="container mx-auto px-4 max-w-6xl">
                     <div className="text-center mb-12">
                         <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#9b762f] mb-3 flex items-center justify-center gap-2">
-                            <Users size={14} /> Our Brotherhood
+                            Our Brotherhood
                         </p>
                         <h2 className="font-serif text-4xl md:text-5xl font-bold text-primary mb-4">
                             Members
@@ -301,15 +383,14 @@ export default function KnightsOfColumbus() {
                         </p>
                     </div>
 
-                    {org.members.length === 0 ? (
+                    {visibleMembers.length === 0 ? (
                         <div className="text-center py-16 bg-white rounded-2xl border-2 border-dashed border-primary/15">
-                            <Flower2 className="size-12 text-primary/20 mx-auto mb-4" />
                             <p className="text-muted-foreground font-bold">Member gallery coming soon.</p>
                             <p className="text-sm text-muted-foreground mt-2">Photos will be added as they become available.</p>
                         </div>
                     ) : (
                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                            {org.members.map(member => (
+                            {visibleMembers.map(member => (
                                 <div key={member.id} className="group">
                                     <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-primary/5 mb-3 flex items-center justify-center shadow-sm border border-primary/10 group-hover:shadow-md transition-all">
                                         {member.photo ? (
@@ -333,15 +414,36 @@ export default function KnightsOfColumbus() {
                                             {member.yearsAsMember} years
                                         </p>
                                     )}
+                                    {member.email && (
+                                        <a
+                                            href={`mailto:${member.email}`}
+                                            className="mt-2 flex items-center justify-center gap-1 text-xs text-muted-foreground hover:text-primary"
+                                        >
+                                            <Mail size={11} /> <span className="max-w-full truncate">{member.email}</span>
+                                        </a>
+                                    )}
+                                    {member.phone && (
+                                        <a
+                                            href={`tel:${member.phone.replace(/\D/g, '')}`}
+                                            className="mt-1 flex items-center justify-center gap-1 text-xs text-muted-foreground hover:text-primary"
+                                        >
+                                            <Phone size={11} /> <span>{member.phone}</span>
+                                        </a>
+                                    )}
+                                    {member.bio && (
+                                        <p className="mt-2 text-center text-xs leading-relaxed text-muted-foreground">
+                                            {member.bio}
+                                        </p>
+                                    )}
                                 </div>
                             ))}
                         </div>
                     )}
                 </div>
-            </section>
+            </section>}
 
             {/* ✅ Upcoming Events — id="upcoming-events" is the scroll target for the hero button */}
-            <section id="upcoming-events" className="py-16 md:py-20 bg-background border-t border-primary/10 scroll-mt-[100px]">
+            {showUpcomingEventsSection && <section id="upcoming-events" className="py-16 md:py-20 bg-background border-t border-primary/10 scroll-mt-[100px]">
                 <div className="container mx-auto px-4 max-w-5xl">
                     <div className="text-center mb-12">
                         <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#9b762f] mb-3 flex items-center justify-center gap-2">
@@ -369,7 +471,7 @@ export default function KnightsOfColumbus() {
                         </Link>
                     </div>
                 </div>
-            </section>
+            </section>}
 
             <Footer />
         </div>
