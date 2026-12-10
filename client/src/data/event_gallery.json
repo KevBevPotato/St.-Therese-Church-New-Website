@@ -1,14 +1,5 @@
 {
   "title": "Parish Event Gallery",
   "description": "Browse posters for upcoming and recurring parish events.",
-  "posters": [
-    {
-      "isHidden": false,
-      "category": "upcoming",
-      "title": "Advent Reconciliation",
-      "mediaUrl": "/uploads/advent-reconciliation.jpg",
-      "startsOn": "2026-11-29",
-      "expiresOn": "2026-12-24"
-    }
-  ]
+  "posters": []
 }
