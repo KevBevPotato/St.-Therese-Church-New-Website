@@ -33,7 +33,7 @@
     if (field && typeof field.set === "function") {
       return field
         .set("widget", "file")
-        .set("media_folder", "client/public/uploads")
+        .set("media_folder", "/client/public/uploads")
         .set("public_folder", "/uploads");
     }
     return field;
