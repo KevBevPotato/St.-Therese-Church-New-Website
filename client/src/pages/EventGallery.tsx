@@ -97,7 +97,7 @@ function PosterMedia({ poster }: { poster: EventGalleryPoster }) {
       <img
         src={poster.mediaUrl}
         alt={poster.title}
-        className="h-[clamp(180px,24vh,300px)] w-full object-cover"
+        className="h-[clamp(180px,24vh,300px)] w-full object-contain"
         loading="eager"
         decoding="async"
         onError={() => setFailed(true)}
