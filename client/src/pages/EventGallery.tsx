@@ -142,7 +142,7 @@ function EventSlideshow({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`View ${poster.title} full size`}
-      className="block overflow-hidden bg-[#f2f0ea] transition-opacity hover:opacity-90"
+      className="block overflow-hidden transition-opacity hover:opacity-90"
     >
       <PosterMedia poster={poster} />
     </a>
@@ -188,11 +188,11 @@ function EventSlideshow({
           className="w-full"
           aria-label={`${categoryLabels[category]} poster carousel`}
         >
-          <CarouselContent className="-ml-2 md:-ml-3">
+          <CarouselContent>
             {posters.map(poster => (
               <CarouselItem
                 key={`${poster.mediaUrl}-${poster.title}`}
-                className="basis-1/2 pl-2 md:basis-1/3 md:pl-3"
+                className="basis-1/2 pl-0 md:basis-1/3"
               >
                 {posterLink(poster)}
               </CarouselItem>
