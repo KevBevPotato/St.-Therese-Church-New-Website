@@ -19,6 +19,7 @@ import {
   faithPotlucks,
   faithFormationEvents,
   faithFormationFaqs,
+  faithFormationDocuments,
   faithFormationSettings,
   type FaithFormationResourceLink,
 } from "../data/faith-formation";
@@ -575,6 +576,43 @@ export default function FaithFormation() {
                   ) : (
                     <p className="py-4 text-muted-foreground">
                       There are no current potluck sign-ups.
+                    </p>
+                  ),
+              },
+              {
+                id: "forms-and-downloads",
+                title: "Forms & Downloads",
+                content:
+                  faithFormationDocuments.length > 0 ? (
+                    <ul className="divide-y divide-primary/10 border-y border-primary/10">
+                      {faithFormationDocuments.map((document, index) => (
+                        <li
+                          key={`${document.file}-${index}`}
+                          className="py-4"
+                        >
+                          <a
+                            href={document.file}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center justify-between gap-4 font-semibold text-primary transition-colors hover:text-accent"
+                          >
+                            <span className="flex items-center gap-2">
+                              <FileText size={16} aria-hidden="true" />
+                              {document.title}
+                            </span>
+                            <ArrowRight size={16} aria-hidden="true" />
+                          </a>
+                          {document.description && (
+                            <p className="mt-2 text-sm text-muted-foreground">
+                              {document.description}
+                            </p>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="py-4 text-muted-foreground">
+                      Forms and downloads will be added soon.
                     </p>
                   ),
               },

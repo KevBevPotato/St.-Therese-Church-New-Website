@@ -42,6 +42,12 @@ export interface FaithFormationEvent {
     resources?: FaithFormationResourceLink[];
 }
 
+export interface FaithFormationDocument {
+    title: string;
+    description?: string;
+    file: string;
+}
+
 export type FaithGroup = 'elementary' | 'middle-school' | 'high-school' | 'adult';
 
 export interface FaithCategory {
@@ -88,6 +94,9 @@ export const faithFormationFaqs: FaithFormationFaq[] =
 
 export const faithFormationEvents: FaithFormationEvent[] =
     visibleFaithFormation.eventsAndFundraisers as FaithFormationEvent[];
+
+export const faithFormationDocuments: FaithFormationDocument[] =
+    (visibleFaithFormation.documents ?? []) as FaithFormationDocument[];
 
 export const substituteTeachers: Catechist[] = [
     {

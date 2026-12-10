@@ -1402,6 +1402,17 @@ collections:
                   picker_utc: false,
                   required: true,
                 }
+          - label: "Forms and Downloads"
+            name: "documents"
+            widget: "list"
+            required: false
+            collapsed: true
+            summary: "{{fields.title}}"
+            hint: "Upload PDFs or other documents that should be available from the Faith Formation page. Publish the entry after uploading."
+            fields:
+              - { label: "Document title", name: "title", widget: "string", required: true }
+              - { label: "Description", name: "description", widget: "text", required: false }
+              - { label: "Document file", name: "file", widget: "file", required: true }
           - label: "Frequently Asked Questions"
             name: "faqs"
             widget: "list"
