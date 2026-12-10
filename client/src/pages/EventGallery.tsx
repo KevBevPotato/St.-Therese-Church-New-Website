@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ExternalLink, ImageIcon } from "lucide-react";
+import { ExternalLink, Grid3X3, Images, ImageIcon } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Card } from "@/components/ui/card";
@@ -16,6 +16,10 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/components/ui/toggle-group";
 import eventGalleryDataRaw from "@/data/event_gallery.json";
 import {
   getArchivedEventGalleryPosters,
@@ -121,6 +125,8 @@ function EventSlideshow({
   posters: EventGalleryPoster[];
   category: EventGallerySection;
 }) {
+  const [view, setView] = useState<"carousel" | "grid">("carousel");
+
   if (posters.length === 0) {
     return (
       <div className="rounded-2xl border border-dashed border-primary/20 bg-primary/[0.03] p-10 text-center text-muted-foreground">
@@ -129,37 +135,78 @@ function EventSlideshow({
     );
   }
 
-  return (
-    <Carousel
-      opts={{ align: "start", loop: posters.length > 3 }}
-      className="w-full"
-      aria-label={`${categoryLabels[category]} poster carousel`}
+  const posterLink = (poster: EventGalleryPoster) => (
+    <a
+      key={`${poster.mediaUrl}-${poster.title}`}
+      href={poster.mediaUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`View ${poster.title} full size`}
+      className="block overflow-hidden bg-[#f2f0ea] transition-opacity hover:opacity-90"
     >
-      <CarouselContent className="-ml-3">
-        {posters.map(poster => (
-          <CarouselItem
-            key={`${poster.mediaUrl}-${poster.title}`}
-            className="basis-1/2 pl-2 md:basis-1/3 md:pl-3"
+      <PosterMedia poster={poster} />
+    </a>
+  );
+
+  return (
+    <div>
+      <div className="mb-4 flex justify-end">
+        <ToggleGroup
+          type="single"
+          value={view}
+          onValueChange={(nextView: "carousel" | "grid" | "") => {
+            if (nextView) setView(nextView);
+          }}
+          variant="outline"
+          aria-label={`${categoryLabels[category]} view`}
+          className="rounded-lg"
+        >
+          <ToggleGroupItem
+            value="carousel"
+            aria-label="Carousel view"
+            className="gap-2 px-3"
           >
-            <a
-              href={poster.mediaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`View ${poster.title} full size`}
-              className="block overflow-hidden rounded-lg bg-[#f2f0ea] transition-opacity hover:opacity-90"
-            >
-              <PosterMedia poster={poster} />
-            </a>
-          </CarouselItem>
-        ))}
-      </CarouselContent>
-      {posters.length > 2 && (
-        <>
-          <CarouselPrevious className="left-2 top-[clamp(75px,10vh,120px)] size-9 border-primary/20 bg-white/95 text-primary shadow-md hover:bg-white" />
-          <CarouselNext className="right-2 top-[clamp(75px,10vh,120px)] size-9 border-primary/20 bg-white/95 text-primary shadow-md hover:bg-white" />
-        </>
+            <Images size={16} aria-hidden="true" />
+            Carousel
+          </ToggleGroupItem>
+          <ToggleGroupItem
+            value="grid"
+            aria-label="Grid view"
+            className="gap-2 px-3"
+          >
+            <Grid3X3 size={16} aria-hidden="true" />
+            Grid
+          </ToggleGroupItem>
+        </ToggleGroup>
+      </div>
+
+      {view === "grid" ? (
+        <div className="grid grid-cols-3 gap-0">{posters.map(posterLink)}</div>
+      ) : (
+        <Carousel
+          opts={{ align: "start", loop: posters.length > 3 }}
+          className="w-full"
+          aria-label={`${categoryLabels[category]} poster carousel`}
+        >
+          <CarouselContent className="-ml-2 md:-ml-3">
+            {posters.map(poster => (
+              <CarouselItem
+                key={`${poster.mediaUrl}-${poster.title}`}
+                className="basis-1/2 pl-2 md:basis-1/3 md:pl-3"
+              >
+                {posterLink(poster)}
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          {posters.length > 2 && (
+            <>
+              <CarouselPrevious className="left-2 top-[clamp(75px,10vh,120px)] size-9 border-primary/20 bg-white/95 text-primary shadow-md hover:bg-white" />
+              <CarouselNext className="right-2 top-[clamp(75px,10vh,120px)] size-9 border-primary/20 bg-white/95 text-primary shadow-md hover:bg-white" />
+            </>
+          )}
+        </Carousel>
       )}
-    </Carousel>
+    </div>
   );
 }
 
