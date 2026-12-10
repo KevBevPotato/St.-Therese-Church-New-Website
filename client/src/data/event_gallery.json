@@ -79,6 +79,13 @@
       "title": "WSDCF",
       "mediaUrl": "/uploads/WSDCF.jpg",
       "category": "recurring"
+    },
+    {
+      "title": "St John Order Form",
+      "mediaUrl": "/uploads/St%20John%20order%20form.jpg",
+      "category": "upcoming",
+      "startsOn": "2026-12-01",
+      "expiresOn": "2026-12-16"
     }
   ]
 }
