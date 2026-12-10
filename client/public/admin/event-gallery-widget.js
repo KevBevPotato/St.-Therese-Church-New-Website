@@ -305,6 +305,46 @@
             onChange: event =>
               this.updatePoster(index, "mediaUrl", event.target.value),
           }),
+          poster.mediaUrl
+            ? h(
+                "div",
+                {
+                  style: {
+                    marginTop: 10,
+                    padding: 8,
+                    border: "1px solid #dbe3ec",
+                    borderRadius: 8,
+                    background: "#f8fafc",
+                  },
+                },
+                poster.mediaUrl.toLowerCase().endsWith(".pdf")
+                  ? h(
+                      "a",
+                      {
+                        href: poster.mediaUrl,
+                        target: "_blank",
+                        rel: "noopener noreferrer",
+                        style: {
+                          color: "#17324f",
+                          fontWeight: 700,
+                        },
+                      },
+                      `Preview PDF: ${poster.title || "Untitled poster"}`
+                    )
+                  : h("img", {
+                      src: poster.mediaUrl,
+                      alt: poster.title || "Event poster preview",
+                      style: {
+                        display: "block",
+                        width: "100%",
+                        maxHeight: "360px",
+                        objectFit: "contain",
+                        borderRadius: 6,
+                        background: "#fff",
+                      },
+                    })
+              )
+            : null,
           h(
             "label",
             {

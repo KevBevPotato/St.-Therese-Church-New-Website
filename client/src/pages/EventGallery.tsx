@@ -42,6 +42,72 @@ function isImage(mediaUrl: string): boolean {
   );
 }
 
+function PosterMedia({ poster }: { poster: EventGalleryPoster }) {
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [poster.mediaUrl]);
+
+  if (failed) {
+    return (
+      <div className="flex min-h-[340px] flex-col items-center justify-center gap-3 px-6 text-center">
+        <ImageIcon className="size-10 text-primary/35" aria-hidden="true" />
+        <p className="font-bold text-primary">Poster preview unavailable</p>
+        <p className="max-w-md text-sm text-muted-foreground">
+          The uploaded file could not be loaded. Open the full-size file or
+          replace it in the CMS.
+        </p>
+        <a
+          href={poster.mediaUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-bold text-white"
+        >
+          <ExternalLink size={16} aria-hidden="true" />
+          Open file
+        </a>
+      </div>
+    );
+  }
+
+  if (isPdf(poster.mediaUrl)) {
+    return (
+      <iframe
+        src={`${poster.mediaUrl}#view=FitH`}
+        title={`${poster.title} poster`}
+        className="h-[70vh] min-h-[340px] w-full rounded-xl bg-white"
+        onError={() => setFailed(true)}
+      />
+    );
+  }
+
+  if (isImage(poster.mediaUrl)) {
+    return (
+      <img
+        src={poster.mediaUrl}
+        alt={poster.title}
+        className="max-h-[70vh] w-full object-contain"
+        loading="eager"
+        decoding="async"
+        onError={() => setFailed(true)}
+      />
+    );
+  }
+
+  return (
+    <a
+      href={poster.mediaUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex flex-col items-center gap-3 rounded-2xl bg-white p-8 text-center text-primary shadow-sm"
+    >
+      <ImageIcon size={40} aria-hidden="true" />
+      <span className="font-bold">Open {poster.title}</span>
+    </a>
+  );
+}
+
 function formatDate(dateKey?: string): string | null {
   if (!dateKey) return null;
   return new Intl.DateTimeFormat("en-US", {
@@ -90,29 +156,7 @@ function EventSlideshow({
     <div>
       <div className="relative overflow-hidden rounded-2xl border border-primary/12 bg-[#f2f0ea]">
         <div className="flex min-h-[340px] items-center justify-center p-3 sm:min-h-[520px] sm:p-6">
-          {isPdf(currentPoster.mediaUrl) ? (
-            <iframe
-              src={`${currentPoster.mediaUrl}#view=FitH`}
-              title={`${currentPoster.title} poster`}
-              className="h-[70vh] min-h-[340px] w-full rounded-xl bg-white"
-            />
-          ) : isImage(currentPoster.mediaUrl) ? (
-            <img
-              src={currentPoster.mediaUrl}
-              alt={currentPoster.title}
-              className="max-h-[70vh] w-full object-contain"
-            />
-          ) : (
-            <a
-              href={currentPoster.mediaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex flex-col items-center gap-3 rounded-2xl bg-white p-8 text-center text-primary shadow-sm"
-            >
-              <ImageIcon size={40} aria-hidden="true" />
-              <span className="font-bold">Open {currentPoster.title}</span>
-            </a>
-          )}
+          <PosterMedia poster={currentPoster} />
         </div>
 
         {posters.length > 1 && (
