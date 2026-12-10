@@ -19,9 +19,24 @@
     if (typeof mediaFile === "string") {
       return mediaFile.startsWith("/") ? mediaFile : `/uploads/${mediaFile}`;
     }
-    const path = mediaFile?.path || mediaFile?.file?.path;
+    let path = mediaFile?.path || mediaFile?.file?.path;
     if (!path) return "";
-    return path.startsWith("/") ? path : `/uploads/${path}`;
+    path = path.replace(/^\/+/, "");
+    if (path.startsWith("uploads/")) return `/${path}`;
+    if (path.startsWith("client/public/uploads/")) {
+      return `/uploads/${path.slice("client/public/uploads/".length)}`;
+    }
+    return `/uploads/${path}`;
+  }
+
+  function mediaField(field) {
+    if (field && typeof field.set === "function") {
+      return field
+        .set("widget", "file")
+        .set("media_folder", "client/public/uploads")
+        .set("public_folder", "/uploads");
+    }
+    return field;
   }
 
   async function existingMediaUrl(file) {
@@ -129,8 +144,8 @@
           let mediaUrl = await existingMediaUrl(file);
           if (!mediaUrl) {
             const result = await this.props.onPersistMedia(file, {
-              field: this.props.field,
-              privateUpload: this.props.field.get("private"),
+              field: mediaField(this.props.field),
+              privateUpload: false,
             });
             mediaUrl = publicMediaPath(
               result?.payload?.file || result?.payload
@@ -172,8 +187,8 @@
       this.setState({ busy: true, error: "" });
       try {
         const result = await this.props.onPersistMedia(file, {
-          field: this.props.field,
-          privateUpload: this.props.field.get("private"),
+          field: mediaField(this.props.field),
+          privateUpload: false,
         });
         const mediaUrl = publicMediaPath(result?.payload?.file || result?.payload);
         if (!mediaUrl) throw new Error("The poster could not be uploaded.");
