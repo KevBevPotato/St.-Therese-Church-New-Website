@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { submitForm } from "@/lib/submit-form";
-import { PARISH_COUNCIL_CANDIDATES } from "@shared/parish-council";
+import { PARISH_COUNCIL_CANDIDATES } from "@shared/parish-council.ts";
 
 export default function ParishCouncilVote() {
   const [selectedCandidates, setSelectedCandidates] = useState<string[]>([]);
