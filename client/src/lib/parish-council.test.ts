@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hasSameOrigin, validateBody } from "../../../api/submit";
+import { hasSameOrigin, validateBody } from "../../../server/submit";
 
 function validVote() {
   return {
