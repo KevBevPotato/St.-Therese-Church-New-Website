@@ -24,6 +24,8 @@ Form submissions may contain personal contact details and, for registrations, in
 - Keep Google service-account credentials server-only. Preview deployments should use a separate test spreadsheet unless production submissions from Preview are intentionally approved. Do not put credentials in `client/`, `VITE_*` variables, public assets, or Git commits. Local `.env.local` is ignored by Git.
 - `VITE_FRONTEND_FORGE_API_KEY` is intentionally sent to browsers for the map integration; treat it as a public, restricted client key, not a secret. Restrict it in the provider dashboard to the production/preview origins and required map APIs, and set quotas. Keep `BUILT_IN_FORGE_API_KEY` server-only.
 - Keep DecapBridge's PKCE backend. The site/bridge identifiers in `client/public/admin/config.yml` are public routing configuration, not credentials. Manage editor membership and bridge/site permissions in their respective services. Do not add a GitHub personal access token to the CMS config.
+- The form API accepts requests from either `stthereserapidcity.org` or `www.stthereserapidcity.org` because Vercel redirects between those hosts. Keep that canonical-host handling when changing origin validation.
+- Vercel Web Analytics records pageviews and anonymous unique visitors. It distinguishes repeated visits by an anonymous visitor identifier, but it does not identify a named person or prove that a visitor is a unique human.
 - Enable available GitHub secret scanning and push protection for this repository, and protect the production branch/deployments. Review Vercel deployment protection so unpublished previews are not unintentionally public.
 
 ## Verification and incident response

@@ -20,6 +20,10 @@ interface ApiResponse {
 const MAX_BODY_BYTES = 20_000;
 const MAX_FIELD_LENGTH = 2_000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const CANONICAL_SITE_HOSTS = new Set([
+  "stthereserapidcity.org",
+  "www.stthereserapidcity.org",
+]);
 
 const ENGAGEMENT_TABS: Record<string, string> = {
   pledge: "Get Involved",
@@ -304,12 +308,18 @@ function requestHost(headers: HeaderMap): string {
   return (Array.isArray(host) ? host[0] : host || "").toLowerCase();
 }
 
-function hasSameOrigin(request: ApiRequest): boolean {
+export function hasSameOrigin(request: ApiRequest): boolean {
   const origin = request.headers.origin;
   if (typeof origin !== "string") return false;
 
   try {
-    return new URL(origin).host.toLowerCase() === requestHost(request.headers);
+    const originHost = new URL(origin).host.toLowerCase();
+    const requestHostName = requestHost(request.headers);
+    return (
+      originHost === requestHostName ||
+      (CANONICAL_SITE_HOSTS.has(originHost) &&
+        CANONICAL_SITE_HOSTS.has(requestHostName))
+    );
   } catch {
     return false;
   }
@@ -376,7 +386,10 @@ export function validateBody(bodyValue: unknown): {
         formType === "faith_formation" &&
         interestId !== "wednesday-faith-formation"
       ) {
-        return { error: "The requested Wednesday Family Faith Formation signup is invalid." };
+        return {
+          error:
+            "The requested Wednesday Family Faith Formation signup is invalid.",
+        };
       }
       if (!["join", "volunteer", "class_registration"].includes(signupKind)) {
         return { error: "The selected signup type is invalid." };
@@ -660,6 +673,12 @@ export function validateBody(bodyValue: unknown): {
     case "parish_council_vote":
       tab = "Parish Council Voting";
       break;
+    case "supper-volunteer":
+      tab = "Get Involved";
+      break;
+    case "lector":
+      tab = "Lector Signup";
+      break;
   }
   return { body, tab };
 }
@@ -709,7 +728,8 @@ async function submitToGoogleSheet(
     getString(body, "project_title") ||
     engagementName ||
     ({
-      faith_formation_registration: "Wednesday Family Faith Formation Registration",
+      faith_formation_registration:
+        "Wednesday Family Faith Formation Registration",
       feedback: "Website Feedback",
       membership: "Parish Membership Registration",
       parish_council_vote: "Parish Council Voting",
@@ -931,8 +951,7 @@ async function submitToGoogleSheet(
             formType: type,
             targetTab: sheet.title,
             rowNumber,
-            reason:
-              error instanceof Error ? error.message : "unexpected_error",
+            reason: error instanceof Error ? error.message : "unexpected_error",
           });
         }
       }
@@ -947,6 +966,15 @@ export default async function handler(
   response.setHeader("Cache-Control", "no-store");
   response.setHeader("X-Content-Type-Options", "nosniff");
   response.setHeader("Vary", "Origin");
+
+  console.info("Form submission request received.", {
+    method: request.method,
+    origin:
+      typeof request.headers.origin === "string"
+        ? request.headers.origin
+        : "missing",
+    host: requestHost(request.headers),
+  });
 
   if (request.method !== "POST") {
     response.setHeader("Allow", "POST");
