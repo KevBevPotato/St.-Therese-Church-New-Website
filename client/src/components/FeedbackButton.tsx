@@ -59,13 +59,9 @@ export default function FeedbackButton() {
     <>
       <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2 sm:bottom-6 sm:right-6">
         <Button asChild className="rounded-full px-4 shadow-lg">
-          <a
-            href="https://forms.gle/njA821UR3RCLXitR7"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a href="/parish-council-vote">
             <ExternalLink />
-            <span>Evening Sunday Mass Survey</span>
+            <span>Vote for Parish Council</span>
           </a>
         </Button>
         <Button

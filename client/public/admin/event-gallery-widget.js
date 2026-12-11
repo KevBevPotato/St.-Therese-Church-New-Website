@@ -206,6 +206,11 @@
       }
     },
 
+    deleteMedia(index) {
+      this.updatePoster(index, "mediaUrl", "");
+      this.setState({ error: "" });
+    },
+
     renderPoster(poster, index) {
       const posters = this.getPosters();
       const inputStyle = fieldStyle();
@@ -360,25 +365,44 @@
                     })
               )
             : null,
-          h(
-            "label",
-            {
-              style: {
-                display: "inline-block",
-                marginTop: 8,
-                color: "#17324f",
-                fontWeight: 600,
-                cursor: "pointer",
-              },
-            },
-            poster.mediaUrl ? "Replace file" : "Upload file",
-            h("input", {
-              type: "file",
-              accept: "image/*,.pdf",
-              style: { display: "block", marginTop: 5 },
-              onChange: event => this.replaceMedia(index, event),
-            })
-          )
+          poster.mediaUrl
+            ? h(
+                "button",
+                {
+                  type: "button",
+                  disabled: this.state.busy,
+                  onClick: () => this.deleteMedia(index),
+                  style: fieldStyle({
+                    width: "auto",
+                    marginTop: 8,
+                    borderColor: "#b91c1c",
+                    color: "#b91c1c",
+                    fontWeight: 600,
+                    cursor: this.state.busy ? "wait" : "pointer",
+                  }),
+                },
+                "Delete uploaded file"
+              )
+            : h(
+                "label",
+                {
+                  style: {
+                    display: "inline-block",
+                    marginTop: 8,
+                    color: "#17324f",
+                    fontWeight: 600,
+                    cursor: this.state.busy ? "wait" : "pointer",
+                  },
+                },
+                "Upload File Directly",
+                h("input", {
+                  type: "file",
+                  accept: "image/*,.pdf",
+                  disabled: this.state.busy,
+                  style: { display: "block", marginTop: 5 },
+                  onChange: event => this.replaceMedia(index, event),
+                })
+              )
         ),
         h(
           "div",
