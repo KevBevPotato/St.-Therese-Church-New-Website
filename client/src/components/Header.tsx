@@ -11,6 +11,7 @@ import { staffMembers } from "../data/staff";
 import { faithCategories } from "@/data/faith-formation";
 import { getEventDetailPath } from "@/data/eventIds";
 import headerData from "@/data/header_data.json";
+import { useParishCouncilVotingOpen } from "@/lib/parish-council-voting";
 
 interface HeaderProps {
   showMassTimes?: boolean;
@@ -390,6 +391,7 @@ export default function Header({
     useState(false);
   const [sundayEveningMassPhase, setSundayEveningMassPhase] =
     useState(getSundayEveningMassPhase);
+  const isParishCouncilVotingOpen = useParishCouncilVotingOpen();
   const headerRef = useRef<HTMLElement>(null);
   const [headerHeight, setHeaderHeight] = useState(69);
   const electionNoticeStorageKey = "parish-council-election-2026-2027";
@@ -411,6 +413,11 @@ export default function Header({
   }, [sundayEveningMassPhase]);
 
   useEffect(() => {
+    if (!isParishCouncilVotingOpen) {
+      setIsElectionNoticeVisible(false);
+      return;
+    }
+
     try {
       setIsElectionNoticeVisible(
         window.localStorage.getItem(electionNoticeStorageKey) !== "dismissed"
@@ -419,7 +426,7 @@ export default function Header({
       setIsElectionNoticeVisible(true);
     }
     setDontShowElectionNoticeAgain(false);
-  }, []);
+  }, [isParishCouncilVotingOpen]);
 
   useEffect(() => {
     const measure = () => {
@@ -799,6 +806,9 @@ export default function Header({
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     Review the candidate biographies, choose your top three candidates, and submit your ballot.
+                  </p>
+                  <p className="mt-3 text-sm font-bold text-primary">
+                    Voting is due by Dec. 20 at 11:59 PM Mountain Time.
                   </p>
                 </div>
               </div>
