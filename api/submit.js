@@ -23713,7 +23713,8 @@ var PARISH_COUNCIL_CANDIDATES = [
   "Bonnie Josten",
   "Josh Kauffman",
   "David Kreman",
-  "Mike Quasney"
+  "Mike Quasney",
+  "Will Dixon"
 ];
 
 // server/submit.ts
