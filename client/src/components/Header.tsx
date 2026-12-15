@@ -778,7 +778,9 @@ export default function Header({
               </div>
               <button
                 type="button"
-                onClick={() => dismissElectionNotice(false)}
+                onClick={() =>
+                  dismissElectionNotice(dontShowElectionNoticeAgain)
+                }
                 aria-label="Close parish council election notice"
                 className="shrink-0 rounded-full p-2 text-white/80 transition-colors hover:bg-white/10 hover:text-white"
               >
@@ -817,7 +819,9 @@ export default function Header({
               <div className="flex items-center justify-end gap-3">
                 <button
                   type="button"
-                  onClick={() => dismissElectionNotice(false)}
+                  onClick={() =>
+                    dismissElectionNotice(dontShowElectionNoticeAgain)
+                  }
                   className="rounded-full px-4 py-3 text-sm font-bold text-primary transition-colors hover:bg-secondary"
                 >
                   Not now
