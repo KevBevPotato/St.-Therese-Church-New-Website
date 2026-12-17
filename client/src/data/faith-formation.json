@@ -460,6 +460,10 @@
                 {
                   "title": "Order Homily - Angelus",
                   "file": "/uploads/FormingFamiliesFormingSaints/Human Formation/00 Order/OrderHomily-Angelus.pdf"
+                },
+                {
+                  "title": "St. Benedict & Order",
+                  "file": "/uploads/FormingFamiliesFormingSaints/Human Formation/00 Order/St. Benedict & Order.pdf"
                 }
               ]
             },
@@ -469,6 +473,10 @@
                 {
                   "title": "Sincerity PowerPoint Notes",
                   "file": "/uploads/FormingFamiliesFormingSaints/Human Formation/01 Sincerity/Sincerity PowerPoint Notes.pdf"
+                },
+                {
+                  "title": "St. Athanasius & Sincerity",
+                  "file": "/uploads/FormingFamiliesFormingSaints/Human Formation/01 Sincerity/St. Athanasius & Sincerity.pdf"
                 }
               ]
             },
@@ -492,6 +500,10 @@
                   "file": "/uploads/FormingFamiliesFormingSaints/Human Formation/02 Chastity/Living_in_the_Light.pdf"
                 },
                 {
+                  "title": "St. Cecilia & Chastity",
+                  "file": "/uploads/FormingFamiliesFormingSaints/Human Formation/02 Chastity/St. Cecilia & Chastity.pdf"
+                },
+                {
                   "title": "Temperance, Virtues and Vices",
                   "file": "/uploads/FormingFamiliesFormingSaints/Human Formation/02 Chastity/Temperance_Virtues_and_Vices.docx.pdf"
                 }
@@ -499,7 +511,12 @@
             },
             {
               "title": "Fortitude",
-              "documents": []
+              "documents": [
+                {
+                  "title": "Fortitude & St. Thomas More",
+                  "file": "/uploads/FormingFamiliesFormingSaints/Human Formation/03 Fortitude/Fortitude & St. Thomas More.pdf"
+                }
+              ]
             },
             {
               "title": "Magnanimity",
@@ -511,6 +528,10 @@
                 {
                   "title": "A Meditation before the Blessed Sacrament (Small)",
                   "file": "/uploads/FormingFamiliesFormingSaints/Human Formation/04 Magnanimity/A Meditation before the Blessed Sacrament Small.pdf"
+                },
+                {
+                  "title": "Magnanimity & St. Ignatius of Loyola",
+                  "file": "/uploads/FormingFamiliesFormingSaints/Human Formation/04 Magnanimity/Magnanimity & St. Ignatius of Loyola.pdf"
                 },
                 {
                   "title": "Magnanimity Slides Handout",
@@ -534,6 +555,10 @@
                 {
                   "title": "Book Resources",
                   "file": "/uploads/FormingFamiliesFormingSaints/Spiritual Formation/00 Sons&DaughtersofGod/Book Resources.pdf"
+                },
+                {
+                  "title": "Spiritual Formation: Sons & Daughters of God",
+                  "file": "/uploads/FormingFamiliesFormingSaints/Spiritual Formation/00 Sons&DaughtersofGod/Spiritual Formation Sons & Daughters of God.pdf"
                 }
               ]
             },
@@ -543,11 +568,37 @@
             },
             {
               "title": "The Eucharist",
-              "documents": []
+              "documents": [
+                {
+                  "title": "Eucharistic Prep Handout",
+                  "file": "/uploads/FormingFamiliesFormingSaints/Spiritual Formation/01 Eucharist/Eucharistic Prep Handout (4).pdf"
+                },
+                {
+                  "title": "Spiritual Formation: The Eucharist",
+                  "file": "/uploads/FormingFamiliesFormingSaints/Spiritual Formation/01 Eucharist/Spiritual Formation The Eucharist.pdf"
+                }
+              ]
             },
             {
               "title": "Sacrifice",
-              "documents": []
+              "documents": [
+                {
+                  "title": "Eucharist Slides for Tonight",
+                  "file": "/uploads/FormingFamiliesFormingSaints/Spiritual Formation/02 Sacrifice/Eucharist Slides for Tonight (2).pdf"
+                },
+                {
+                  "title": "FF Sacrifice",
+                  "file": "/uploads/FormingFamiliesFormingSaints/Spiritual Formation/02 Sacrifice/FF Sacrifice.pdf"
+                },
+                {
+                  "title": "Sacrifice Handout",
+                  "file": "/uploads/FormingFamiliesFormingSaints/Spiritual Formation/02 Sacrifice/Sacrifice Handout (1).pdf"
+                },
+                {
+                  "title": "Sacrifice Slides",
+                  "file": "/uploads/FormingFamiliesFormingSaints/Spiritual Formation/02 Sacrifice/Sacrifice Slides (2).pdf"
+                }
+              ]
             },
             {
               "title": "Angels & Saints",
