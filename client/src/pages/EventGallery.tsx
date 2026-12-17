@@ -1,8 +1,21 @@
 import { useEffect, useState } from "react";
-import { ExternalLink, Grid3X3, Images, ImageIcon } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Grid3X3,
+  Images,
+  ImageIcon,
+  X,
+} from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Card } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import {
   Accordion,
   AccordionContent,
@@ -126,6 +139,29 @@ function EventSlideshow({
   category: EventGallerySection;
 }) {
   const [view, setView] = useState<"carousel" | "grid">("carousel");
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (selectedIndex === null) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        setSelectedIndex(current =>
+          current === null ? null : (current - 1 + posters.length) % posters.length
+        );
+      }
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        setSelectedIndex(current =>
+          current === null ? null : (current + 1) % posters.length
+        );
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [posters.length, selectedIndex]);
 
   if (posters.length === 0) {
     return (
@@ -135,18 +171,32 @@ function EventSlideshow({
     );
   }
 
-  const posterLink = (poster: EventGalleryPoster) => (
-    <a
+  const posterLink = (poster: EventGalleryPoster, index: number) => (
+    <button
       key={`${poster.mediaUrl}-${poster.title}`}
-      href={poster.mediaUrl}
-      target="_blank"
-      rel="noopener noreferrer"
+      type="button"
+      onClick={() => setSelectedIndex(index)}
       aria-label={`View ${poster.title} full size`}
-      className="block overflow-hidden transition-opacity hover:opacity-90"
+      className="block w-full overflow-hidden text-left transition-opacity hover:opacity-90"
     >
       <PosterMedia poster={poster} />
-    </a>
+    </button>
   );
+
+  const selectedPoster =
+    selectedIndex === null ? null : posters[selectedIndex];
+
+  const showPrevious = () => {
+    setSelectedIndex(current =>
+      current === null ? null : (current - 1 + posters.length) % posters.length
+    );
+  };
+
+  const showNext = () => {
+    setSelectedIndex(current =>
+      current === null ? null : (current + 1) % posters.length
+    );
+  };
 
   return (
     <div>
@@ -181,7 +231,9 @@ function EventSlideshow({
       </div>
 
       {view === "grid" ? (
-        <div className="grid grid-cols-3 gap-0">{posters.map(posterLink)}</div>
+        <div className="grid grid-cols-3 gap-0">
+          {posters.map(posterLink)}
+        </div>
       ) : (
         <Carousel
           opts={{ align: "start", loop: posters.length > 4 }}
@@ -197,12 +249,12 @@ function EventSlideshow({
                   : ""
             }
           >
-            {posters.map(poster => (
+            {posters.map((poster, index) => (
               <CarouselItem
                 key={`${poster.mediaUrl}-${poster.title}`}
                 className="basis-1/2 pl-0 md:basis-1/4"
               >
-                {posterLink(poster)}
+                {posterLink(poster, index)}
               </CarouselItem>
             ))}
           </CarouselContent>
@@ -214,6 +266,85 @@ function EventSlideshow({
           )}
         </Carousel>
       )}
+
+      <Dialog
+        open={selectedPoster !== null}
+        onOpenChange={open => {
+          if (!open) setSelectedIndex(null);
+        }}
+      >
+        <DialogContent
+          showCloseButton={false}
+          className="fixed inset-0 left-0 top-0 z-[80] grid h-dvh w-screen max-w-none translate-x-0 translate-y-0 gap-0 overflow-hidden rounded-none border-0 bg-black p-0 sm:max-w-none"
+        >
+          {selectedPoster && (
+            <>
+              <DialogTitle className="sr-only">
+                {selectedPoster.title}
+              </DialogTitle>
+              <div className="absolute left-0 right-0 top-0 z-20 flex items-center justify-between bg-gradient-to-b from-black/75 to-transparent px-4 py-3 text-white">
+                <p className="max-w-[calc(100%-4rem)] truncate font-serif text-lg font-bold">
+                  {selectedPoster.title}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setSelectedIndex(null)}
+                  className="rounded-full p-2 hover:bg-white/20"
+                  aria-label="Close flyer"
+                >
+                  <X size={24} aria-hidden="true" />
+                </button>
+              </div>
+
+              <div className="flex h-dvh items-center justify-center">
+                {isPdf(selectedPoster.mediaUrl) ? (
+                  <iframe
+                    src={`${selectedPoster.mediaUrl}#view=Fit`}
+                    title={`${selectedPoster.title} flyer`}
+                    className="h-full w-full border-0 bg-white"
+                  />
+                ) : isImage(selectedPoster.mediaUrl) ? (
+                  <img
+                    src={selectedPoster.mediaUrl}
+                    alt={selectedPoster.title}
+                    className="h-full w-full object-contain p-2"
+                  />
+                ) : (
+                  <a
+                    href={selectedPoster.mediaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-full bg-white px-5 py-3 font-bold text-primary"
+                  >
+                    Open {selectedPoster.title}
+                  </a>
+                )}
+              </div>
+
+              {posters.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={showPrevious}
+                    className="absolute left-3 top-1/2 z-20 size-12 -translate-y-1/2 rounded-full bg-black/55 text-white hover:bg-black/75"
+                    aria-label="Previous flyer"
+                  >
+                    <ChevronLeft className="mx-auto" size={32} aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={showNext}
+                    className="absolute right-3 top-1/2 z-20 size-12 -translate-y-1/2 rounded-full bg-black/55 text-white hover:bg-black/75"
+                    aria-label="Next flyer"
+                  >
+                    <ChevronRight className="mx-auto" size={32} aria-hidden="true" />
+                  </button>
+                </>
+              )}
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

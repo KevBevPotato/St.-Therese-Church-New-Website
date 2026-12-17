@@ -808,7 +808,7 @@ export default function Header({
                     Review the candidate biographies, choose your top three candidates, and submit your ballot.
                   </p>
                   <p className="mt-3 text-sm font-bold text-primary">
-                    Voting is due by Dec. 20 at 11:59 PM Mountain Time.
+                    Voting is due by Dec. 23 at 11:59 PM Mountain Time.
                   </p>
                 </div>
               </div>
