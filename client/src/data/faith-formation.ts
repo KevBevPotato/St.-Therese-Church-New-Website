@@ -48,6 +48,22 @@ export interface FaithFormationDocument {
     file: string;
 }
 
+export interface FormationDocument {
+    title: string;
+    file: string;
+}
+
+export interface FormationSubsection {
+    title: string;
+    documents?: FormationDocument[];
+}
+
+export interface FormationSection {
+    title: string;
+    documents?: FormationDocument[];
+    subSections?: FormationSubsection[];
+}
+
 export type FaithGroup = 'elementary' | 'middle-school' | 'high-school' | 'adult';
 
 export interface FaithCategory {
@@ -65,6 +81,7 @@ export interface FaithCategory {
     photos: string[];
     resources: Resource[];
     aboutText: string;
+    formationSections?: FormationSection[];
 }
 
 interface FaithFormationButtonSettings {

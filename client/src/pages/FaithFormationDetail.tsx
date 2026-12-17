@@ -25,6 +25,7 @@ import {
     type FaithCategory,
 } from '@/data/faith-formation';
 import CmsMarkdown from '@/components/CmsMarkdown';
+import MinimalAccordion from '@/components/MinimalAccordion';
 
 /**
  * Wednesday Family Faith Formation Program Detail Page
@@ -229,6 +230,55 @@ export default function FaithFormationDetail() {
                 </div>
             </section>
 
+            {category.id === 'adult-education' && category.formationSections && (
+                <section className="border-y border-primary/10 bg-white py-16 md:py-20">
+                    <div className="container mx-auto max-w-5xl px-4">
+                        <MinimalAccordion
+                            items={[
+                                {
+                                    id: 'forming-families-forming-saints',
+                                    title: 'Forming Families, Forming Saints by Fr. Carter Griffin',
+                                    content: (
+                                        <MinimalAccordion
+                                            nested
+                                            items={category.formationSections.map((section, sectionIndex) => ({
+                                                id: `formation-${sectionIndex}`,
+                                                title: section.title,
+                                                content: (
+                                                    <div>
+                                                        {section.subSections && section.subSections.length > 0 && (
+                                                            <MinimalAccordion
+                                                                nested
+                                                                items={section.subSections.map((subSection, subSectionIndex) => ({
+                                                                    id: `formation-${sectionIndex}-${subSectionIndex}`,
+                                                                    title: subSection.title,
+                                                                    content: (
+                                                                        <FormationDocuments
+                                                                            documents={subSection.documents}
+                                                                            emptyMessage="Documents for this subsection will be added soon."
+                                                                        />
+                                                                    ),
+                                                                }))}
+                                                            />
+                                                        )}
+                                                        <FormationDocuments
+                                                            documents={section.documents}
+                                                            emptyMessage={section.subSections?.length
+                                                                ? undefined
+                                                                : 'Documents for this formation section will be added soon.'}
+                                                        />
+                                                    </div>
+                                                ),
+                                            }))}
+                                        />
+                                    ),
+                                },
+                            ]}
+                        />
+                    </div>
+                </section>
+            )}
+
             {/* ============== CATECHISTS ============== */}
             {category.catechists && category.catechists.length > 0 && (
                 <section className="py-16 md:py-20 bg-white border-t border-primary/10">
@@ -370,6 +420,41 @@ export default function FaithFormationDetail() {
 
             <Footer />
         </div>
+    );
+}
+
+function FormationDocuments({
+    documents,
+    emptyMessage,
+}: {
+    documents?: { title: string; file: string }[];
+    emptyMessage?: string;
+}) {
+    if (!documents?.length) {
+        return emptyMessage ? (
+            <p className="py-4 text-sm text-muted-foreground">{emptyMessage}</p>
+        ) : null;
+    }
+
+    return (
+        <ul className="divide-y divide-primary/10 border-y border-primary/10">
+            {documents.map((document) => (
+                <li key={`${document.file}-${document.title}`}>
+                    <a
+                        href={document.file}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-between gap-4 py-4 font-semibold text-primary transition-colors hover:text-accent"
+                    >
+                        <span className="flex items-center gap-2">
+                            <FileText size={16} aria-hidden="true" />
+                            {document.title}
+                        </span>
+                        <ChevronRight size={16} aria-hidden="true" />
+                    </a>
+                </li>
+            ))}
+        </ul>
     );
 }
 
