@@ -197,43 +197,11 @@ export default function FaithFormationDetail() {
             </section>
 
             {/* ============== ABOUT ============== */}
-            <section className="py-16 md:py-20 bg-[#fbfaf6]">
-                <div className="container mx-auto px-4 max-w-4xl">
-                    <div className="text-center mb-10">
-                        <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#9b762f] mb-3 flex items-center justify-center gap-2">
-                            <BookOpen size={14} /> About This Program
-                        </p>
-                        <h2 className="font-serif text-4xl md:text-5xl font-bold text-primary">
-                            What to Expect
-                        </h2>
-                    </div>
-
-                    <Card className="p-10 border-none shadow-xl bg-white rounded-3xl">
-                        <CmsMarkdown className="text-lg text-muted-foreground">
-                            {category.aboutText || category.longDescription || category.shortDescription}
-                        </CmsMarkdown>
-
-                        {(category as any).details && Array.isArray((category as any).details) && (
-                            <div className="mt-8 pt-8 border-t border-gray-100">
-                                <h3 className="font-serif text-xl font-bold text-primary mb-4">Program Details</h3>
-                                <ul className="space-y-2">
-                                    {((category as any).details as string[]).map((detail, i) => (
-                                        <li key={i} className="flex gap-2 text-sm text-muted-foreground">
-                                            <span className="text-accent mt-1">•</span>
-                                            <span>{detail}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        )}
-                    </Card>
-                </div>
-            </section>
-
-            {category.id === 'adult-education' && category.formationSections && (
-                <section className="border-y border-primary/10 bg-white py-16 md:py-20">
+            {category.id === 'adult-education' && category.formationSections ? (
+                <section className="border-y border-primary/10 bg-[#fbfaf6] py-16 md:py-20">
                     <div className="container mx-auto max-w-5xl px-4">
                         <MinimalAccordion
+                            titleClassName="py-8 text-4xl leading-tight md:text-5xl"
                             items={[
                                 {
                                     id: 'forming-families-forming-saints',
@@ -275,6 +243,39 @@ export default function FaithFormationDetail() {
                                 },
                             ]}
                         />
+                    </div>
+                </section>
+            ) : (
+                <section className="py-16 md:py-20 bg-[#fbfaf6]">
+                    <div className="container mx-auto px-4 max-w-4xl">
+                        <div className="text-center mb-10">
+                            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#9b762f] mb-3 flex items-center justify-center gap-2">
+                                <BookOpen size={14} /> About This Program
+                            </p>
+                            <h2 className="font-serif text-4xl md:text-5xl font-bold text-primary">
+                                What to Expect
+                            </h2>
+                        </div>
+
+                        <Card className="p-10 border-none shadow-xl bg-white rounded-3xl">
+                            <CmsMarkdown className="text-lg text-muted-foreground">
+                                {category.aboutText || category.longDescription || category.shortDescription}
+                            </CmsMarkdown>
+
+                            {(category as any).details && Array.isArray((category as any).details) && (
+                                <div className="mt-8 pt-8 border-t border-gray-100">
+                                    <h3 className="font-serif text-xl font-bold text-primary mb-4">Program Details</h3>
+                                    <ul className="space-y-2">
+                                        {((category as any).details as string[]).map((detail, i) => (
+                                            <li key={i} className="flex gap-2 text-sm text-muted-foreground">
+                                                <span className="text-accent mt-1">•</span>
+                                                <span>{detail}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
+                        </Card>
                     </div>
                 </section>
             )}

@@ -17,9 +17,11 @@ export interface MinimalAccordionItem {
 export default function MinimalAccordion({
   items,
   nested = false,
+  titleClassName,
 }: {
   items: MinimalAccordionItem[];
   nested?: boolean;
+  titleClassName?: string;
 }) {
   return (
     <Accordion
@@ -42,7 +44,8 @@ export default function MinimalAccordion({
           <AccordionTrigger
             className={cn(
               "group items-center py-6 text-left font-serif text-xl font-semibold text-primary hover:no-underline [&>svg]:hidden",
-              nested && "py-4 text-base font-medium"
+              nested && "py-4 text-base font-medium",
+              titleClassName
             )}
           >
             <span className="flex w-full items-center justify-between gap-6">

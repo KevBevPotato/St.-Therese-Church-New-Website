@@ -452,15 +452,50 @@
           "subSections": [
             {
               "title": "Order",
-              "documents": []
+              "documents": [
+                {
+                  "title": "Handout for St. Benedict & Order",
+                  "file": "/uploads/FormingFamiliesFormingSaints/Human Formation/00 Order/Handout for St. Benedict & Order.pdf"
+                },
+                {
+                  "title": "Order Homily - Angelus",
+                  "file": "/uploads/FormingFamiliesFormingSaints/Human Formation/00 Order/OrderHomily-Angelus.pdf"
+                }
+              ]
             },
             {
               "title": "Sincerity",
-              "documents": []
+              "documents": [
+                {
+                  "title": "Sincerity PowerPoint Notes",
+                  "file": "/uploads/FormingFamiliesFormingSaints/Human Formation/01 Sincerity/Sincerity PowerPoint Notes.pdf"
+                }
+              ]
             },
             {
               "title": "Chastity",
-              "documents": []
+              "documents": [
+                {
+                  "title": "Chastity Resources",
+                  "file": "/uploads/FormingFamiliesFormingSaints/Human Formation/02 Chastity/ChastityResources.pdf"
+                },
+                {
+                  "title": "Chastity Slide Notes",
+                  "file": "/uploads/FormingFamiliesFormingSaints/Human Formation/02 Chastity/ChastitySlideNotes.pdf"
+                },
+                {
+                  "title": "Cultivating Chastity at Home",
+                  "file": "/uploads/FormingFamiliesFormingSaints/Human Formation/02 Chastity/Cultivating_Chastity_at_Home.docx.pdf"
+                },
+                {
+                  "title": "Living in the Light",
+                  "file": "/uploads/FormingFamiliesFormingSaints/Human Formation/02 Chastity/Living_in_the_Light.pdf"
+                },
+                {
+                  "title": "Temperance, Virtues and Vices",
+                  "file": "/uploads/FormingFamiliesFormingSaints/Human Formation/02 Chastity/Temperance_Virtues_and_Vices.docx.pdf"
+                }
+              ]
             },
             {
               "title": "Fortitude",
@@ -468,7 +503,24 @@
             },
             {
               "title": "Magnanimity",
-              "documents": []
+              "documents": [
+                {
+                  "title": "A Meditation before the Blessed Sacrament (Big)",
+                  "file": "/uploads/FormingFamiliesFormingSaints/Human Formation/04 Magnanimity/A Meditation before the Blessed Sacrament Big.pdf"
+                },
+                {
+                  "title": "A Meditation before the Blessed Sacrament (Small)",
+                  "file": "/uploads/FormingFamiliesFormingSaints/Human Formation/04 Magnanimity/A Meditation before the Blessed Sacrament Small.pdf"
+                },
+                {
+                  "title": "Magnanimity Slides Handout",
+                  "file": "/uploads/FormingFamiliesFormingSaints/Human Formation/04 Magnanimity/Magnanimity Slides Handout.pdf"
+                },
+                {
+                  "title": "Magnanimity Text",
+                  "file": "/uploads/FormingFamiliesFormingSaints/Human Formation/04 Magnanimity/Magnanimity Text.pdf"
+                }
+              ]
             }
           ],
           "documents": []
@@ -478,7 +530,12 @@
           "subSections": [
             {
               "title": "Sons and Daughters of God",
-              "documents": []
+              "documents": [
+                {
+                  "title": "Book Resources",
+                  "file": "/uploads/FormingFamiliesFormingSaints/Spiritual Formation/00 Sons&DaughtersofGod/Book Resources.pdf"
+                }
+              ]
             },
             {
               "title": "Supernatural Outlook",
