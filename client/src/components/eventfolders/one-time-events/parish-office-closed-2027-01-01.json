@@ -1,0 +1,12 @@
+{
+  "id": "parish-office-closed-2027-01-01",
+  "title": "Parish Offices Closed",
+  "date": "2027-01-01",
+  "time": "All Day",
+  "location": "Parish Office",
+  "categories": [
+    {
+      "category": "parishEvents"
+    }
+  ]
+}

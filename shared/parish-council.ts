@@ -4,4 +4,5 @@ export const PARISH_COUNCIL_CANDIDATES = [
   "Josh Kauffman",
   "David Kreman",
   "Mike Quasney",
+  "Will Dixon",
 ] as const;

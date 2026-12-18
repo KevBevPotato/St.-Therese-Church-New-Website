@@ -12,10 +12,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { submitForm } from "@/lib/submit-form";
+import { useParishCouncilVotingOpen } from "@/lib/parish-council-voting";
 
 const inputClassName = "mt-1 w-full";
 
 export default function FeedbackButton() {
+  const isParishCouncilVotingOpen = useParishCouncilVotingOpen();
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState<
     "idle" | "sending" | "success" | "error"
@@ -58,12 +60,14 @@ export default function FeedbackButton() {
   return (
     <>
       <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2 sm:bottom-6 sm:right-6">
-        <Button asChild className="rounded-full px-4 shadow-lg">
-          <a href="/parish-council-vote">
-            <ExternalLink />
-            <span>Vote for Parish Council</span>
-          </a>
-        </Button>
+        {isParishCouncilVotingOpen && (
+          <Button asChild className="rounded-full px-4 shadow-lg">
+            <a href="/parish-council-vote">
+              <ExternalLink />
+              <span>Vote for Parish Council</span>
+            </a>
+          </Button>
+        )}
         <Button
           type="button"
           className="rounded-full px-4 shadow-lg"

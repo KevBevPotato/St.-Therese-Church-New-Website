@@ -9,6 +9,20 @@
     "dayOfWeek": "Friday",
     "exclusions": []
   },
+  "additionalSchedules": [
+    {
+      "time": "7:00 AM - 8:00 AM",
+      "schedule": {
+        "startDate": "2026-11-14",
+        "recurrenceType": "weekly",
+        "dayOfWeek": "Saturday",
+        "daysOfWeek": [
+          "Saturday"
+        ],
+        "exclusions": []
+      }
+    }
+  ],
   "title": "Holy Hour",
   "categories": [
     {
