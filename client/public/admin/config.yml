@@ -270,6 +270,28 @@ collections:
             }
           - { label: "Email", name: "email", widget: "string" , required: false }
           - { label: "Address", name: "address", widget: "markdown" , required: false }
+      - file: "client/src/data/event_gallery.json"
+        label: "Event Gallery"
+        name: "event_gallery_file"
+        fields:
+          - {
+              label: "Page Title",
+              name: "title",
+              widget: "string",
+              required: true,
+              default: "Parish Event Gallery",
+            }
+          - {
+              label: "Page Description",
+              name: "description",
+              widget: "text",
+              required: false,
+            }
+          - label: "Event Posters"
+            name: "posters"
+            widget: "event-gallery-posters"
+            required: false
+            hint: "Choose multiple files to create one gallery entry per upload. Leave expiration dates blank for ongoing posters."
   - name: "navigation"
     label: "Header"
     files:
@@ -1005,32 +1027,6 @@ collections:
                   widget: "file",
                   required: false,
                 }
-  - name: "event_gallery"
-    label: "Home (/): Event Gallery"
-    files:
-      - file: "client/src/data/event_gallery.json"
-        label: "Parish Event Posters"
-        name: "event_gallery_file"
-        fields:
-          - {
-              label: "Page Title",
-              name: "title",
-              widget: "string",
-              required: true,
-              default: "Parish Event Gallery",
-            }
-          - {
-              label: "Page Description",
-              name: "description",
-              widget: "text",
-              required: false,
-            }
-          - label: "Event Posters"
-            name: "posters"
-            widget: "event-gallery-posters"
-            required: false
-            hint: "Choose multiple files to create one gallery entry per upload. Leave expiration dates blank for ongoing posters."
-
   - name: "resources"
     label: "Resources (/resources)"
     files:
