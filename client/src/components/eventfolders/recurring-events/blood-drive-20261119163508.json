@@ -10,6 +10,7 @@
       "Monday"
     ],
     "recurrenceType": "monthly",
+    "ordinalWeek": "1",
     "exclusions": [
       {
         "date": "2026-12-07"

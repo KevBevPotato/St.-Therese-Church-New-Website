@@ -112,40 +112,42 @@ export default function FaithFormationDetail() {
                             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
                                 {category.shortDescription}
                             </p>
-                            <div className="flex flex-wrap gap-4 mt-8">
-                                {faithFormationSettings.showRegistrationButton !== false && (
-                                    faithFormationSettings.registrationUrl || faithFormationSettings.registrationFlyer ? (
-                                        <a
-                                            href={faithFormationSettings.registrationUrl || faithFormationSettings.registrationFlyer}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="inline-flex items-center rounded-md bg-accent px-8 py-6 font-bold uppercase tracking-widest text-white shadow-lg transition-colors hover:bg-accent/90"
-                                        >
-                                            {faithFormationSettings.registrationLabel || "Register Your Child"}
-                                        </a>
-                                    ) : (
-                                        <Link href="/faith-formation#register">
-                                            <Button
-                                                size="lg"
-                                                className="bg-accent hover:bg-accent/90 text-white px-8 py-6 font-bold uppercase tracking-widest shadow-lg"
+                            {category.id !== 'adult-education' && (
+                                <div className="flex flex-wrap gap-4 mt-8">
+                                    {faithFormationSettings.showRegistrationButton !== false && (
+                                        faithFormationSettings.registrationUrl || faithFormationSettings.registrationFlyer ? (
+                                            <a
+                                                href={faithFormationSettings.registrationUrl || faithFormationSettings.registrationFlyer}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center rounded-md bg-accent px-8 py-6 font-bold uppercase tracking-widest text-white shadow-lg transition-colors hover:bg-accent/90"
                                             >
                                                 {faithFormationSettings.registrationLabel || "Register Your Child"}
-                                            </Button>
-                                        </Link>
-                                    )
-                                )}
-                                {faithFormationSettings.showClassroomMapButton !== false &&
-                                    (faithFormationSettings.classroomMapUrl || faithFormationSettings.classroomMapFlyer) && (
-                                    <a
-                                        href={faithFormationSettings.classroomMapUrl || faithFormationSettings.classroomMapFlyer}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-2 bg-white text-accent border-2 border-accent hover:bg-accent/10 px-8 py-3 font-bold uppercase tracking-widest shadow-lg transition-all rounded-md"
-                                    >
-                                        <FileText size={18} /> {faithFormationSettings.classroomMapLabel}
-                                    </a>
-                                )}
-                            </div>
+                                            </a>
+                                        ) : (
+                                            <Link href="/faith-formation#register">
+                                                <Button
+                                                    size="lg"
+                                                    className="bg-accent hover:bg-accent/90 text-white px-8 py-6 font-bold uppercase tracking-widest shadow-lg"
+                                                >
+                                                    {faithFormationSettings.registrationLabel || "Register Your Child"}
+                                                </Button>
+                                            </Link>
+                                        )
+                                    )}
+                                    {faithFormationSettings.showClassroomMapButton !== false &&
+                                        (faithFormationSettings.classroomMapUrl || faithFormationSettings.classroomMapFlyer) && (
+                                        <a
+                                            href={faithFormationSettings.classroomMapUrl || faithFormationSettings.classroomMapFlyer}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center gap-2 bg-white text-accent border-2 border-accent hover:bg-accent/10 px-8 py-3 font-bold uppercase tracking-widest shadow-lg transition-all rounded-md"
+                                        >
+                                            <FileText size={18} /> {faithFormationSettings.classroomMapLabel}
+                                        </a>
+                                    )}
+                                </div>
+                            )}
                         </div>
                         <aside className="border-l-2 border-[#b8954f] pl-6 md:mb-1">
                             <p className="font-serif text-2xl italic leading-snug text-primary">
@@ -162,7 +164,8 @@ export default function FaithFormationDetail() {
             {/* ============== MEETING INFO ============== */}
             <section className="py-12 bg-white border-b border-primary/10">
                 <div className="container mx-auto px-4">
-                    <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                    <div className={`grid gap-6 max-w-4xl mx-auto ${category.id === 'adult-education' ? 'md:grid-cols-1' : 'md:grid-cols-2'}`}>
+                        {category.id !== 'adult-education' && (
                         <Card className="p-8 border-2 border-primary/10">
                             <div className="flex items-start gap-4">
                                 <div className="size-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
@@ -177,6 +180,7 @@ export default function FaithFormationDetail() {
                                 </div>
                             </div>
                         </Card>
+                        )}
 
                         <Card className="p-8 border-2 border-primary/10">
                             <div className="flex items-start gap-4">
@@ -361,37 +365,28 @@ export default function FaithFormationDetail() {
                 </section>
             )}
 
-            {/* ============== PHOTO CAROUSEL PLACEHOLDER ============== */}
-            <section className="py-16 md:py-20 bg-secondary/20 border-t border-primary/10">
-                <div className="container mx-auto px-4 max-w-5xl">
-                    <div className="text-center mb-10">
-                        <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#9b762f] mb-3">
-                            Life in the Program
-                        </p>
-                        <h2 className="font-serif text-4xl md:text-5xl font-bold text-primary">
-                            Photos
-                        </h2>
-                    </div>
-
-                    {/* Replace `category.images` with your actual photo array */}
-                    {category.photos?.length ? (
+            {/* ============== PHOTOS ============== */}
+            {category.photos?.length > 0 && (
+                <section className="py-16 md:py-20 bg-secondary/20 border-t border-primary/10">
+                    <div className="container mx-auto px-4 max-w-5xl">
+                        <div className="text-center mb-10">
+                            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#9b762f] mb-3">
+                                Life in the Program
+                            </p>
+                            <h2 className="font-serif text-4xl md:text-5xl font-bold text-primary">
+                                Photos
+                            </h2>
+                        </div>
                         <PhotoCarousel
                             images={category.photos}
                             objectPosition={faithFormationSettings.programPhotoPosition ?? 'center'}
                         />
-                    ) : (
-                        <Card className="p-16 text-center border-2 border-dashed border-primary/15 bg-white rounded-3xl">
-                            <BookOpen className="size-12 text-primary/20 mx-auto mb-4" />
-                            <p className="text-muted-foreground font-bold">Photos coming soon!</p>
-                            <p className="text-sm text-muted-foreground mt-2">
-                                Photos from this year's program will be shared here as they're available.
-                            </p>
-                        </Card>
-                    )}
-                </div>
-            </section>
+                    </div>
+                </section>
+            )}
 
             {/* ============== CONTACT CTA ============== */}
+            {category.id !== 'adult-education' && (
             <section className="py-16 bg-[#fbfaf6] border-t border-primary/10">
                 <div className="container mx-auto px-4 max-w-3xl text-center">
                     <h2 className="font-serif text-3xl md:text-4xl font-bold text-primary mb-4">
@@ -418,6 +413,7 @@ export default function FaithFormationDetail() {
                     </div>
                 </div>
             </section>
+            )}
 
             <Footer />
         </div>

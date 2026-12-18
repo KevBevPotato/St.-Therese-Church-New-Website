@@ -5,11 +5,17 @@
   "time": "5:30-7:30pm",
   "location": "St. Therese Church",
   "schedule": {
-    "startDate": "2026-10-21",
-    "endDate": "2027-05-12",
+    "startDate": "2026-09-02",
+    "endDate": "2027-05-19",
     "recurrenceType": "weekly",
     "dayOfWeek": "Wednesday",
     "exclusions": [
+      {
+        "date": "2026-10-07"
+      },
+      {
+        "date": "2026-10-14"
+      },
       {
         "date": "2026-11-04"
       },
@@ -38,14 +44,60 @@
         "date": "2027-03-31"
       },
       {
+        "date": "2027-04-07"
+      },
+      {
         "date": "2027-05-05"
       }
     ],
     "occurrenceOverrides": [
       {
+        "date": "2026-09-02",
+        "action": "override",
+        "title": "Wednesday Family Faith Formation - Fall Kickoff",
+        "time": "4:30 PM"
+      },
+      {
+        "date": "2026-09-09",
+        "action": "override",
+        "title": "Wednesday Family Faith Formation - Teacher Meet & Greet Potluck",
+        "time": "5:30-7:30pm"
+      },
+      {
         "date": "2026-11-25",
         "action": "override",
-        "title": "No Wednesday Family Faith Formation!"
+        "title": "NO CLASS - Thanksgiving break",
+        "time": "No class"
+      },
+      {
+        "date": "2026-12-23",
+        "action": "override",
+        "title": "NO CLASS - Christmas break",
+        "time": "No class"
+      },
+      {
+        "date": "2026-12-30",
+        "action": "override",
+        "title": "NO CLASS - Christmas break",
+        "time": "No class"
+      },
+      {
+        "date": "2027-03-31",
+        "action": "override",
+        "title": "NO CLASS - Easter",
+        "time": "No class"
+      },
+      {
+        "date": "2027-05-12",
+        "action": "override",
+        "title": "Wednesday Family Faith Formation - Last Class",
+        "time": "5:30-7:30pm"
+      },
+      {
+        "date": "2027-05-19",
+        "action": "override",
+        "title": "Wednesday Family Faith Formation - Teacher Appreciation Dinner",
+        "time": "5:30-7:30pm"
       }
     ]
   },

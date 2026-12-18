@@ -1,10 +1,11 @@
 {
-  "time": "7:00 PM",
+  "time": "6:00 PM",
   "oneTimeOccurrences": [],
   "isHidden": false,
   "location": "Main Sanctuary",
   "schedule": {
     "startDate": "2026-11-15",
+    "endDate": "2027-04-25",
     "recurrenceType": "weekly",
     "dayOfWeek": "Sunday",
     "exclusions": []
