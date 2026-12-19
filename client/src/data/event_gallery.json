@@ -101,6 +101,13 @@
       "mediaUrl": "/uploads/bishop-s-weekly-podcast.pdf",
       "title": "Bishop's Weekly Podcast",
       "startsOn": "2026-12-19"
+    },
+    {
+      "category": "recurring",
+      "isHidden": false,
+      "mediaUrl": "/uploads/all-sports-poster.pdf",
+      "title": "Rapid City Sports",
+      "startsOn": "2026-12-19"
     }
   ]
 }
