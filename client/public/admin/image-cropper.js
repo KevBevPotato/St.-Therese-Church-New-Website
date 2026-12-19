@@ -583,6 +583,7 @@
     event => {
       const input = event.target;
       if (!(input instanceof HTMLInputElement) || input.type !== "file") return;
+      if (input.dataset.eventGalleryMulti === "true") return;
       if (handledInputs.has(input)) {
         handledInputs.delete(input);
         return;

@@ -98,7 +98,7 @@
       "slug": "kevin-baltzer",
       "phone": "(605) 342-1556 Ext. 6",
       "photo": "/Kevin-Baltzer.jpg",
-      "duties": "I'm in charge of Adult & Family Ministry, which is being taught on Wednesdays — see the \"Faith Formation\" tab for more information.\nI'm also the staff designated IT guy who built this new website and will keep it running and updated!",
+      "duties": "I'm in charge of Adult & Family Ministry, which is being taught on Wednesdays — see the \"Wednesday Family Faith Formation\" tab for more information.\nI'm also the staff designated IT guy who built this new website and will keep it running and updated!",
       "isHidden": false,
       "officeRoom": "101",
       "titles": [
@@ -144,7 +144,7 @@
       "slug": "melanie-karp",
       "phone": "(605) 342-1556 Ext. 4",
       "photo": "/MelanieKarp.jpg",
-      "duties": "I work along side Connie in the office by answering phones, maintaining member records, taking care of most of the bulletin boards, helping organize many of the adult events in the church and presenting book studies to encourage continued faith formation in adults.",
+      "duties": "I work along side Connie in the office by answering phones, maintaining member records, taking care of most of the bulletin boards, helping organize many of the adult events in the church and presenting book studies to encourage continued Wednesday Family Faith Formation in adults.",
       "isHidden": false,
       "officeRoom": "111",
       "titles": [
@@ -162,7 +162,7 @@
       "photoFit": "cover"
     },
     {
-      "bio": "Anthony Flores is a dedicated member of the St. Thérèse the Little Flower parish community, serving as the OCIA Coordinator. With a deep commitment to faith formation, Anthony guides individuals through the process of becoming fully initiated members of the Catholic Church.",
+      "bio": "Anthony Flores is a dedicated member of the St. Thérèse the Little Flower parish community, serving as the OCIA Coordinator. With a deep commitment to Wednesday Family Faith Formation, Anthony guides individuals through the process of becoming fully initiated members of the Catholic Church.",
       "name": "Anthony Flores",
       "slug": "anthony-flores",
       "photo": "/AnthonyFlores.jpg",
@@ -299,7 +299,7 @@
           "title": "Vice-President"
         },
         {
-          "title": "Faith Formation"
+          "title": "Wednesday Family Faith Formation"
         }
       ],
       "photoPosition": "center 25%",

@@ -113,7 +113,8 @@ export function getAllScheduledWeeks(): Array<{ start: Date; end: Date; pdfUrl?:
 
 // --- CMS to UI Mapper ---
 const CATEGORY_MAP = [
-    { key: 'mass_times', label: 'Mass Times' },
+    { key: 'mass_reconciliation_times', label: 'Mass & Reconciliation' },
+    { key: 'adoration_times', label: 'Adoration' },
     { key: 'announcements', label: 'Announcements' },
     { key: 'message_from_fr_mark', label: 'A Message from Fr. Mark' },
     { key: 'new_parishioners', label: 'New Parishioners' },
@@ -135,11 +136,15 @@ export function buildBulletinForRange(start: Date, end: Date) {
     );
 
     const sections = CATEGORY_MAP
-        .filter(cat => data?.[cat.key])
+        .filter(cat => data?.[cat.key] || (cat.key === 'mass_reconciliation_times' && data?.mass_times))
         .map(cat => ({
             id: cat.key,
             label: cat.label,
-            content: String(data?.[cat.key] || ""),
+            content: String(
+                data?.[cat.key] ||
+                (cat.key === 'mass_reconciliation_times' ? data?.mass_times : "") ||
+                ""
+            ),
         }));
 
     if (!data) {

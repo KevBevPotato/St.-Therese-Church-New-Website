@@ -30,33 +30,33 @@
       {
         "date": "2026-12-08",
         "action": "override",
-        "title": "Immaculate Conception Mass | 7:30am & 7pm",
-        "time": "7:30am or 7pm",
-        "description": "Holy Day of Oblig-get-to!"
+        "title": "Immaculate Conception Mass | 7:30am",
+        "time": "7:30 AM",
+        "description": "Holy Day of Obligation"
       },
       {
         "date": "2026-12-24",
         "action": "override",
-        "title": "Christmas Eve Mass | 4pm & 9pm",
-        "time": "4pm/9pm"
+        "title": "NO 7:30 AM MASS",
+        "time": "7:30 AM"
       },
       {
         "date": "2026-12-25",
         "action": "override",
         "title": "Christmas Mass | 9am",
-        "time": "9am"
+        "time": "9:00 AM"
       },
       {
         "date": "2026-12-31",
         "action": "override",
         "title": "Solemnity of Mary Mass | 5:30pm",
-        "time": "5:30pm "
+        "time": "5:30 PM"
       },
       {
         "date": "2027-01-01",
         "action": "override",
         "title": "Solemnity of Mary Mass | 8:30am",
-        "time": "8:30am"
+        "time": "8:30 AM"
       }
     ]
   },
@@ -75,7 +75,7 @@
           {
             "date": "2026-12-26",
             "action": "override",
-            "title": "No Daily Mass"
+            "title": "NO 8:00 AM MASS"
           }
         ]
       }

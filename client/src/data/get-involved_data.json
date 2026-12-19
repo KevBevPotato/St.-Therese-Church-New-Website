@@ -3,7 +3,8 @@
     "pageTitle": "Get Involved",
     "parishLifePages": {
       "getInvolvedAccordion": {
-        "faithFormation": "Our Wednesday Faith Formation program helps children and families grow in the Catholic faith. Share your interest in serving as a catechist or helper, or request information about registering a participant.",
+        "faithFormation": "Our Wednesday Family Faith Formation program helps children and families grow in the Catholic faith. Share your interest in serving as a catechist or helper, or request information about registering a participant.",
+        "youthFundraisers": "Explore youth ministry events and fundraising opportunities.",
         "connectGroups": "Connect Groups are small communities where parishioners gather for prayer, fellowship, and faith-filled conversation. They help us grow in friendship, support one another, and bring the Gospel into everyday life.",
         "sacraments": "Learn about the sacraments and prepare to receive them.",
         "needHelp": "Share a little about the help you are looking for. Parish staff will follow up with you.",
@@ -20,7 +21,7 @@
         "contribute": "Contribute towards a Project",
         "lector": "Lector",
         "altarSociety": "Altar Society",
-        "faithFormation": "Faith Formation",
+        "faithFormation": "Wednesday Family Faith Formation",
         "sacraments": "Sacraments",
         "needHelp": "Need Help",
         "usher": "Usher",
@@ -321,7 +322,7 @@
       "date": "Sept. 2, 2026 – May 19, 2027",
       "landingPageTitle": "Wednesday Night Supper",
       "organization": "Parish Hospitality",
-      "landingPageDescription": "Every Wednesday during the school year, our parish family gathers for supper from 5:30-6:00 PM before Faith Formation classes. Sponsor a week for $200, or sign up to help with grocery pick-up, food prep, serving, or cleanup.",
+      "landingPageDescription": "Every Wednesday during the school year, our parish family gathers for supper from 5:30-6:00 PM before Wednesday Family Faith Formation classes. Sponsor a week for $200, or sign up to help with grocery pick-up, food prep, serving, or cleanup.",
       "title": "Wednesday Night Supper",
       "tags": [
         "Parish Events"
@@ -338,7 +339,7 @@
       "contactName": "Jane Doe",
       "contactPhone": "(605) 867-5309",
       "date": "Starts Sept. 2026",
-      "organization": "Faith Formation",
+      "organization": "Wednesday Family Faith Formation",
       "title": "Youth Ministry Mentors",
       "tags": [
         "Parish Organizations"
@@ -348,6 +349,28 @@
         "help"
       ],
       "description": "Guide high school students in their faith journey as a small-group leader."
+    },
+    {
+      "signUpLinks": [],
+      "contactName": "Parish Office",
+      "contactPhone": "(605) 342-1556",
+      "contactEmail": "office@sttherese.org",
+      "date": "Details to come",
+      "location": "Location to be announced",
+      "landingPageTitle": "Damascus Camp",
+      "organization": "Youth Ministry",
+      "landingPageDescription": "Details, including location, camp dates, registration information, and fundraising resources, will be added here.",
+      "title": "Damascus Camp",
+      "tags": [
+        "Parish Events",
+        "Parish Organizations"
+      ],
+      "id": "damascus-camp",
+      "categories": [
+        "join",
+        "sponsor"
+      ],
+      "description": "Learn about Damascus Camp, upcoming youth ministry events, and fundraising opportunities. More details will be added soon."
     },
     {
       "customPage": "connect-groups",
@@ -372,10 +395,10 @@
       "contactName": "Parish Office",
       "contactPhone": "(605) 342-1556",
       "date": "Wednesdays during the school year",
-      "landingPageTitle": "Wednesday Faith Formation",
-      "organization": "Faith Formation",
-      "landingPageDescription": "Our Wednesday Faith Formation program helps children and families grow in the Catholic faith. Share your interest in serving as a catechist or helper, or request information about registering a participant.",
-      "title": "Wednesday Faith Formation",
+      "landingPageTitle": "Wednesday Family Faith Formation",
+      "organization": "Wednesday Family Faith Formation",
+      "landingPageDescription": "Our Wednesday Family Faith Formation program helps children and families grow in the Catholic faith. Share your interest in serving as a catechist or helper, or request information about registering a participant.",
+      "title": "Wednesday Family Faith Formation",
       "tags": [
         "Parish Organizations"
       ],
@@ -384,7 +407,7 @@
         "help",
         "join"
       ],
-      "description": "Help form the faith of our parish children as a catechist or classroom helper, or register a participant for Wednesday Faith Formation."
+      "description": "Help form the faith of our parish children as a catechist or classroom helper, or register a participant for Wednesday Family Faith Formation."
     },
     {
       "signUpLinks": [],
@@ -453,7 +476,7 @@
       "categories": [
         "join"
       ],
-      "description": "The Knights of Columbus is the world's largest Catholic fraternal service organization. Our local council serves Saint Thérèse parish through charitable works, faith formation support, and community fellowship.",
+      "description": "The Knights of Columbus is the world's largest Catholic fraternal service organization. Our local council serves Saint Thérèse parish through charitable works, Wednesday Family Faith Formation support, and community fellowship.",
       "orgIcon": "shield"
     },
     {

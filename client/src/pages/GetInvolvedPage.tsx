@@ -32,6 +32,12 @@ const liturgyRoles = getInvolvedData.opportunities.filter(opportunity =>
 );
 const accordionSummaries: Record<string, string | undefined> =
   getInvolvedData.settings.parishLifePages?.getInvolvedAccordion ?? {};
+const youthFundraisersSummary =
+  accordionSummaries.youthFundraisers ??
+  "Explore youth ministry events and fundraising opportunities.";
+const damascusCamp = getInvolvedData.opportunities.find(
+  opportunity => opportunity.id === "damascus-camp"
+);
 const accordionSectionByPath: Record<string, string> = {
   "/liturgy": "liturgy",
   "/faith-formation": "faithFormation",
@@ -107,6 +113,52 @@ export default function GetInvolvedPage() {
       title: link.label,
       content: getSectionContent(link),
     }));
+
+  sections.push({
+    id: "youth-fundraisers-events",
+    title: "Youth Fundraisers/Events",
+    content: (
+      <div>
+        <CmsMarkdown className="mb-4 text-muted-foreground">
+          {youthFundraisersSummary}
+        </CmsMarkdown>
+        <MinimalAccordion
+          nested
+          items={
+            damascusCamp
+              ? [
+                  {
+                    id: "damascus-camp",
+                    title: damascusCamp.title,
+                    content: (
+                      <div className="text-base leading-relaxed text-muted-foreground">
+                        <CmsMarkdown>{damascusCamp.description}</CmsMarkdown>
+                        {damascusCamp.location && (
+                          <p className="mt-3 text-sm font-medium text-primary">
+                            Location: {damascusCamp.location}
+                          </p>
+                        )}
+                        {damascusCamp.date && (
+                          <p className="mt-1 text-sm font-medium text-accent">
+                            {damascusCamp.date}
+                          </p>
+                        )}
+                        <Link
+                          href="/damascus-camp"
+                          className="mt-5 inline-flex items-center rounded-full bg-primary px-5 py-3 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-primary/90"
+                        >
+                          View Damascus Camp Details
+                        </Link>
+                      </div>
+                    ),
+                  },
+                ]
+              : []
+          }
+        />
+      </div>
+    ),
+  });
 
   return (
     <div className="flex min-h-screen flex-col bg-[#fbfaf6]">

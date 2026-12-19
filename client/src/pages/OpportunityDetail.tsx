@@ -36,6 +36,8 @@ interface OpportunityDetailData {
     categories?: string[];
     organization?: string;
     landingPageTitle?: string;
+    date?: string;
+    location?: string;
     contactName: string;
     contactPhone: string;
     contactEmail?: string;
@@ -89,6 +91,8 @@ export default function OpportunityDetail() {
             email: opportunity.contactEmail ?? getInvolvedData.settings.contactEmail,
         },
         description: cmsOrganization?.description ?? opportunity.landingPageDescription ?? opportunity.description,
+        date: opportunity.date,
+        location: opportunity.location,
         faqs: opportunity.faqs ?? [],
         requirements: opportunity.requirements ?? [],
         gallery: [
@@ -158,6 +162,22 @@ export default function OpportunityDetail() {
                             <CmsMarkdown className="text-xl text-muted-foreground">
                                 {details.description}
                             </CmsMarkdown>
+                            {(details.date || details.location) && (
+                                <dl className="mt-6 grid gap-4 rounded-2xl border border-primary/10 bg-white p-5 text-sm sm:grid-cols-2">
+                                    {details.date && (
+                                        <div>
+                                            <dt className="font-bold text-primary">Date</dt>
+                                            <dd className="mt-1 text-muted-foreground">{details.date}</dd>
+                                        </div>
+                                    )}
+                                    {details.location && (
+                                        <div>
+                                            <dt className="font-bold text-primary">Location</dt>
+                                            <dd className="mt-1 text-muted-foreground">{details.location}</dd>
+                                        </div>
+                                    )}
+                                </dl>
+                            )}
                             {details.requirements.length > 0 && (
                                 <ul className="mt-6 space-y-3">
                                     {details.requirements.map((requirement, index) => (

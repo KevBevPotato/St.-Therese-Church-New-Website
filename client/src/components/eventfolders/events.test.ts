@@ -3,6 +3,7 @@ import {
   generateRecurringEventsForMonth,
   recurringEventForDate,
   recurringEventsForDate,
+  staticEvents,
 } from "./events";
 
 const recurringRule = {
@@ -143,7 +144,7 @@ describe("recurringEventsForDate", () => {
 });
 
 describe("generateRecurringEventsForMonth", () => {
-  it("uses the correctly spelled Wednesday Faith Formation event URL", () => {
+  it("uses the correctly spelled Wednesday Family Faith Formation event URL", () => {
     const events = generateRecurringEventsForMonth(9, 2026);
 
     expect(
@@ -153,16 +154,18 @@ describe("generateRecurringEventsForMonth", () => {
 
   it("generates CMS weekday Mass and Rosary once per selected day", () => {
     const events = generateRecurringEventsForMonth(10, 2026);
-    const dailyMasses = events.filter(event => event.title === "Daily Mass");
+    const dailyMasses = events.filter(
+      event => event.title === "Daily Mass" && event.time === "7:30 AM"
+    );
     const dailyRosaries = events.filter(event => event.title === "Daily Rosary");
 
-    expect(dailyMasses).toHaveLength(11);
+    expect(dailyMasses).toHaveLength(10);
     expect(events.filter(event => event.title === "No Daily Mass")).toHaveLength(1);
     expect(dailyMasses.every(event => event.time === "7:30 AM")).toBe(true);
     expect(
       dailyMasses.every(event => [1, 2, 3, 4, 5].includes(event.date.getDay()))
     ).toBe(true);
-    expect(dailyRosaries).toHaveLength(12);
+    expect(dailyRosaries).toHaveLength(18);
     expect(dailyRosaries.every(event => event.time === "7:00 AM")).toBe(true);
   });
 
@@ -170,7 +173,7 @@ describe("generateRecurringEventsForMonth", () => {
     const events = generateRecurringEventsForMonth(10, 2026);
 
     expect(
-      events.filter(event => event.title === "Saturday Vigil Mass")
+      events.filter(event => event.title === "Saturday Vigil Mass | 4:30pm")
     ).toHaveLength(3);
     expect(
       events.filter(event => event.title === "Sunday Mass | 9am")
@@ -179,7 +182,10 @@ describe("generateRecurringEventsForMonth", () => {
       events.filter(event => event.title === "Sunday Mass | 5:30pm")
     ).toHaveLength(3);
     expect(events.filter(event => event.title === "Family Rosary")).toHaveLength(3);
-    expect(events.filter(event => event.title === "Holy Hour")).toHaveLength(3);
+    const holyHours = events.filter(event => event.title === "Holy Hour");
+    expect(holyHours).toHaveLength(6);
+    expect(holyHours.filter(event => event.date.getDay() === 5)).toHaveLength(3);
+    expect(holyHours.filter(event => event.date.getDay() === 6)).toHaveLength(3);
   });
 
   it("uses time-suffixed titles for Christmas and solemnity Masses", () => {
@@ -188,8 +194,8 @@ describe("generateRecurringEventsForMonth", () => {
 
     expect(decemberEvents.map(event => event.title)).toEqual(
       expect.arrayContaining([
-        "Immaculate Conception Mass | 7:30am & 7pm",
-        "Christmas Eve Mass | 4pm & 9pm",
+        "Immaculate Conception Mass | 7:30am",
+        "NO 7:30 AM MASS",
         "Christmas Mass | 9am",
         "Solemnity of Mary Mass | 5:30pm",
       ])
@@ -197,12 +203,49 @@ describe("generateRecurringEventsForMonth", () => {
     expect(januaryEvents.map(event => event.title)).toContain(
       "Solemnity of Mary Mass | 8:30am"
     );
+    expect(staticEvents.map(event => event.title)).toEqual(
+      expect.arrayContaining([
+        "Christmas Eve Mass | 4pm",
+        "Christmas Eve Mass | 9pm",
+        "Immaculate Conception Mass | 7pm",
+      ])
+    );
+  });
+
+  it("uses 4:30 PM Sunday Mass from December 13 through May 2", () => {
+    const decemberEvents = generateRecurringEventsForMonth(11, 2026);
+    const decemberEveningMasses = decemberEvents.filter(event =>
+      ["Sunday Mass | 5:30pm", "Sunday Mass | 4:30pm"].includes(event.title)
+    );
+
+    expect(
+      decemberEveningMasses
+        .filter(event => event.title === "Sunday Mass | 5:30pm")
+        .map(event => event.date.getDate())
+    ).toEqual([6]);
+    expect(
+      decemberEveningMasses
+        .filter(event => event.title === "Sunday Mass | 4:30pm")
+        .map(event => event.date.getDate())
+    ).toEqual([13, 20, 27]);
+
+    const mayEvents = generateRecurringEventsForMonth(4, 2027);
+    expect(
+      mayEvents
+        .filter(event => event.title === "Sunday Mass | 4:30pm")
+        .map(event => event.date.getDate())
+    ).toEqual([2]);
+    expect(
+      mayEvents
+        .filter(event => event.title === "Sunday Mass | 5:30pm")
+        .map(event => event.date.getDate())
+    ).toEqual([9, 16, 23, 30]);
   });
 
   it("continues to honor existing single-weekday CMS rules", () => {
     const events = generateRecurringEventsForMonth(10, 2026);
     const wednesdayFormation = events.filter(
-      event => event.title === "Wednesday Faith Formation"
+      event => event.title === "Wednesday Family Faith Formation"
     );
 
     expect(wednesdayFormation.length).toBeGreaterThan(0);

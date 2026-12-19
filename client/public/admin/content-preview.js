@@ -1,7 +1,8 @@
 (function () {
   const h = window.h;
   const sectionLabels = {
-    mass_times: "Mass Times",
+    mass_reconciliation_times: "Mass & Reconciliation",
+    adoration_times: "Adoration",
     announcements: "Announcements",
     new_parishioners: "New Parishioners",
     mass_intentions: "Mass Intentions",
@@ -25,6 +26,13 @@
     if (typeof value !== "string") return "";
     const text = value.trim();
     return text.length > limit ? `${text.slice(0, limit).trimEnd()}…` : text;
+  }
+
+  function localDateKey(date) {
+    const year = String(date.getFullYear()).padStart(4, "0");
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
   }
 
   function card(title, content, extraStyle = {}) {
@@ -291,6 +299,104 @@
   );
 
   window.CMS.registerPreviewTemplate(
+    "event_gallery_file",
+    Preview(data => {
+      const posters = (data.posters || []).filter(poster => !poster.isHidden);
+      return h(
+        "div",
+        { style: { display: "grid", gap: 16 } },
+        card(
+          data.title || "Parish Event Gallery",
+          h(
+            "p",
+            { style: { margin: 0, color: "#53657a" } },
+            data.description || "Event posters for parishioners."
+          )
+        ),
+        ...["upcoming", "recurring", "archived"].map(category => {
+          const todayKey = localDateKey(new Date());
+          const categoryPosters = posters.filter(
+            poster =>
+              category === "archived"
+                ? poster.expiresOn &&
+                  poster.expiresOn.slice(0, 10) < todayKey
+                : poster.category === category &&
+                  (!poster.startsOn ||
+                    poster.startsOn.slice(0, 10) <= todayKey) &&
+                  (!poster.expiresOn ||
+                    poster.expiresOn.slice(0, 10) >= todayKey)
+          );
+          const label =
+            category === "upcoming"
+              ? "Upcoming Parish Events"
+              : category === "recurring"
+                ? "Recurring Parish Events"
+                : "Archived Parish Events";
+          return card(
+            `${label} (${categoryPosters.length})`,
+            categoryPosters.length
+              ? h(
+                  "div",
+                  {
+                    style: {
+                      display: "grid",
+                      gridTemplateColumns:
+                        "repeat(auto-fit, minmax(190px, 1fr))",
+                      gap: 10,
+                    },
+                  },
+                  ...categoryPosters.map(poster =>
+                    card(
+                      poster.title || "Untitled poster",
+                      h(
+                        "div",
+                        null,
+                        h(
+                          "p",
+                          {
+                            style: {
+                              margin: "0 0 6px",
+                              color: "#8b6728",
+                              fontWeight: 700,
+                              fontSize: 12,
+                            },
+                          },
+                          category === "archived"
+                            ? `Expired ${poster.expiresOn}`
+                            : poster.expiresOn
+                              ? `${poster.startsOn ? `From ${poster.startsOn} · ` : ""}Through ${poster.expiresOn}`
+                            : "Perpetual"
+                        ),
+                        h(
+                          "p",
+                          {
+                            style: {
+                              margin: 0,
+                              color: "#53657a",
+                              overflowWrap: "anywhere",
+                            },
+                          },
+                          asText(poster.description, 160) ||
+                            poster.mediaUrl ||
+                            "No media selected"
+                        )
+                      ),
+                      { padding: 12, boxShadow: "none" }
+                    )
+                  )
+                )
+              : h(
+                  "p",
+                  { style: { margin: 0, color: "#64748b" } },
+                  "No posters in this category."
+                )
+          );
+        })
+      );
+    })
+  );
+
+  window.CMS.registerPreviewTemplate(
     "resources_file",
     Preview((data, getAsset) =>
       h(
@@ -450,7 +556,7 @@
               font: "bold 30px Georgia, serif",
             },
           },
-          "Faith Formation Preview"
+          "Wednesday Family Faith Formation Preview"
         ),
         ...(data.categories || []).map(category =>
           card(

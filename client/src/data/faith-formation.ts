@@ -2,7 +2,7 @@ import faithFormationData from './faith-formation.json';
 import { visibleContent } from './visible-content';
 import type { PotluckSignup } from './potlucks';
 
-// 2026-2027 Wednesday Night Catechists & Faith Formation Programs
+// 2026-2027 Wednesday Night Catechists & Wednesday Family Faith Formation Programs
 
 export interface Catechist {
     id?: string;                       // ✅ you already have this on objects
@@ -42,6 +42,28 @@ export interface FaithFormationEvent {
     resources?: FaithFormationResourceLink[];
 }
 
+export interface FaithFormationDocument {
+    title: string;
+    description?: string;
+    file: string;
+}
+
+export interface FormationDocument {
+    title: string;
+    file: string;
+}
+
+export interface FormationSubsection {
+    title: string;
+    documents?: FormationDocument[];
+}
+
+export interface FormationSection {
+    title: string;
+    documents?: FormationDocument[];
+    subSections?: FormationSubsection[];
+}
+
 export type FaithGroup = 'elementary' | 'middle-school' | 'high-school' | 'adult';
 
 export interface FaithCategory {
@@ -59,6 +81,7 @@ export interface FaithCategory {
     photos: string[];
     resources: Resource[];
     aboutText: string;
+    formationSections?: FormationSection[];
 }
 
 interface FaithFormationButtonSettings {
@@ -88,6 +111,9 @@ export const faithFormationFaqs: FaithFormationFaq[] =
 
 export const faithFormationEvents: FaithFormationEvent[] =
     visibleFaithFormation.eventsAndFundraisers as FaithFormationEvent[];
+
+export const faithFormationDocuments: FaithFormationDocument[] =
+    (visibleFaithFormation.documents ?? []) as FaithFormationDocument[];
 
 export const substituteTeachers: Catechist[] = [
     {

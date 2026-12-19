@@ -1,0 +1,12 @@
+{
+  "id": "parish-office-closed-2026-12-31",
+  "title": "Parish Offices Closed",
+  "date": "2026-12-31",
+  "time": "All Day",
+  "location": "Parish Office",
+  "categories": [
+    {
+      "category": "parishEvents"
+    }
+  ]
+}

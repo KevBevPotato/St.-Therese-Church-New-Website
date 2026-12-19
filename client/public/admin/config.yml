@@ -30,7 +30,7 @@ public_folder: "/uploads"
 
 collections:
   - name: "homepage"
-    label: "Home Page"
+    label: "Home (/)"
     files:
       - file: "client/src/data/hero_data.json"
         label: "Hero Video & Text Options"
@@ -101,7 +101,7 @@ collections:
               name: "mediaPosition",
               widget: "video-focal-point",
               default: "center",
-              hint: "Upload a video and choose its focal point, or edit the focal point of the current homepage video.",
+              hint: "Controls the desktop and tablet framing. Mobile video stays centered and adjusts its crop to the screen.",
               required: false,
             }
           - {
@@ -130,6 +130,18 @@ collections:
               step: 0.05,
               default: 0.9,
               hint: "0 is transparent; 1 is strongest. Increase it if the text is hard to read.",
+              required: false,
+            }
+          - {
+              label: "Mobile Overlay Strength",
+              name: "mobileOverlayStrength",
+              widget: "number",
+              value_type: "float",
+              min: 0,
+              max: 1,
+              step: 0.05,
+              default: 0,
+              hint: "Mobile-only tint using the Overlay Color above. Keep at 0 for no tint, or raise it if text needs more contrast.",
               required: false,
             }
           - {
@@ -258,8 +270,30 @@ collections:
             }
           - { label: "Email", name: "email", widget: "string" , required: false }
           - { label: "Address", name: "address", widget: "markdown" , required: false }
+      - file: "client/src/data/event_gallery.json"
+        label: "Event Gallery"
+        name: "event_gallery_file"
+        fields:
+          - {
+              label: "Page Title",
+              name: "title",
+              widget: "string",
+              required: true,
+              default: "Parish Event Gallery",
+            }
+          - {
+              label: "Page Description",
+              name: "description",
+              widget: "text",
+              required: false,
+            }
+          - label: "Event Posters"
+            name: "posters"
+            widget: "event-gallery-posters"
+            required: false
+            hint: "Choose multiple files to create one gallery entry per upload. Leave expiration dates blank for ongoing posters."
   - name: "navigation"
-    label: "Header Navigation"
+    label: "Header"
     files:
       - file: "client/src/data/header_data.json"
         label: "Header Links and Branches"
@@ -312,7 +346,7 @@ collections:
               required: false,
             }
   - name: "staff"
-    label: "About & Staff"
+    label: "About & Staff (/about)"
     files:
       - file: "client/src/data/staff_data.json"
         label: "Staff Directory"
@@ -440,7 +474,7 @@ collections:
                   required: false,
                 }
   - name: "one_time_events"
-    label: "Parish Events · One-Time Events"
+    label: "Home (/): Parish Events — One-Time"
     folder: "client/src/components/eventfolders/one-time-events"
     create: true
     extension: "json"
@@ -608,7 +642,7 @@ collections:
           - { label: "Answer", name: "answer", widget: "markdown" , required: false }
 
   - name: "recurring_events"
-    label: "Parish Events · Recurring Events"
+    label: "Home (/): Parish Events — Recurring"
     folder: "client/src/components/eventfolders/recurring-events"
     create: true
     extension: "json"
@@ -641,7 +675,7 @@ collections:
         name: "schedule"
         widget: "recurrence-schedule"
         required: false
-        hint: "Choose a date range and pattern. Edit this date changes this event's occurrence (including its title); it does not add a second event. Use Parish Events · One-Time Events for a separate event on the same date."
+        hint: "Choose a date range and pattern. Edit this date changes this event's occurrence (including its title); it does not add a second event. Use Home (/): Parish Events — One-Time for a separate event on the same date."
       - label: "Additional schedule sets"
         name: "additionalSchedules"
         widget: "list"
@@ -788,7 +822,7 @@ collections:
             }
 
   - name: "bulletins"
-    label: "Parish Bulletins"
+    label: "Bulletins (/bulletin)"
     files:
       - file: "client/src/data/bulletins_data.json"
         label: "Weekly Bulletins"
@@ -846,11 +880,18 @@ collections:
                   hint: "Optional - leave blank if not yet available",
                 }
               - {
-                  label: "Mass Times",
-                  name: "mass_times",
+                  label: "Mass & Reconciliation",
+                  name: "mass_reconciliation_times",
                   widget: "text",
                   required: false,
-                  hint: "Suggested format: - **Saturday**: 4:30 pm. Add one bullet per Mass time; include Reconciliation hours below.",
+                  hint: "Sort entries by date. Suggested format: - **Sat. Dec. 12th**: 9:00 am Mass | 8:00–9:00 am Reconciliation.",
+                }
+              - {
+                  label: "Adoration",
+                  name: "adoration_times",
+                  widget: "text",
+                  required: false,
+                  hint: "Sort entries by date. Suggested format: - **Fri. Dec. 11th**: 6:00–7:00 pm.",
                 }
               - {
                   label: "Announcements",
@@ -987,7 +1028,7 @@ collections:
                   required: false,
                 }
   - name: "resources"
-    label: "Resource Page"
+    label: "Resources (/resources)"
     files:
       - file: "client/src/data/resources_data.json"
         label: "Resource Categories and Cards"
@@ -1227,7 +1268,7 @@ collections:
                           required: false,
                         }
   - name: "faith_formation"
-    label: "Faith Formation"
+    label: "Faith Formation (/faith-formation)"
     files:
       - file: "client/src/data/faith-formation.json"
         label: "Wednesday Faith Formation Programs"
@@ -1357,6 +1398,17 @@ collections:
                   picker_utc: false,
                   required: true,
                 }
+          - label: "Forms and Downloads"
+            name: "documents"
+            widget: "list"
+            required: false
+            collapsed: true
+            summary: "{{fields.title}}"
+            hint: "Upload PDFs or other documents that should be available from the Faith Formation page. Publish the entry after uploading."
+            fields:
+              - { label: "Document title", name: "title", widget: "string", required: true }
+              - { label: "Description", name: "description", widget: "text", required: false }
+              - { label: "Document file", name: "file", widget: "file", required: true }
           - label: "Frequently Asked Questions"
             name: "faqs"
             widget: "list"
@@ -1565,7 +1617,7 @@ collections:
                       required: false,
                     }
   - name: "get_involved"
-    label: "Parish Life"
+    label: "Get Involved (/get-involved)"
     files:
       - file: "client/src/data/get-involved_data.json"
         label: "Get Involved and Ways to Serve"
@@ -1575,7 +1627,7 @@ collections:
             name: "settings"
             widget: "object"
             required: false
-            hint: "Page title, introduction, accordion copy, and directory filters. Organization descriptions and Connect Groups content are edited in their own Parish Life entries."
+            hint: "Page title, introduction, accordion copy, and directory filters. Organization descriptions and Connect Groups content are edited in their own organization entries."
             fields:
               - { label: "Page Title", name: "pageTitle", widget: "markdown" , required: false }
               - { label: "Introduction", name: "introduction", widget: "markdown" , required: false }
@@ -1614,10 +1666,11 @@ collections:
                     name: "getInvolvedAccordion"
                     widget: "object"
                     required: false
-                    hint: "Edit the text shown inside each expandable row on Get Involved. Section headings are managed under Header Navigation."
+                    hint: "Edit the text shown inside each expandable row on Get Involved. Section headings are managed under Header."
                     fields:
                       - { label: "Liturgy", name: "liturgy", widget: "markdown", required: false }
                       - { label: "Faith Formation", name: "faithFormation", widget: "markdown", required: false }
+                      - { label: "Youth Fundraisers/Events", name: "youthFundraisers", widget: "markdown", required: false }
                       - { label: "Connect Groups", name: "connectGroups", widget: "markdown", required: false }
                       - { label: "Sacraments", name: "sacraments", widget: "markdown", required: false }
                       - { label: "Need Help", name: "needHelp", widget: "markdown", required: false }
@@ -1884,6 +1937,12 @@ collections:
                   widget: "date-or-schedule",
                   required: false,
                   hint: "Type a recurring schedule such as “Every 1st Sunday,” or pick a specific date with the calendar.",
+                }
+              - {
+                  label: "Location",
+                  name: "location",
+                  widget: "string",
+                  required: false,
                 }
               - { label: "Contact Name", name: "contactName", widget: "markdown" , required: false }
               - {
@@ -2189,7 +2248,7 @@ collections:
               - { label: "Link URL (optional)", name: "linkUrl", widget: "string", required: false }
               - { label: "Include in carousel", name: "showInCarousel", widget: "boolean", default: true, required: false }
   - name: "organizations"
-    label: "Organization Landing Pages"
+    label: "Organizations (/join-an-organization)"
     folder: "client/src/data/organization-pages"
     create: false
     summary: "{{name}}"
@@ -2378,19 +2437,12 @@ collections:
               required: false,
             }
   - name: "admin_tools"
-    label: "Tools"
+    label: "Admin Tools"
     files:
       - file: "client/public/admin/bulletin-tools.json"
         label: "AI Prompts and Upload Instructions"
         name: "bulletin_tools_file"
         fields:
-          - {
-              label: "Bulletin AI Parsing Prompt",
-              name: "parsingPrompt",
-              widget: "text",
-              required: true,
-              hint: "Copy this prompt into your AI tool when converting a bulletin into CMS sections.",
-            }
           - {
               label: "Calendar AI Parsing Prompt",
               name: "calendarParsingPrompt",

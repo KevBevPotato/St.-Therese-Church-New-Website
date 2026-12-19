@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, useRef } from "react";
 import { Link } from "wouter";
-import { Menu, X, ChevronDown, Search } from "lucide-react";
+import { Menu, X, ChevronDown, Search, Vote } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   staticEvents,
@@ -11,6 +11,7 @@ import { staffMembers } from "../data/staff";
 import { faithCategories } from "@/data/faith-formation";
 import { getEventDetailPath } from "@/data/eventIds";
 import headerData from "@/data/header_data.json";
+import { useParishCouncilVotingOpen } from "@/lib/parish-council-voting";
 
 interface HeaderProps {
   showMassTimes?: boolean;
@@ -28,6 +29,18 @@ interface ParishLifeLink {
   href?: string;
   label: string;
   children?: ParishLifeLink[];
+}
+
+const SUNDAY_EVENING_MASS_CHANGE_START = new Date(2026, 11, 13);
+const SUNDAY_EVENING_MASS_CHANGE_END = new Date(2027, 4, 3);
+
+type SundayEveningMassPhase = "upcoming" | "temporary" | "regular";
+
+function getSundayEveningMassPhase(): SundayEveningMassPhase {
+  const now = new Date();
+  if (now < SUNDAY_EVENING_MASS_CHANGE_START) return "upcoming";
+  if (now < SUNDAY_EVENING_MASS_CHANGE_END) return "temporary";
+  return "regular";
 }
 
 function DesktopParishLifeItem({
@@ -154,7 +167,7 @@ const searchablePages: SearchResult[] = [
     type: "Page",
     href: "/get-involved",
     searchableText:
-      "get involved serve volunteer connect groups liturgy faith formation sacraments",
+      "get involved serve volunteer connect groups liturgy Wednesday Family Faith Formation sacraments",
   },
   {
     title: "Join an Organization",
@@ -195,10 +208,10 @@ const searchablePages: SearchResult[] = [
       "sacraments baptism reconciliation marriage communion confirmation",
   },
   {
-    title: "Faith Formation",
+    title: "Wednesday Family Faith Formation",
     type: "Page",
     href: "/faith-formation",
-    searchableText: "faith formation catechism religious education",
+    searchableText: "Wednesday Family Faith Formation catechism religious education",
   },
   {
     title: "Liturgy",
@@ -232,6 +245,12 @@ const searchablePages: SearchResult[] = [
     type: "Page",
     href: "/events",
     searchableText: "parish calendar events schedule",
+  },
+  {
+    title: "Event Gallery",
+    type: "Page",
+    href: "/event-gallery",
+    searchableText: "event gallery posters flyers upcoming recurring parish events",
   },
 ];
 
@@ -320,7 +339,7 @@ const searchableOpportunities: SearchResult[] = [
     type: "Parish Life",
     href: "/youth-ministry-mentors",
     searchableText:
-      "youth ministry mentors faith formation guide high school students small-group leader",
+      "youth ministry mentors Wednesday Family Faith Formation guide high school students small-group leader",
   },
   {
     title: "Connect Groups",
@@ -348,7 +367,7 @@ const searchableOpportunities: SearchResult[] = [
     type: "Parish Life",
     href: "/knights-of-columbus",
     searchableText:
-      "knights of columbus catholic fraternal service organization charitable works faith formation support community fellowship",
+      "knights of columbus catholic fraternal service organization charitable works Wednesday Family Faith Formation support community fellowship",
   },
   {
     title: "Catholic Daughters of the Americas",
@@ -360,15 +379,54 @@ const searchableOpportunities: SearchResult[] = [
 ];
 
 export default function Header({
-  showMassTimes = false,
+  showMassTimes = true,
   donateUrl,
 }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [isElectionNoticeVisible, setIsElectionNoticeVisible] = useState(false);
+  const [dontShowElectionNoticeAgain, setDontShowElectionNoticeAgain] =
+    useState(false);
+  const [sundayEveningMassPhase, setSundayEveningMassPhase] =
+    useState(getSundayEveningMassPhase);
+  const isParishCouncilVotingOpen = useParishCouncilVotingOpen();
   const headerRef = useRef<HTMLElement>(null);
   const [headerHeight, setHeaderHeight] = useState(69);
+  const electionNoticeStorageKey = "parish-council-election-2026-2027";
+
+  useEffect(() => {
+    const now = Date.now();
+    const nextChange =
+      sundayEveningMassPhase === "upcoming"
+        ? SUNDAY_EVENING_MASS_CHANGE_START
+        : sundayEveningMassPhase === "temporary"
+          ? SUNDAY_EVENING_MASS_CHANGE_END
+          : null;
+    if (!nextChange) return;
+
+    const timeout = window.setTimeout(() => {
+      setSundayEveningMassPhase(getSundayEveningMassPhase());
+    }, Math.max(0, nextChange.getTime() - now));
+    return () => window.clearTimeout(timeout);
+  }, [sundayEveningMassPhase]);
+
+  useEffect(() => {
+    if (!isParishCouncilVotingOpen) {
+      setIsElectionNoticeVisible(false);
+      return;
+    }
+
+    try {
+      setIsElectionNoticeVisible(
+        window.localStorage.getItem(electionNoticeStorageKey) !== "dismissed"
+      );
+    } catch {
+      setIsElectionNoticeVisible(true);
+    }
+    setDontShowElectionNoticeAgain(false);
+  }, [isParishCouncilVotingOpen]);
 
   useEffect(() => {
     const measure = () => {
@@ -424,7 +482,7 @@ export default function Header({
       })),
       ...faithCategories.map(category => ({
         title: category.title,
-        type: "Faith Formation",
+        type: "Wednesday Family Faith Formation",
         href: `/faith-formation/${category.id}`,
         searchableText: `${category.title} ${category.subtitle || ""} ${category.shortDescription} ${category.longDescription}`,
       })),
@@ -482,6 +540,15 @@ export default function Header({
   const closeSearch = () => {
     setIsSearchOpen(false);
     setSearchQuery("");
+  };
+
+  const dismissElectionNotice = (persist = false) => {
+    setIsElectionNoticeVisible(false);
+    if (persist) {
+      try {
+        window.localStorage.setItem(electionNoticeStorageKey, "dismissed");
+      } catch {}
+    }
   };
 
   const searchResultsList =
@@ -657,15 +724,20 @@ export default function Header({
       {showMassTimes && (
         <div className="relative z-0 bg-white/80 text-primary backdrop-blur-md">
           <div className="container mx-auto grid grid-cols-3 items-center gap-1 px-1 sm:gap-0 sm:px-4">
-            <div className="min-w-0 py-2 text-center sm:py-3 sm:pr-6 sm:text-left">
+            <div className="relative min-w-0 py-2 text-center sm:py-3 sm:pr-6 sm:text-left">
               <p className="break-words text-[clamp(0.5rem,2.2vw,0.625rem)] font-bold uppercase leading-tight tracking-[0.04em] text-[#9b762f] sm:text-[10px] sm:tracking-[0.18em]">
                 Sunday Mass
               </p>
-              <p className="mt-0.5 break-words font-serif text-[clamp(0.5rem,2.8vw,0.875rem)] font-bold leading-tight sm:mt-1 sm:text-sm lg:text-base">
-                9:00 AM · 5:30 PM{" "}
-                <span className="hidden text-[10px] font-sans font-medium opacity-80 lg:inline lg:ml-2">
-                  | Confession starts 8 AM, 4:30 PM
+              <p className="mt-0.5 flex flex-wrap items-center justify-center gap-x-1 break-words font-serif text-[clamp(0.48rem,2.2vw,0.875rem)] font-bold leading-tight sm:mt-1 sm:justify-start sm:text-sm lg:flex-nowrap lg:text-base">
+                <span>
+                  9:00 AM · {sundayEveningMassPhase === "regular" ? "5:30 PM" : "4:30 PM"}
                 </span>
+                <span className="whitespace-nowrap font-sans text-[clamp(0.48rem,2vw,0.75rem)] sm:text-xs lg:text-sm">
+                  | 11:30 AM (Spanish)
+                </span>
+              </p>
+              <p className="mt-1 hidden text-[10px] font-sans font-medium leading-tight opacity-80 lg:block">
+                Confession: 8 AM & 3:30–4:30 PM
               </p>
             </div>
             <div className="min-w-0 py-2 text-center sm:px-6 sm:py-3 sm:text-left">
@@ -688,6 +760,95 @@ export default function Header({
               </p>
             </div>
           </div>
+        </div>
+      )}
+
+      {isElectionNoticeVisible && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-primary/45 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="election-notice-title"
+        >
+          <section className="my-4 w-full max-w-lg overflow-hidden rounded-3xl border border-white/60 bg-white shadow-2xl">
+            <div className="flex items-start justify-between bg-primary px-5 py-5 text-white sm:px-7">
+              <div className="pr-4">
+                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-accent">
+                  Parish Council Election
+                </p>
+                <h2
+                  id="election-notice-title"
+                  className="mt-1 font-serif text-2xl font-bold sm:text-3xl"
+                >
+                  Voting is open right now!
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  dismissElectionNotice(dontShowElectionNoticeAgain)
+                }
+                aria-label="Close parish council election notice"
+                className="shrink-0 rounded-full p-2 text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+              >
+                <X size={20} aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="px-5 py-6 sm:px-7">
+              <div className="flex items-start gap-4 rounded-2xl border border-primary/10 bg-[#f8fafc] p-5">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary text-white">
+                  <Vote size={22} aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="font-serif text-xl font-bold text-primary">
+                    Cast your vote for the 2026-2027 Parish Council
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    Review the candidate biographies, choose your top three candidates, and submit your ballot.
+                  </p>
+                  <p className="mt-3 text-sm font-bold text-primary">
+                    Voting is due by Dec. 23 at 11:59 PM Mountain Time.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="border-t border-primary/10 px-5 py-4 sm:px-7">
+              <label className="mb-4 flex cursor-pointer items-center gap-3 text-sm font-medium text-primary">
+                <input
+                  type="checkbox"
+                  checked={dontShowElectionNoticeAgain}
+                  onChange={event =>
+                    setDontShowElectionNoticeAgain(event.target.checked)
+                  }
+                  className="size-4 rounded border-primary/30 accent-primary"
+                />
+                Don&apos;t show this again
+              </label>
+              <div className="flex items-center justify-end gap-3">
+                <button
+                  type="button"
+                  onClick={() =>
+                    dismissElectionNotice(dontShowElectionNoticeAgain)
+                  }
+                  className="rounded-full px-4 py-3 text-sm font-bold text-primary transition-colors hover:bg-secondary"
+                >
+                  Not now
+                </button>
+                <Link
+                  href="/parish-council-vote"
+                  onClick={() =>
+                    dismissElectionNotice(dontShowElectionNoticeAgain)
+                  }
+                  className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-bold text-primary shadow-md transition-colors hover:bg-accent/90"
+                >
+                  <Vote size={18} aria-hidden="true" />
+                  Vote now
+                </Link>
+              </div>
+            </div>
+          </section>
         </div>
       )}
 

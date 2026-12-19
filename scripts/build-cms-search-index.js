@@ -18,52 +18,52 @@ const contentSources = [
     file: "client/src/data/hero_data.json",
     collection: "homepage",
     entry: "hero_video",
-    label: "Home Page · Hero Video & Text Options",
+    label: "Home (/) · Hero Video & Text Options",
   },
   {
     file: "client/src/data/home_contact_data.json",
     collection: "homepage",
     entry: "home_contact",
-    label: "Home Page · Contact Info",
+    label: "Home (/) · Contact Info",
   },
   {
     file: "client/src/data/staff_data.json",
     collection: "staff",
     entry: "staff_file",
-    label: "About & Staff · Staff Directory",
+    label: "About & Staff (/about) · Staff Directory",
     listKey: "staff",
   },
   {
     file: "client/src/data/about_page_data.json",
     collection: "staff",
     entry: "about_page_text",
-    label: "About & Staff · About Page Text",
+    label: "About & Staff (/about) · About Page Text",
   },
   {
     file: "client/src/data/bulletins_data.json",
     collection: "bulletins",
     entry: "bulletins_file",
-    label: "Parish Bulletins",
+    label: "Bulletins (/bulletin)",
     listKey: "bulletins",
   },
   {
     file: "client/src/data/resources_data.json",
     collection: "resources",
     entry: "resources_file",
-    label: "Resource Page",
+    label: "Resources (/resources)",
   },
   {
     file: "client/src/data/faith-formation.json",
     collection: "faith_formation",
     entry: "faith_formation_file",
-    label: "Faith Formation",
+    label: "Faith Formation (/faith-formation)",
     listKey: "categories",
   },
   {
     file: "client/src/data/get-involved_data.json",
     collection: "get_involved",
     entry: "get_involved_file",
-    label: "Get Involved",
+    label: "Get Involved (/get-involved)",
     listKey: "opportunities",
   },
 ];
@@ -219,12 +219,12 @@ const eventCollections = [
   {
     directory: "client/src/components/eventfolders/one-time-events",
     collection: "one_time_events",
-    label: "Parish Events / One-Time Events",
+    label: "Home (/): Parish Events — One-Time",
   },
   {
     directory: "client/src/components/eventfolders/recurring-events",
     collection: "recurring_events",
-    label: "Parish Events / Recurring Events",
+    label: "Home (/): Parish Events — Recurring",
     recurring: true,
   },
 ];
@@ -264,7 +264,7 @@ for (const filename of fs
   const source = {
     collection: "organizations",
     entry,
-    label: `Organization Landing Pages · ${data.name}`,
+    label: `Organizations (/join-an-organization) · ${data.name}`,
   };
   documents.push(createDocument(data, data.name, source));
   for (const listKey of ["stats", "officers", "members"]) {

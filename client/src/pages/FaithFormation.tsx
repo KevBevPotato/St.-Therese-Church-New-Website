@@ -19,6 +19,7 @@ import {
   faithPotlucks,
   faithFormationEvents,
   faithFormationFaqs,
+  faithFormationDocuments,
   faithFormationSettings,
   type FaithFormationResourceLink,
 } from "../data/faith-formation";
@@ -69,7 +70,7 @@ function FaithFormationResourceLinks({
 }
 
 /**
- * Faith Formation Landing Page
+ * Wednesday Family Faith Formation Landing Page
  */
 
 type FormSacraments = {
@@ -218,7 +219,7 @@ export default function FaithFormation() {
         const title = event.title.toLowerCase();
         return (
           title.includes("family formation") ||
-          title.includes("faith formation") ||
+          title.includes("wednesday family faith formation") ||
           event.organizationTags?.includes("faith-formation") ||
           event.linkedOpportunityId === "wednesday-night-supper"
         );
@@ -354,7 +355,7 @@ export default function FaithFormation() {
     });
 
     reviewSubmission(
-      "Faith Formation Registration",
+      "Wednesday Family Faith Formation Registration",
       {
         ...payload,
         tuition_owed: `$${tuitionCost}`,
@@ -368,7 +369,7 @@ export default function FaithFormation() {
           setIsFormOpen(false);
           setFormData(createDefaultFormData());
         } catch (error) {
-          console.error("Faith Formation registration failed:", error);
+          console.error("Wednesday Family Faith Formation registration failed:", error);
           alert(
             error instanceof Error
               ? error.message
@@ -579,6 +580,43 @@ export default function FaithFormation() {
                   ),
               },
               {
+                id: "forms-and-downloads",
+                title: "Forms & Downloads",
+                content:
+                  faithFormationDocuments.length > 0 ? (
+                    <ul className="divide-y divide-primary/10 border-y border-primary/10">
+                      {faithFormationDocuments.map((document, index) => (
+                        <li
+                          key={`${document.file}-${index}`}
+                          className="py-4"
+                        >
+                          <a
+                            href={document.file}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center justify-between gap-4 font-semibold text-primary transition-colors hover:text-accent"
+                          >
+                            <span className="flex items-center gap-2">
+                              <FileText size={16} aria-hidden="true" />
+                              {document.title}
+                            </span>
+                            <ArrowRight size={16} aria-hidden="true" />
+                          </a>
+                          {document.description && (
+                            <p className="mt-2 text-sm text-muted-foreground">
+                              {document.description}
+                            </p>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="py-4 text-muted-foreground">
+                      Forms and downloads will be added soon.
+                    </p>
+                  ),
+              },
+              {
                 id: "faqs",
                 title: "Frequently Asked Questions",
                 content:
@@ -614,31 +652,38 @@ export default function FaithFormation() {
                 title: "Upcoming Events & Fundraisers",
                 content:
                   faithFormationEvents.length > 0 ? (
-                    <div className="divide-y divide-primary/10">
-                      {faithFormationEvents.map((event, index) => (
-                        <section
-                          key={`${event.title}-${index}`}
-                          className="py-5 first:pt-0 last:pb-0"
-                        >
-                          <h3 className="font-semibold text-primary">
-                            {event.title}
-                          </h3>
-                          {event.date && (
-                            <p className="mt-1 text-sm font-medium text-accent">
-                              {event.date}
-                            </p>
-                          )}
-                          {event.description && (
-                            <CmsMarkdown className="mt-2 text-muted-foreground">
-                              {event.description}
-                            </CmsMarkdown>
-                          )}
-                          <FaithFormationResourceLinks
-                            resources={event.resources}
-                          />
-                        </section>
-                      ))}
-                    </div>
+                    <MinimalAccordion
+                      nested
+                      items={faithFormationEvents.map((event, index) => ({
+                        id: `event-fundraiser-${index}`,
+                        title: event.title,
+                        content: (
+                          <div className="text-base leading-relaxed text-muted-foreground">
+                            {event.date && (
+                              <p className="text-sm font-medium text-accent">
+                                {event.date}
+                              </p>
+                            )}
+                            {event.description && (
+                              <CmsMarkdown className="mt-2">
+                                {event.description}
+                              </CmsMarkdown>
+                            )}
+                            <FaithFormationResourceLinks
+                              resources={event.resources}
+                            />
+                            {event.title === "Damascus Camp" && (
+                              <Link
+                                href="/damascus-camp"
+                                className="mt-5 inline-flex items-center rounded-full bg-primary px-5 py-3 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-primary/90"
+                              >
+                                View Damascus Camp Details
+                              </Link>
+                            )}
+                          </div>
+                        ),
+                      }))}
+                    />
                   ) : (
                     <p className="py-4 text-muted-foreground">
                       There are no upcoming events or fundraisers posted.
@@ -659,7 +704,7 @@ export default function FaithFormation() {
                   Program Registration
                 </h3>
                 <p className="text-xs text-white/70 uppercase tracking-widest mt-1">
-                  Faith Formation 2026-2027
+                  Wednesday Family Faith Formation 2026-2027
                 </p>
               </div>
               <button
@@ -681,7 +726,7 @@ export default function FaithFormation() {
                 </h4>
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   Please fill out the form below to register your children for
-                  our Faith Formation programs.{" "}
+                  our Wednesday Family Faith Formation programs.{" "}
                   {faithFormationSettings.classNote}
                 </p>
               </div>
@@ -1315,7 +1360,7 @@ export default function FaithFormation() {
                       : "Select parish membership to calculate tuition"}
                   </p>
                   <p className="mt-4 text-sm text-muted-foreground">
-                    Tuition fees can be paid using our secure Faith Formation
+                    Tuition fees can be paid using our secure Wednesday Family Faith Formation
                     giving link.
                   </p>
                   <a
@@ -1356,7 +1401,7 @@ export default function FaithFormation() {
             </h2>
             <p className="mt-4 text-muted-foreground">
               Total cost due: ${registrationSuccessTuition}. Please make your
-              donation using the Faith Formation link below.
+              donation using the Wednesday Family Faith Formation link below.
             </p>
             <a
               href={FAITH_FORMATION_DONATION_URL}
@@ -1364,7 +1409,7 @@ export default function FaithFormation() {
               rel="noopener noreferrer"
               className="mt-5 inline-flex rounded-full bg-primary px-5 py-3 text-sm font-bold text-white transition hover:bg-primary/90"
             >
-              Donate to Faith Formation
+              Donate to Wednesday Family Faith Formation
             </a>
             <p className="mt-5 text-muted-foreground">
               If you have questions, please reach out to Bobby Myers at{" "}

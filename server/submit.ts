@@ -1,5 +1,6 @@
 import { JWT } from "google-auth-library";
 import { GoogleSpreadsheet } from "google-spreadsheet";
+import { PARISH_COUNCIL_CANDIDATES } from "../shared/parish-council";
 
 type JsonObject = Record<string, unknown>;
 type HeaderMap = Record<string, string | string[] | undefined>;
@@ -19,6 +20,10 @@ interface ApiResponse {
 const MAX_BODY_BYTES = 20_000;
 const MAX_FIELD_LENGTH = 2_000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const CANONICAL_SITE_HOSTS = new Set([
+  "stthereserapidcity.org",
+  "www.stthereserapidcity.org",
+]);
 
 const ENGAGEMENT_TABS: Record<string, string> = {
   pledge: "Get Involved",
@@ -29,7 +34,7 @@ const ENGAGEMENT_TABS: Record<string, string> = {
 };
 const POWERCHURCH_TRACKING_TABS = new Set([
   "Parish Registrations",
-  "Wednesday Faith Formation",
+  "Wednesday Family Faith Formation",
   "Suggestions",
   "Referrals",
   "Get Involved",
@@ -130,6 +135,9 @@ const ALLOWED_FIELDS = new Set([
   "email",
   "phone",
   "notes",
+  "comments",
+  "voter_first_name",
+  "voter_last_name",
   "signup_mode",
   "signup_kind",
   "participant_name",
@@ -184,10 +192,13 @@ const ALLOWED_FIELDS = new Set([
   "website",
   "feedback_website",
   "page_url",
+  "candidate_1",
+  "candidate_2",
+  "candidate_3",
 ]);
 const FAITH_FORMATION_CHILD_FIELDS = new Set([
-  "first_name",
-  "last_name",
+  "voter_first_name",
+  "voter_last_name",
   "grade",
   "date_of_birth",
   "school",
@@ -297,18 +308,24 @@ function requestHost(headers: HeaderMap): string {
   return (Array.isArray(host) ? host[0] : host || "").toLowerCase();
 }
 
-function hasSameOrigin(request: ApiRequest): boolean {
+export function hasSameOrigin(request: ApiRequest): boolean {
   const origin = request.headers.origin;
   if (typeof origin !== "string") return false;
 
   try {
-    return new URL(origin).host.toLowerCase() === requestHost(request.headers);
+    const originHost = new URL(origin).host.toLowerCase();
+    const requestHostName = requestHost(request.headers);
+    return (
+      originHost === requestHostName ||
+      (CANONICAL_SITE_HOSTS.has(originHost) &&
+        CANONICAL_SITE_HOSTS.has(requestHostName))
+    );
   } catch {
     return false;
   }
 }
 
-function validateBody(bodyValue: unknown): {
+export function validateBody(bodyValue: unknown): {
   body?: JsonObject;
   tab?: string;
   error?: string;
@@ -369,7 +386,10 @@ function validateBody(bodyValue: unknown): {
         formType === "faith_formation" &&
         interestId !== "wednesday-faith-formation"
       ) {
-        return { error: "The requested faith formation signup is invalid." };
+        return {
+          error:
+            "The requested Wednesday Family Faith Formation signup is invalid.",
+        };
       }
       if (!["join", "volunteer", "class_registration"].includes(signupKind)) {
         return { error: "The selected signup type is invalid." };
@@ -539,6 +559,28 @@ function validateBody(bodyValue: unknown): {
         return { error: "Please enter a valid email address." };
       }
       break;
+    case "parish_council_vote": {
+      required = [
+        "voter_first_name",
+        "voter_last_name",
+        "candidate_1",
+        "candidate_2",
+        "candidate_3",
+      ];
+      const candidates: string[] = [
+        getString(body, "candidate_1"),
+        getString(body, "candidate_2"),
+        getString(body, "candidate_3"),
+      ];
+      const allowedCandidates = new Set<string>(PARISH_COUNCIL_CANDIDATES);
+      if (
+        candidates.some(candidate => !allowedCandidates.has(candidate)) ||
+        new Set(candidates).size !== candidates.length
+      ) {
+        return { error: "Please select three different candidates." };
+      }
+      break;
+    }
     case "engagement": {
       const engagementType = getString(body, "engagement_type");
       const engagementId = getString(body, "engagement_id");
@@ -616,7 +658,7 @@ function validateBody(bodyValue: unknown): {
       tab = "Parish Registrations";
       break;
     case "faith_formation_registration":
-      tab = "Wednesday Faith Formation";
+      tab = "Wednesday Family Faith Formation";
       break;
     case "interest":
     case "faith_formation":
@@ -627,6 +669,15 @@ function validateBody(bodyValue: unknown): {
       break;
     case "feedback":
       tab = "Website Feedback";
+      break;
+    case "parish_council_vote":
+      tab = "Parish Council Voting";
+      break;
+    case "supper-volunteer":
+      tab = "Get Involved";
+      break;
+    case "lector":
+      tab = "Lector Signup";
       break;
   }
   return { body, tab };
@@ -677,9 +728,11 @@ async function submitToGoogleSheet(
     getString(body, "project_title") ||
     engagementName ||
     ({
-      faith_formation_registration: "Faith Formation Registration",
+      faith_formation_registration:
+        "Wednesday Family Faith Formation Registration",
       feedback: "Website Feedback",
       membership: "Parish Membership Registration",
+      parish_council_vote: "Parish Council Voting",
       pledge: "Parish Pledge",
       "supper-volunteer": "Wednesday Supper Volunteer",
       lector: "Lector Signup",
@@ -879,19 +932,28 @@ async function submitToGoogleSheet(
     for (const trackingHeader of [POWERCHURCH_TRACKING_HEADER]) {
       const columnIndex = headers.indexOf(trackingHeader);
       if (columnIndex >= 0) {
-        await sheet.setDataValidation(
-          {
-            startRowIndex: rowNumber - 1,
-            endRowIndex: rowNumber,
-            startColumnIndex: columnIndex,
-            endColumnIndex: columnIndex + 1,
-          },
-          {
-            condition: { type: "BOOLEAN", values: [] },
-            strict: true,
-            showCustomUi: true,
-          }
-        );
+        try {
+          await sheet.setDataValidation(
+            {
+              startRowIndex: rowNumber - 1,
+              endRowIndex: rowNumber,
+              startColumnIndex: columnIndex,
+              endColumnIndex: columnIndex + 1,
+            },
+            {
+              condition: { type: "BOOLEAN", values: [] },
+              strict: true,
+              showCustomUi: true,
+            }
+          );
+        } catch (error) {
+          console.warn("Google Sheets checkbox formatting failed.", {
+            formType: type,
+            targetTab: sheet.title,
+            rowNumber,
+            reason: error instanceof Error ? error.message : "unexpected_error",
+          });
+        }
       }
     }
   }
@@ -904,6 +966,15 @@ export default async function handler(
   response.setHeader("Cache-Control", "no-store");
   response.setHeader("X-Content-Type-Options", "nosniff");
   response.setHeader("Vary", "Origin");
+
+  console.info("Form submission request received.", {
+    method: request.method,
+    origin:
+      typeof request.headers.origin === "string"
+        ? request.headers.origin
+        : "missing",
+    host: requestHost(request.headers),
+  });
 
   if (request.method !== "POST") {
     response.setHeader("Allow", "POST");
