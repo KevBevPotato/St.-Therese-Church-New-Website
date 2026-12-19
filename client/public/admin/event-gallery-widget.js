@@ -1,5 +1,10 @@
 (function () {
   const h = window.h;
+  const fileWidget = window.CMS.getWidget("file");
+  if (!fileWidget?.control) {
+    throw new Error("The Decap CMS file widget could not be loaded.");
+  }
+  const FileControl = fileWidget.control;
 
   function toPlain(value) {
     if (value && typeof value.toJS === "function") return value.toJS();
@@ -15,43 +20,17 @@
       .trim();
   }
 
-  function publicMediaPath(mediaFile) {
-    if (typeof mediaFile === "string") {
-      return mediaFile.startsWith("/") ? mediaFile : `/uploads/${mediaFile}`;
-    }
-    let path = mediaFile?.path || mediaFile?.file?.path;
-    if (!path) return "";
-    path = path.replace(/^\/+/, "");
-    if (path.startsWith("uploads/")) return `/${path}`;
-    if (path.startsWith("client/public/uploads/")) {
-      return `/uploads/${path.slice("client/public/uploads/".length)}`;
-    }
-    return `/uploads/${path}`;
-  }
-
-  function mediaField(field) {
+  function mediaField(field, label) {
     if (field && typeof field.set === "function") {
       return field
         .set("widget", "file")
+        .set("name", "mediaUrl")
+        .set("label", label)
         .set("media_folder", "/client/public/uploads")
-        .set("public_folder", "/uploads");
+        .set("public_folder", "/uploads")
+        .set("private", false);
     }
     return field;
-  }
-
-  async function existingMediaUrl(file) {
-    const url = `/uploads/${encodeURIComponent(file.name)}`;
-    try {
-      const response = await fetch(url, {
-        method: "HEAD",
-        cache: "no-store",
-      });
-      const contentType = response.headers.get("content-type") || "";
-      const isPdf = contentType.toLowerCase().includes("application/pdf");
-      return response.ok && isPdf ? url : "";
-    } catch {
-      return "";
-    }
   }
 
   function fieldStyle(extra = {}) {
@@ -133,101 +112,39 @@
       });
     },
 
-    async uploadPoster(event) {
-      const file = event.target.files?.[0];
-      event.target.value = "";
-      if (!file) return;
-
-      return this.uploadFile(file);
+    renderMediaControl(value, onChange, forID) {
+      return h(FileControl, {
+        field: mediaField(this.props.field, "Flyer PDF"),
+        value: value || "",
+        onChange,
+        onPersistMedia: this.props.onPersistMedia,
+        config: this.props.config,
+        forID,
+        classNameWrapper: "",
+      });
     },
 
-    async uploadFile(file) {
-      if (!file.name.toLowerCase().endsWith(".pdf")) {
-        this.setState({ error: "Please upload a PDF file." });
-        return;
-      }
+    addUploadedPoster(mediaUrl) {
+      if (!mediaUrl?.trim()) return;
 
-      this.setState({ busy: true, error: "" });
+      const encodedFileName =
+        mediaUrl.split(/[?#]/)[0].split("/").pop() || "";
+      let fileName = encodedFileName;
       try {
-        let mediaUrl = await existingMediaUrl(file);
-        if (!mediaUrl) {
-          const result = await this.props.onPersistMedia(file, {
-            field: mediaField(this.props.field),
-            privateUpload: false,
-          });
-          mediaUrl = publicMediaPath(
-            result?.payload?.file || result?.payload
-          );
-        }
-        if (!mediaUrl) {
-          throw new Error(`"${file.name}" could not be added.`);
-        }
-
-        const poster = {
-          title: titleFromFile(file.name),
-          mediaUrl,
-          category: this.state.defaults.category,
-          startsOn: this.state.defaults.startsOn || undefined,
-          expiresOn: this.state.defaults.expiresOn || undefined,
-        };
-
-        this.updatePosters([...this.getPosters(), poster]);
+        fileName = decodeURIComponent(encodedFileName);
       } catch (error) {
-        console.error(`Adding "${file.name}" to the event gallery failed:`, error);
-        this.setState({
-          error:
-            error instanceof Error
-              ? error.message
-              : `"${file.name}" could not be added.`,
-        });
-      } finally {
-        this.setState({ busy: false });
-      }
-    },
-
-    handleDragOver(event) {
-      event.preventDefault();
-      if (event.dataTransfer) event.dataTransfer.dropEffect = "copy";
-    },
-
-    handleFileDrop(event) {
-      event.preventDefault();
-      if (this.state.busy) return;
-
-      const files = Array.from(event.dataTransfer?.files || []);
-      if (files.length !== 1) {
-        this.setState({ error: "Drop one PDF at a time." });
-        return;
+        console.error("Decoding the uploaded flyer filename failed:", error);
       }
 
-      this.uploadFile(files[0]);
-    },
+      const poster = {
+        title: titleFromFile(fileName),
+        mediaUrl,
+        category: this.state.defaults.category,
+        startsOn: this.state.defaults.startsOn || undefined,
+        expiresOn: this.state.defaults.expiresOn || undefined,
+      };
 
-    async replaceMedia(index, event) {
-      const file = event.target.files?.[0];
-      event.target.value = "";
-      if (!file) return;
-
-      this.setState({ busy: true, error: "" });
-      try {
-        const result = await this.props.onPersistMedia(file, {
-          field: mediaField(this.props.field),
-          privateUpload: false,
-        });
-        const mediaUrl = publicMediaPath(result?.payload?.file || result?.payload);
-        if (!mediaUrl) throw new Error("The flyer could not be uploaded.");
-        this.updatePoster(index, "mediaUrl", mediaUrl);
-      } catch (error) {
-        console.error("Replacing event flyer failed:", error);
-        this.setState({
-          error:
-            error instanceof Error
-              ? error.message
-              : "The flyer could not be replaced.",
-        });
-      } finally {
-        this.setState({ busy: false });
-      }
+      this.updatePosters([...this.getPosters(), poster]);
     },
 
     deleteMedia(index) {
@@ -360,20 +277,18 @@
               })
             ),
             h(
-              "label",
+              "div",
               null,
               h(
                 "span",
                 { style: { display: "block", marginBottom: 5 } },
-                "Flyer file"
+                "Flyer PDF"
               ),
-              h("input", {
-                type: "text",
-                value: poster.mediaUrl || "",
-                style: inputStyle,
-                onChange: event =>
-                  this.updatePoster(index, "mediaUrl", event.target.value),
-              }),
+              this.renderMediaControl(
+                poster.mediaUrl,
+                value => this.updatePoster(index, "mediaUrl", value),
+                `event-gallery-poster-${index}-file`
+              ),
               poster.mediaUrl
                 ? h(
                     "div",
@@ -432,26 +347,7 @@
                     },
                     "Delete uploaded flyer"
                   )
-                : h(
-                    "label",
-                    {
-                      style: {
-                        display: "inline-block",
-                        marginTop: 8,
-                        color: "#17324f",
-                        fontWeight: 600,
-                        cursor: this.state.busy ? "wait" : "pointer",
-                      },
-                    },
-                    "Upload File Directly",
-                    h("input", {
-                      type: "file",
-                      accept: "application/pdf,.pdf",
-                      disabled: this.state.busy,
-                      style: { display: "block", marginTop: 5 },
-                      onChange: event => this.replaceMedia(index, event),
-                    })
-                  )
+                : null
             ),
             h(
               "div",
@@ -679,37 +575,10 @@
               })
             )
           ),
-          h(
-            "label",
-            {
-              onDragOver: event => this.handleDragOver(event),
-              onDrop: event => this.handleFileDrop(event),
-              style: {
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: 6,
-                minHeight: 72,
-                padding: 14,
-                border: "2px dashed #94a3b8",
-                borderRadius: 8,
-                background: this.state.busy ? "#f1f5f9" : "#fff",
-                color: "#17324f",
-                fontWeight: 700,
-                cursor: this.state.busy ? "wait" : "pointer",
-              },
-            },
-            this.state.busy
-              ? "Uploading..."
-              : "Choose one PDF or drop it here",
-            h("input", {
-              type: "file",
-              accept: "application/pdf,.pdf",
-              disabled: this.state.busy,
-              style: { display: "none" },
-              onChange: event => this.uploadPoster(event),
-            })
+          this.renderMediaControl(
+            "",
+            mediaUrl => this.addUploadedPoster(mediaUrl),
+            "event-gallery-new-poster-file"
           ),
           this.state.error
             ? h(

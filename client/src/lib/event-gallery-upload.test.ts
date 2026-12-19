@@ -2,35 +2,70 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { describe, expect, it, vi } from "vitest";
 
-type UploadFile = { name: string };
-type MediaField = { set(...args: string[]): MediaField };
-type PosterDefaults = {
+type Poster = {
+  title: string;
+  mediaUrl: string;
   category: string;
-  startsOn: string;
-  expiresOn: string;
+  startsOn?: string;
+  expiresOn?: string;
 };
-type UploadState = {
-  busy: boolean;
-  error: string;
-  defaults: PosterDefaults;
+type MediaField = {
+  get(name: string): unknown;
+  set(name: string, value: unknown): MediaField;
+};
+type RenderedElement = {
+  type: unknown;
+  props: Record<string, unknown>;
+  children: unknown[];
 };
 type UploadContext = {
   props: {
-    value: unknown[];
-    onChange(value: unknown[]): void;
-    onPersistMedia(
-      file: UploadFile,
-      options: { field: MediaField; privateUpload: boolean }
-    ): Promise<{ payload?: { file?: { path?: string }; path?: string } }>;
+    value: Poster[];
+    onChange(posters: Poster[]): void;
+    onPersistMedia: (...args: unknown[]) => Promise<unknown>;
     field: MediaField;
+    config: object;
+    classNameWrapper: string;
   };
-  state: UploadState;
-  setState(update: Partial<UploadState>): void;
-  getPosters(): unknown[];
-  updatePosters(posters: unknown[]): void;
+  state: {
+    busy: boolean;
+    error: string;
+    defaults: { category: string; startsOn: string; expiresOn: string };
+  };
+  getPosters(): Poster[];
+  updatePosters(posters: Poster[]): void;
+  updatePoster(index: number, field: string, value: unknown): void;
+  renderMediaControl(
+    value: string,
+    onChange: (value: string) => void,
+    forID: string
+  ): RenderedElement;
+  renderPoster(poster: Poster, index: number): RenderedElement;
+  addUploadedPoster(mediaUrl: string): void;
+  render(): RenderedElement;
 };
 type EventGalleryWidget = {
-  uploadFile(this: UploadContext, file: UploadFile): Promise<void>;
+  render(this: UploadContext): RenderedElement;
+  renderPoster(
+    this: UploadContext,
+    poster: Poster,
+    index: number
+  ): RenderedElement;
+  renderMediaControl(
+    this: UploadContext,
+    value: string,
+    onChange: (value: string) => void,
+    forID: string
+  ): RenderedElement;
+  getPosters(this: UploadContext): Poster[];
+  updatePosters(this: UploadContext, posters: Poster[]): void;
+  updatePoster(
+    this: UploadContext,
+    index: number,
+    field: string,
+    value: unknown
+  ): void;
+  addUploadedPoster(this: UploadContext, mediaUrl: string): void;
 };
 
 const widgetScript = readFileSync(
@@ -38,96 +73,132 @@ const widgetScript = readFileSync(
   "utf8"
 );
 
-function loadWidget(fetchMock: typeof fetch) {
+function loadWidget() {
   let widget: EventGalleryWidget | undefined;
+  const FileControl = () => null;
+  const h = (
+    type: unknown,
+    props: Record<string, unknown> | null,
+    ...children: unknown[]
+  ): RenderedElement => ({
+    type,
+    props: props || {},
+    children,
+  });
   const window = {
-    h: () => null,
+    h,
     createClass: (definition: EventGalleryWidget) => definition,
     CMS: {
+      getWidget: () => ({ control: FileControl }),
       registerWidget: (_name: string, definition: EventGalleryWidget) => {
         widget = definition;
       },
     },
   };
 
-  runInNewContext(widgetScript, { window, fetch: fetchMock, console });
+  runInNewContext(widgetScript, { window, console });
   if (!widget) throw new Error("The event gallery widget did not register.");
-  return widget;
+  return { widget, FileControl };
 }
 
-function makeUploadContext(
-  onPersistMedia: UploadContext["props"]["onPersistMedia"]
-) {
-  const onChange = vi.fn();
+function findElements(value: unknown, type: unknown): RenderedElement[] {
+  if (!value || typeof value !== "object") return [];
+  if (!("type" in value) || !("children" in value)) return [];
+
+  const element = value as RenderedElement;
+  return [
+    ...(element.type === type ? [element] : []),
+    ...element.children.flatMap(child => findElements(child, type)),
+  ];
+}
+
+function getOnChange(element: RenderedElement): (value: string) => void {
+  const onChange = element.props.onChange;
+  if (typeof onChange !== "function") {
+    throw new Error("The CMS file control has no change handler.");
+  }
+  return onChange as (value: string) => void;
+}
+
+function makeUploadContext(widget: EventGalleryWidget, posters: Poster[]) {
+  const updates: Poster[][] = [];
+  const onChange = (nextPosters: Poster[]) => updates.push(nextPosters);
+  const mediaFieldValues = new Map<string, unknown>();
   const field: MediaField = {
-    set(..._args: string[]) {
+    get(name) {
+      return mediaFieldValues.get(name);
+    },
+    set(name, value) {
+      mediaFieldValues.set(name, value);
       return this;
     },
   };
-  const state: UploadState = {
-    busy: false,
-    error: "",
-    defaults: { category: "upcoming", startsOn: "", expiresOn: "" },
+  const onPersistMedia = vi.fn(async (..._args: unknown[]) => ({}));
+  const context: UploadContext = {
+    props: {
+      value: posters,
+      onChange,
+      onPersistMedia,
+      field,
+      config: {},
+      classNameWrapper: "",
+    },
+    state: {
+      busy: false,
+      error: "",
+      defaults: { category: "upcoming", startsOn: "", expiresOn: "" },
+    },
+    getPosters: widget.getPosters,
+    updatePosters: widget.updatePosters,
+    updatePoster: widget.updatePoster,
+    renderMediaControl: widget.renderMediaControl,
+    renderPoster: widget.renderPoster,
+    addUploadedPoster: widget.addUploadedPoster,
+    render: widget.render,
   };
 
-  return {
-    onChange,
-    state,
-    context: {
-      props: {
-        value: [],
-        onChange,
-        onPersistMedia,
-        field,
-      },
-      state,
-      setState(update: typeof state | Partial<typeof state>) {
-        Object.assign(state, update);
-      },
-      getPosters() {
-        return [];
-      },
-      updatePosters(posters: unknown[]) {
-        onChange(posters);
-      },
-    },
-  };
+  return { context, updates, onPersistMedia, field };
 }
 
 describe("event gallery PDF uploads", () => {
-  it("uploads a PDF when the existing URL resolves to the site fallback page", async () => {
-    const fetchMock = vi.fn().mockResolvedValue({
-      ok: true,
-      headers: { get: () => "text/html; charset=utf-8" },
-    });
-    const onPersistMedia = vi.fn().mockResolvedValue({
-      payload: { path: "client/public/uploads/flyer.pdf" },
-    });
-    const widget = loadWidget(fetchMock);
-    const { context, onChange } = makeUploadContext(onPersistMedia);
+  it("uses the standard CMS file picker for new and existing flyers", () => {
+    const { widget, FileControl } = loadWidget();
+    const posters = [
+      {
+        title: "Existing Flyer",
+        mediaUrl: "/uploads/existing.pdf",
+        category: "upcoming",
+      },
+    ];
+    const { context, updates, onPersistMedia, field } = makeUploadContext(
+      widget,
+      posters
+    );
+    const fileControls = findElements(widget.render.call(context), FileControl);
 
-    await widget.uploadFile.call(context, { name: "flyer.pdf" });
+    expect(fileControls).toHaveLength(2);
+    expect(fileControls[0].props.value).toBe("");
+    expect(fileControls[1].props.value).toBe("/uploads/existing.pdf");
+    expect(fileControls[0].props.onPersistMedia).toBe(onPersistMedia);
+    expect(field.get("media_folder")).toBe("/client/public/uploads");
+    expect(field.get("public_folder")).toBe("/uploads");
+    expect(field.get("private")).toBe(false);
 
-    expect(onPersistMedia).toHaveBeenCalledOnce();
-    expect(onChange).toHaveBeenCalledWith([
-      expect.objectContaining({ mediaUrl: "/uploads/flyer.pdf" }),
+    getOnChange(fileControls[0])("/uploads/new%20flyer.pdf");
+    expect(updates[0]).toEqual([
+      ...posters,
+      {
+        title: "New Flyer",
+        mediaUrl: "/uploads/new%20flyer.pdf",
+        category: "upcoming",
+        startsOn: undefined,
+        expiresOn: undefined,
+      },
     ]);
-  });
 
-  it("reuses an existing PDF instead of uploading it again", async () => {
-    const fetchMock = vi.fn().mockResolvedValue({
-      ok: true,
-      headers: { get: () => "application/pdf" },
-    });
-    const onPersistMedia = vi.fn();
-    const widget = loadWidget(fetchMock);
-    const { context, onChange } = makeUploadContext(onPersistMedia);
-
-    await widget.uploadFile.call(context, { name: "flyer.pdf" });
-
-    expect(onPersistMedia).not.toHaveBeenCalled();
-    expect(onChange).toHaveBeenCalledWith([
-      expect.objectContaining({ mediaUrl: "/uploads/flyer.pdf" }),
+    getOnChange(fileControls[1])("/uploads/replacement.pdf");
+    expect(updates[1]).toEqual([
+      { ...posters[0], mediaUrl: "/uploads/replacement.pdf" },
     ]);
   });
 });
