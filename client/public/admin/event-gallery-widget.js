@@ -136,6 +136,15 @@
       event.target.value = "";
       if (!file) return;
 
+      return this.uploadFile(file);
+    },
+
+    async uploadFile(file) {
+      if (!file.name.toLowerCase().endsWith(".pdf")) {
+        this.setState({ error: "Please upload a PDF file." });
+        return;
+      }
+
       this.setState({ busy: true, error: "" });
       try {
         let mediaUrl = await existingMediaUrl(file);
@@ -172,6 +181,24 @@
       } finally {
         this.setState({ busy: false });
       }
+    },
+
+    handleDragOver(event) {
+      event.preventDefault();
+      if (event.dataTransfer) event.dataTransfer.dropEffect = "copy";
+    },
+
+    handleFileDrop(event) {
+      event.preventDefault();
+      if (this.state.busy) return;
+
+      const files = Array.from(event.dataTransfer?.files || []);
+      if (files.length !== 1) {
+        this.setState({ error: "Drop one PDF at a time." });
+        return;
+      }
+
+      this.uploadFile(files[0]);
     },
 
     async replaceMedia(index, event) {
@@ -653,20 +680,27 @@
           h(
             "label",
             {
+              onDragOver: event => this.handleDragOver(event),
+              onDrop: event => this.handleFileDrop(event),
               style: {
-                display: "inline-flex",
+                display: "flex",
+                flexDirection: "column",
                 alignItems: "center",
                 justifyContent: "center",
-                minHeight: 40,
-                padding: "8px 14px",
-                borderRadius: 5,
-                background: this.state.busy ? "#94a3b8" : "#17324f",
-                color: "#fff",
+                gap: 6,
+                minHeight: 72,
+                padding: 14,
+                border: "2px dashed #94a3b8",
+                borderRadius: 8,
+                background: this.state.busy ? "#f1f5f9" : "#fff",
+                color: "#17324f",
                 fontWeight: 700,
                 cursor: this.state.busy ? "wait" : "pointer",
               },
             },
-            this.state.busy ? "Uploading..." : "Choose one PDF",
+            this.state.busy
+              ? "Uploading..."
+              : "Choose one PDF or drop it here",
             h("input", {
               type: "file",
               accept: "application/pdf,.pdf",
