@@ -110,17 +110,17 @@
     },
     {
       "title": "Bishop'S Weekly Podcast",
-      "mediaUrl": "/uploads/Bishop's%20Weekly%20Podcast.pdf",
+      "mediaUrl": "",
       "category": "recurring"
     },
     {
       "title": "Formed",
-      "mediaUrl": "/uploads/Formed.pdf",
+      "mediaUrl": "",
       "category": "recurring"
     },
     {
       "title": "Men In Black",
-      "mediaUrl": "/uploads/Men%20In%20Black.pdf",
+      "mediaUrl": "",
       "category": "upcoming",
       "expiresOn": "2027-02-01"
     }
