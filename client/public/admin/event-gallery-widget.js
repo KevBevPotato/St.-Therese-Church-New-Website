@@ -46,7 +46,9 @@
         method: "HEAD",
         cache: "no-store",
       });
-      return response.ok ? url : "";
+      const contentType = response.headers.get("content-type") || "";
+      const isPdf = contentType.toLowerCase().includes("application/pdf");
+      return response.ok && isPdf ? url : "";
     } catch {
       return "";
     }
