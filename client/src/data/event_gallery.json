@@ -86,6 +86,43 @@
       "category": "upcoming",
       "startsOn": "2026-12-01",
       "expiresOn": "2026-12-16"
+    },
+    {
+      "title": "Mother'S Retreat",
+      "mediaUrl": "/uploads/Mother's%20Retreat.pdf",
+      "category": "upcoming",
+      "expiresOn": "2027-01-29"
+    },
+    {
+      "title": "After Cana Date Nights",
+      "mediaUrl": "/uploads/After%20Cana%20Date%20Nights.pdf",
+      "category": "recurring"
+    },
+    {
+      "title": "All Sports Poster",
+      "mediaUrl": "/uploads/All%20Sports%20Poster.pdf",
+      "category": "recurring"
+    },
+    {
+      "title": "Bishop'S Monthly Bookclub",
+      "mediaUrl": "/uploads/Bishop's%20Monthly%20Bookclub.pdf",
+      "category": "recurring"
+    },
+    {
+      "title": "Bishop'S Weekly Podcast",
+      "mediaUrl": "/uploads/Bishop's%20Weekly%20Podcast.pdf",
+      "category": "recurring"
+    },
+    {
+      "title": "Formed",
+      "mediaUrl": "/uploads/Formed.pdf",
+      "category": "recurring"
+    },
+    {
+      "title": "Men In Black",
+      "mediaUrl": "/uploads/Men%20In%20Black.pdf",
+      "category": "upcoming",
+      "expiresOn": "2027-02-01"
     }
   ]
 }
