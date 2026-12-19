@@ -94,6 +94,13 @@
       "startsOn": "2026-12-19",
       "expiresOn": "2027-01-29",
       "title": "Mother's Retreat"
+    },
+    {
+      "category": "recurring",
+      "isHidden": false,
+      "mediaUrl": "/uploads/bishop-s-weekly-podcast.pdf",
+      "title": "Bishop's Weekly Podcast",
+      "startsOn": "2026-12-19"
     }
   ]
 }
