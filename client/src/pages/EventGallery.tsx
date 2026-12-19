@@ -97,9 +97,9 @@ function PosterMedia({ poster }: { poster: EventGalleryPoster }) {
   if (isPdf(poster.mediaUrl)) {
     return (
       <iframe
-        src={`${poster.mediaUrl}#view=FitH`}
+        src={`${poster.mediaUrl}#view=Fit`}
         title={`${poster.title} poster`}
-        className="h-[clamp(150px,20vh,240px)] w-full rounded-xl bg-white"
+        className="h-[clamp(180px,24vh,300px)] w-full rounded-xl bg-white"
         onError={() => setFailed(true)}
       />
     );
