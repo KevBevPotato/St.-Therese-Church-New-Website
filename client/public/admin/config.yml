@@ -271,7 +271,7 @@ collections:
           - { label: "Email", name: "email", widget: "string" , required: false }
           - { label: "Address", name: "address", widget: "markdown" , required: false }
       - file: "client/src/data/event_gallery.json"
-        label: "Event Gallery"
+        label: "Event Flyers"
         name: "event_gallery_file"
         fields:
           - {
@@ -279,7 +279,7 @@ collections:
               name: "title",
               widget: "string",
               required: true,
-              default: "Parish Event Gallery",
+              default: "Event Flyers",
             }
           - {
               label: "Page Description",
@@ -287,11 +287,11 @@ collections:
               widget: "text",
               required: false,
             }
-          - label: "Event Posters"
+          - label: "Event Flyers"
             name: "posters"
             widget: "event-gallery-posters"
             required: false
-            hint: "Choose multiple files to create one gallery entry per upload. Leave expiration dates blank for ongoing posters."
+            hint: "Upload one flyer at a time. Each upload creates one collapsed entry. Leave expiration dates blank for ongoing flyers."
   - name: "navigation"
     label: "Header"
     files:

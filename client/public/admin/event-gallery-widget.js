@@ -131,52 +131,47 @@
       });
     },
 
-    async uploadPosters(event) {
-      const files = Array.from(event.target.files || []);
+    async uploadPoster(event) {
+      const file = event.target.files?.[0];
       event.target.value = "";
-      if (files.length === 0) return;
+      if (!file) return;
 
       this.setState({ busy: true, error: "" });
-      const failures = [];
-
-      for (const file of files) {
-        try {
-          let mediaUrl = await existingMediaUrl(file);
-          if (!mediaUrl) {
-            const result = await this.props.onPersistMedia(file, {
-              field: mediaField(this.props.field),
-              privateUpload: false,
-            });
-            mediaUrl = publicMediaPath(
-              result?.payload?.file || result?.payload
-            );
-          }
-          if (!mediaUrl) {
-            throw new Error(`"${file.name}" could not be added.`);
-          }
-
-          const poster = {
-            title: titleFromFile(file.name),
-            mediaUrl,
-            category: this.state.defaults.category,
-            startsOn: this.state.defaults.startsOn || undefined,
-            expiresOn: this.state.defaults.expiresOn || undefined,
-          };
-
-          this.updatePosters([...this.getPosters(), poster]);
-        } catch (error) {
-          console.error(`Adding "${file.name}" to the event gallery failed:`, error);
-          failures.push(file.name);
+      try {
+        let mediaUrl = await existingMediaUrl(file);
+        if (!mediaUrl) {
+          const result = await this.props.onPersistMedia(file, {
+            field: mediaField(this.props.field),
+            privateUpload: false,
+          });
+          mediaUrl = publicMediaPath(
+            result?.payload?.file || result?.payload
+          );
         }
-      }
+        if (!mediaUrl) {
+          throw new Error(`"${file.name}" could not be added.`);
+        }
 
-      this.setState({
-        busy: false,
-        error:
-          failures.length > 0
-            ? `${failures.join(", ")} could not be added.`
-            : "",
-      });
+        const poster = {
+          title: titleFromFile(file.name),
+          mediaUrl,
+          category: this.state.defaults.category,
+          startsOn: this.state.defaults.startsOn || undefined,
+          expiresOn: this.state.defaults.expiresOn || undefined,
+        };
+
+        this.updatePosters([...this.getPosters(), poster]);
+      } catch (error) {
+        console.error(`Adding "${file.name}" to the event gallery failed:`, error);
+        this.setState({
+          error:
+            error instanceof Error
+              ? error.message
+              : `"${file.name}" could not be added.`,
+        });
+      } finally {
+        this.setState({ busy: false });
+      }
     },
 
     async replaceMedia(index, event) {
@@ -191,15 +186,15 @@
           privateUpload: false,
         });
         const mediaUrl = publicMediaPath(result?.payload?.file || result?.payload);
-        if (!mediaUrl) throw new Error("The poster could not be uploaded.");
+        if (!mediaUrl) throw new Error("The flyer could not be uploaded.");
         this.updatePoster(index, "mediaUrl", mediaUrl);
       } catch (error) {
-        console.error("Replacing event gallery poster failed:", error);
+        console.error("Replacing event flyer failed:", error);
         this.setState({
           error:
             error instanceof Error
               ? error.message
-              : "The poster could not be replaced.",
+              : "The flyer could not be replaced.",
         });
       } finally {
         this.setState({ busy: false });
@@ -216,299 +211,325 @@
       const inputStyle = fieldStyle();
 
       return h(
-        "section",
+        "details",
         {
           key: `${poster.mediaUrl || "poster"}-${index}`,
           style: {
-            display: "grid",
-            gap: 12,
-            padding: 16,
             border: "1px solid #dbe3ec",
             borderRadius: 10,
             background: "#fff",
           },
         },
         h(
-          "div",
+          "summary",
           {
             style: {
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
+              padding: 16,
+              color: "#17324f",
+              fontWeight: 700,
+              cursor: "pointer",
+            },
+          },
+          `${poster.title || `Flyer ${index + 1}`} - ${
+            poster.category === "recurring" ? "Recurring" : "Upcoming"
+          }`
+        ),
+        h(
+          "section",
+          {
+            style: {
+              display: "grid",
               gap: 12,
+              padding: 16,
+              borderTop: "1px solid #dbe3ec",
             },
           },
           h(
-            "strong",
-            { style: { color: "#17324f" } },
-            `Poster ${index + 1}`
-          ),
-          h(
             "div",
-            { style: { display: "flex", gap: 6 } },
-            h(
-              "button",
-              {
-                type: "button",
-                disabled: index === 0 || this.state.busy,
-                onClick: () => this.movePoster(index, -1),
-                style: fieldStyle({
-                  width: "auto",
-                  minHeight: 34,
-                  padding: "5px 10px",
-                  cursor: index === 0 ? "not-allowed" : "pointer",
-                }),
+            {
+              style: {
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 12,
               },
-              "Move up"
+            },
+            h(
+              "strong",
+              { style: { color: "#17324f" } },
+              `Flyer ${index + 1}`
             ),
             h(
-              "button",
-              {
-                type: "button",
-                disabled: index === posters.length - 1 || this.state.busy,
-                onClick: () => this.movePoster(index, 1),
-                style: fieldStyle({
-                  width: "auto",
-                  minHeight: 34,
-                  padding: "5px 10px",
-                  cursor:
-                    index === posters.length - 1
-                      ? "not-allowed"
-                      : "pointer",
-                }),
-              },
-              "Move down"
-            ),
-            h(
-              "button",
-              {
-                type: "button",
-                disabled: this.state.busy,
-                onClick: () => this.removePoster(index),
-                style: fieldStyle({
-                  width: "auto",
-                  minHeight: 34,
-                  padding: "5px 10px",
-                  borderColor: "#b91c1c",
-                  color: "#b91c1c",
-                  cursor: "pointer",
-                }),
-              },
-              "Remove"
-            )
-          )
-        ),
-        h(
-          "label",
-          null,
-          h("span", { style: { display: "block", marginBottom: 5 } }, "Title"),
-          h("input", {
-            type: "text",
-            value: poster.title || "",
-            style: inputStyle,
-            onChange: event =>
-              this.updatePoster(index, "title", event.target.value),
-          })
-        ),
-        h(
-          "label",
-          null,
-          h(
-            "span",
-            { style: { display: "block", marginBottom: 5 } },
-            "Poster file"
-          ),
-          h("input", {
-            type: "text",
-            value: poster.mediaUrl || "",
-            style: inputStyle,
-            onChange: event =>
-              this.updatePoster(index, "mediaUrl", event.target.value),
-          }),
-          poster.mediaUrl
-            ? h(
-                "div",
+              "div",
+              { style: { display: "flex", gap: 6 } },
+              h(
+                "button",
                 {
-                  style: {
-                    marginTop: 10,
-                    padding: 8,
-                    border: "1px solid #dbe3ec",
-                    borderRadius: 8,
-                    background: "#f8fafc",
-                  },
+                  type: "button",
+                  disabled: index === 0 || this.state.busy,
+                  onClick: () => this.movePoster(index, -1),
+                  style: fieldStyle({
+                    width: "auto",
+                    minHeight: 34,
+                    padding: "5px 10px",
+                    cursor: index === 0 ? "not-allowed" : "pointer",
+                  }),
                 },
-                poster.mediaUrl.toLowerCase().endsWith(".pdf")
-                  ? h(
-                      "a",
-                      {
-                        href: poster.mediaUrl,
-                        target: "_blank",
-                        rel: "noopener noreferrer",
-                        style: {
-                          color: "#17324f",
-                          fontWeight: 700,
-                        },
-                      },
-                      `Preview PDF: ${poster.title || "Untitled poster"}`
-                    )
-                  : h("img", {
-                      src: poster.mediaUrl,
-                      alt: poster.title || "Event poster preview",
-                      style: {
-                        display: "block",
-                        width: "100%",
-                        maxHeight: "360px",
-                        objectFit: "contain",
-                        borderRadius: 6,
-                        background: "#fff",
-                      },
-                    })
-              )
-            : null,
-          poster.mediaUrl
-            ? h(
+                "Move up"
+              ),
+              h(
+                "button",
+                {
+                  type: "button",
+                  disabled: index === posters.length - 1 || this.state.busy,
+                  onClick: () => this.movePoster(index, 1),
+                  style: fieldStyle({
+                    width: "auto",
+                    minHeight: 34,
+                    padding: "5px 10px",
+                    cursor:
+                      index === posters.length - 1
+                        ? "not-allowed"
+                        : "pointer",
+                  }),
+                },
+                "Move down"
+              ),
+              h(
                 "button",
                 {
                   type: "button",
                   disabled: this.state.busy,
-                  onClick: () => this.deleteMedia(index),
+                  onClick: () => this.removePoster(index),
                   style: fieldStyle({
                     width: "auto",
-                    marginTop: 8,
+                    minHeight: 34,
+                    padding: "5px 10px",
                     borderColor: "#b91c1c",
                     color: "#b91c1c",
-                    fontWeight: 600,
-                    cursor: this.state.busy ? "wait" : "pointer",
+                    cursor: "pointer",
                   }),
                 },
-                "Delete uploaded file"
+                "Remove"
               )
-            : h(
-                "label",
-                {
-                  style: {
-                    display: "inline-block",
-                    marginTop: 8,
-                    color: "#17324f",
-                    fontWeight: 600,
-                    cursor: this.state.busy ? "wait" : "pointer",
-                  },
-                },
-                "Upload File Directly",
-                h("input", {
-                  type: "file",
-                  accept: "image/*,.pdf",
-                  disabled: this.state.busy,
-                  style: { display: "block", marginTop: 5 },
-                  onChange: event => this.replaceMedia(index, event),
-                })
-              )
-        ),
-        h(
-          "div",
-          {
-            style: {
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-              gap: 12,
-            },
-          },
-          h(
-            "label",
-            null,
-            h(
-              "span",
-              { style: { display: "block", marginBottom: 5 } },
-              "Category"
+            ),
             ),
             h(
-              "select",
-              {
-                value: poster.category || "upcoming",
+              "label",
+              null,
+              h(
+                "span",
+                { style: { display: "block", marginBottom: 5 } },
+                "Title"
+              ),
+              h("input", {
+                type: "text",
+                value: poster.title || "",
                 style: inputStyle,
                 onChange: event =>
-                  this.updatePoster(index, "category", event.target.value),
+                  this.updatePoster(index, "title", event.target.value),
+              })
+            ),
+            h(
+              "label",
+              null,
+              h(
+                "span",
+                { style: { display: "block", marginBottom: 5 } },
+                "Flyer file"
+              ),
+              h("input", {
+                type: "text",
+                value: poster.mediaUrl || "",
+                style: inputStyle,
+                onChange: event =>
+                  this.updatePoster(index, "mediaUrl", event.target.value),
+              }),
+              poster.mediaUrl
+                ? h(
+                    "div",
+                    {
+                      style: {
+                        marginTop: 10,
+                        padding: 8,
+                        border: "1px solid #dbe3ec",
+                        borderRadius: 8,
+                        background: "#f8fafc",
+                      },
+                    },
+                    poster.mediaUrl.toLowerCase().endsWith(".pdf")
+                      ? h(
+                          "a",
+                          {
+                            href: poster.mediaUrl,
+                            target: "_blank",
+                            rel: "noopener noreferrer",
+                            style: {
+                              color: "#17324f",
+                              fontWeight: 700,
+                            },
+                          },
+                          `Preview PDF: ${poster.title || "Untitled flyer"}`
+                        )
+                      : h("img", {
+                          src: poster.mediaUrl,
+                          alt: poster.title || "Event flyer preview",
+                          style: {
+                            display: "block",
+                            width: "100%",
+                            maxHeight: "360px",
+                            objectFit: "contain",
+                            borderRadius: 6,
+                            background: "#fff",
+                          },
+                        })
+                  )
+                : null,
+              poster.mediaUrl
+                ? h(
+                    "button",
+                    {
+                      type: "button",
+                      disabled: this.state.busy,
+                      onClick: () => this.deleteMedia(index),
+                      style: fieldStyle({
+                        width: "auto",
+                        marginTop: 8,
+                        borderColor: "#b91c1c",
+                        color: "#b91c1c",
+                        fontWeight: 600,
+                        cursor: this.state.busy ? "wait" : "pointer",
+                      }),
+                    },
+                    "Delete uploaded flyer"
+                  )
+                : h(
+                    "label",
+                    {
+                      style: {
+                        display: "inline-block",
+                        marginTop: 8,
+                        color: "#17324f",
+                        fontWeight: 600,
+                        cursor: this.state.busy ? "wait" : "pointer",
+                      },
+                    },
+                    "Upload File Directly",
+                    h("input", {
+                      type: "file",
+                      accept: "application/pdf,.pdf",
+                      disabled: this.state.busy,
+                      style: { display: "block", marginTop: 5 },
+                      onChange: event => this.replaceMedia(index, event),
+                    })
+                  )
+            ),
+            h(
+              "div",
+              {
+                style: {
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+                  gap: 12,
+                },
               },
               h(
-                "option",
-                { value: "upcoming" },
-                "Upcoming Parish Events"
+                "label",
+                null,
+                h(
+                  "span",
+                  { style: { display: "block", marginBottom: 5 } },
+                  "Category"
+                ),
+                h(
+                  "select",
+                  {
+                    value: poster.category || "upcoming",
+                    style: inputStyle,
+                    onChange: event =>
+                      this.updatePoster(index, "category", event.target.value),
+                  },
+                  h(
+                    "option",
+                    { value: "upcoming" },
+                    "Upcoming Parish Events"
+                  ),
+                  h(
+                    "option",
+                    { value: "recurring" },
+                    "Recurring Parish Events"
+                  )
+                )
               ),
               h(
-                "option",
-                { value: "recurring" },
-                "Recurring Parish Events"
+                "label",
+                null,
+                h(
+                  "span",
+                  { style: { display: "block", marginBottom: 5 } },
+                  "Start date"
+                ),
+                h("input", {
+                  type: "date",
+                  value: poster.startsOn || "",
+                  style: inputStyle,
+                  onChange: event =>
+                    this.updatePoster(index, "startsOn", event.target.value),
+                })
+              ),
+              h(
+                "label",
+                null,
+                h(
+                  "span",
+                  { style: { display: "block", marginBottom: 5 } },
+                  "Expiration date"
+                ),
+                h("input", {
+                  type: "date",
+                  value: poster.expiresOn || "",
+                  style: inputStyle,
+                  onChange: event =>
+                    this.updatePoster(index, "expiresOn", event.target.value),
+                })
               )
+            ),
+            h(
+              "label",
+              null,
+              h(
+                "span",
+                { style: { display: "block", marginBottom: 5 } },
+                "Description"
+              ),
+              h("textarea", {
+                value: poster.description || "",
+                rows: 3,
+                style: fieldStyle({ resize: "vertical" }),
+                onChange: event =>
+                  this.updatePoster(index, "description", event.target.value),
+              })
+            ),
+            h(
+              "label",
+              {
+                style: {
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 8,
+                  color: "#172033",
+                },
+              },
+              h("input", {
+                type: "checkbox",
+                checked: Boolean(poster.isHidden),
+                onChange: event =>
+                  this.updatePoster(index, "isHidden", event.target.checked),
+              }),
+              "Hide this flyer"
             )
-          ),
-          h(
-            "label",
-            null,
-            h(
-              "span",
-              { style: { display: "block", marginBottom: 5 } },
-              "Start date"
-            ),
-            h("input", {
-              type: "date",
-              value: poster.startsOn || "",
-              style: inputStyle,
-              onChange: event =>
-                this.updatePoster(index, "startsOn", event.target.value),
-            })
-          ),
-          h(
-            "label",
-            null,
-            h(
-              "span",
-              { style: { display: "block", marginBottom: 5 } },
-              "Expiration date"
-            ),
-            h("input", {
-              type: "date",
-              value: poster.expiresOn || "",
-              style: inputStyle,
-              onChange: event =>
-                this.updatePoster(index, "expiresOn", event.target.value),
-            })
           )
-        ),
-        h(
-          "label",
-          null,
-          h(
-            "span",
-            { style: { display: "block", marginBottom: 5 } },
-            "Description"
-          ),
-          h("textarea", {
-            value: poster.description || "",
-            rows: 3,
-            style: fieldStyle({ resize: "vertical" }),
-            onChange: event =>
-              this.updatePoster(index, "description", event.target.value),
-          })
-        ),
-        h(
-          "label",
-          {
-            style: {
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 8,
-              color: "#172033",
-            },
-          },
-          h("input", {
-            type: "checkbox",
-            checked: Boolean(poster.isHidden),
-            onChange: event =>
-              this.updatePoster(index, "isHidden", event.target.checked),
-          }),
-          "Hide this poster"
-        )
-      );
+        );
     },
 
     render() {
@@ -534,7 +555,7 @@
           h(
             "strong",
             { style: { color: "#17324f" } },
-            "Upload multiple posters"
+            "Upload one flyer"
           ),
           h(
             "p",
@@ -545,7 +566,7 @@
                 fontSize: "13px",
               },
             },
-            "Choose multiple files. One editable gallery entry will be created for each file."
+            "Choose one PDF per upload. Each PDF creates one collapsed flyer entry."
           ),
           h(
             "p",
@@ -556,7 +577,7 @@
                 fontSize: "13px",
               },
             },
-            "Each uploaded file appears below as its own poster with separate title, category, start date, and expiration date fields."
+            "Each flyer has its own title, category, start date, and expiration date."
           ),
           h(
             "div",
@@ -645,15 +666,13 @@
                 cursor: this.state.busy ? "wait" : "pointer",
               },
             },
-            this.state.busy ? "Uploading..." : "Choose multiple files",
+            this.state.busy ? "Uploading..." : "Choose one PDF",
             h("input", {
               type: "file",
-              multiple: true,
-              accept: "image/*,.pdf",
-              "data-event-gallery-multi": "true",
+              accept: "application/pdf,.pdf",
               disabled: this.state.busy,
               style: { display: "none" },
-              onChange: event => this.uploadPosters(event),
+              onChange: event => this.uploadPoster(event),
             })
           ),
           this.state.error
@@ -691,7 +710,7 @@
                     textAlign: "center",
                   },
                 },
-                "No posters have been added yet."
+                "No flyers have been added yet."
               )
             : null
         ),
@@ -709,7 +728,7 @@
               cursor: "pointer",
             }),
           },
-          "Add one poster"
+          "Add one flyer"
         )
       );
     },

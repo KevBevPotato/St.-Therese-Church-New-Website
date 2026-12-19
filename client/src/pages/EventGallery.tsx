@@ -166,7 +166,7 @@ function EventSlideshow({
   if (posters.length === 0) {
     return (
       <div className="rounded-2xl border border-dashed border-primary/20 bg-primary/[0.03] p-10 text-center text-muted-foreground">
-        No posters are currently available in this category.
+        No flyers are currently available in this category.
       </div>
     );
   }
