@@ -20,7 +20,7 @@
   "secondaryButtonLabel": "New to St. Therese?",
   "secondaryButtonUrl": "/new-to-st-therese",
   "showMonthlyCalendarButtons": true,
-  "monthlyCalendarArchiveLabel": "View Monthly PDF Archive",
+  "monthlyCalendarArchiveLabel": "Event Flyers",
   "monthlyCalendarArchiveUrl": "",
   "monthlyCalendarPdfs": [
     {
