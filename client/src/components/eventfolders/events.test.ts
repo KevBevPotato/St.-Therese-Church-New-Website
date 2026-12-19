@@ -173,13 +173,30 @@ describe("generateRecurringEventsForMonth", () => {
       events.filter(event => event.title === "Saturday Vigil Mass")
     ).toHaveLength(3);
     expect(
-      events.filter(event => event.title === "Sunday Mass (9:00 AM)")
+      events.filter(event => event.title === "Sunday Mass | 9am")
     ).toHaveLength(3);
     expect(
-      events.filter(event => event.title === "Sunday Mass (5:30 PM)")
+      events.filter(event => event.title === "Sunday Mass | 5:30pm")
     ).toHaveLength(3);
     expect(events.filter(event => event.title === "Family Rosary")).toHaveLength(3);
     expect(events.filter(event => event.title === "Holy Hour")).toHaveLength(3);
+  });
+
+  it("uses time-suffixed titles for Christmas and solemnity Masses", () => {
+    const decemberEvents = generateRecurringEventsForMonth(11, 2026);
+    const januaryEvents = generateRecurringEventsForMonth(0, 2027);
+
+    expect(decemberEvents.map(event => event.title)).toEqual(
+      expect.arrayContaining([
+        "Immaculate Conception Mass | 7:30am & 7pm",
+        "Christmas Eve Mass | 4pm & 9pm",
+        "Christmas Mass | 9am",
+        "Solemnity of Mary Mass | 5:30pm",
+      ])
+    );
+    expect(januaryEvents.map(event => event.title)).toContain(
+      "Solemnity of Mary Mass | 8:30am"
+    );
   });
 
   it("continues to honor existing single-weekday CMS rules", () => {
