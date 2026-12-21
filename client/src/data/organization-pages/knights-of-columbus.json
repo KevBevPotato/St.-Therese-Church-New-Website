@@ -37,78 +37,97 @@
   "description": "The Knights of Columbus is the world's largest Catholic fraternal service organization. Our local council serves Saint Thérèse parish through charitable works, Wednesday Family Faith Formation support, and community fellowship. All Catholic men 18 and older are invited to join.",
   "officers": [
     {
+      "id": "doug-keyser",
+      "name": "Doug",
+      "title": "Grand Knight",
+      "photo": "/uploads/KnightsofColumbus/DougKeyser.jpeg",
+      "bio": "Chief executive officer; presides over meetings and appoints directors."
+    },
+    {
+      "id": "dick-dalhquist",
+      "name": "Dick",
+      "title": "Deputy Grand Knight",
+      "photo": "/uploads/KnightsofColumbus/DickDalhquist.jpeg",
+      "bio": "Second in command; assists the Grand Knight and presides in his absence."
+    },
+    {
+      "id": "jason-gifford",
+      "name": "Jason",
+      "title": "Chancellor",
+      "photo": "/uploads/KnightsofColumbus/JasonGifford.jpeg",
+      "bio": "Assists leadership, builds member engagement, and steps in if both top officers are absent."
+    },
+    {
+      "id": "jeff",
+      "name": "Jeff",
+      "title": "Recorder",
+      "photo": "/Logo.webp",
+      "photoPosition": "center",
+      "bio": "Keeps permanent records and minutes of council meetings."
+    },
+    {
+      "id": "dj",
+      "name": "DJ",
+      "title": "Treasurer / District Deputy",
+      "photo": "/uploads/KnightsofColumbus/DJ.jpeg",
+      "bio": "Manages council funds, bank accounts, and pays approved expenses."
+    },
+    {
+      "id": "fred-english",
+      "name": "Fred English",
+      "title": "Warden",
+      "photo": "/uploads/KnightsofColumbus/FredEnglish.jpeg",
+      "bio": "Looks after council property and sets up the meeting room."
+    },
+    {
+      "id": "tim-whitney",
+      "name": "Tim",
+      "title": "Outside Guard",
+      "photo": "/uploads/KnightsofColumbus/TimWhitney.jpeg",
+      "bio": "Checks membership cards and manages entry at council meetings."
+    },
+    {
+      "id": "dave",
+      "name": "Dave",
+      "title": "Inside Guard",
+      "photo": "/Logo.webp",
+      "photoPosition": "center",
+      "bio": "Checks membership cards and manages entry at council meetings."
+    },
+    {
+      "id": "mike-quasney",
+      "name": "Mike",
+      "title": "Trustee, Community Director",
+      "photo": "/uploads/KnightsofColumbus/MikeQuasney.jpeg",
+      "bio": "Board of Trustees: audits financial records, supervises finances, and advises the council."
+    },
+    {
+      "id": "rick-edelen",
+      "name": "Rick Edelen",
+      "title": "Trustee",
+      "photo": "/Logo.webp",
+      "photoPosition": "center",
+      "bio": "Board of Trustees: audits financial records, supervises finances, and advises the council."
+    },
+    {
+      "id": "bill-winegar",
+      "name": "Bill Winegar",
+      "title": "Trustee",
+      "photo": "/Logo.webp",
+      "photoPosition": "center",
+      "bio": "Board of Trustees: audits financial records, supervises finances, and advises the council."
+    },
+    {
       "id": "jim-blackwell",
       "name": "Jim",
       "title": "Financial Secretary",
       "photo": "/uploads/KnightsofColumbus/JimBlackwell.jpeg"
     },
     {
-      "id": "dick-dalhquist",
-      "name": "Dick",
-      "title": "Deputy Grand Knight",
-      "photo": "/uploads/KnightsofColumbus/DickDalhquist.jpeg"
-    },
-    {
-      "id": "tim-whitney",
-      "name": "Tim",
-      "title": "Outside Guard",
-      "photo": "/uploads/KnightsofColumbus/TimWhitney.jpeg"
-    },
-    {
-      "id": "jeff",
-      "name": "Jeff",
-      "title": "Recorder"
-    },
-    {
-      "id": "jason-gifford",
-      "name": "Jason",
-      "title": "Chancellor",
-      "photo": "/uploads/KnightsofColumbus/JasonGifford.jpeg"
-    },
-    {
-      "id": "doug-keyser",
-      "name": "Doug",
-      "title": "Grand Knight",
-      "photo": "/uploads/KnightsofColumbus/DougKeyser.jpeg"
-    },
-    {
-      "id": "fred-english",
-      "name": "Fred English",
-      "title": "Warden",
-      "photo": "/uploads/KnightsofColumbus/FredEnglish.jpeg"
-    },
-    {
-      "id": "mike-quasney",
-      "name": "Mike",
-      "title": "Trustee, Community Director",
-      "photo": "/uploads/KnightsofColumbus/MikeQuasney.jpeg"
-    },
-    {
-      "id": "dave",
-      "name": "Dave",
-      "title": "Inside Guard"
-    },
-    {
       "id": "fr-todd",
       "name": "Fr. Todd",
       "title": "Chaplain",
       "photo": "/uploads/KnightsofColumbus/Fr.Todd.jpeg"
-    },
-    {
-      "id": "dj",
-      "name": "DJ",
-      "title": "Treasurer / District Deputy",
-      "photo": "/uploads/KnightsofColumbus/DJ.jpeg"
-    },
-    {
-      "id": "rick-edelen",
-      "name": "Rick Edelen",
-      "title": "Trustee"
-    },
-    {
-      "id": "bill-winegar",
-      "name": "Bill Winegar",
-      "title": "Trustee"
     }
   ],
   "stats": [

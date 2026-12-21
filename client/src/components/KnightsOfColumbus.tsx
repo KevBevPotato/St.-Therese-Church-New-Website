@@ -324,7 +324,11 @@ export default function KnightsOfColumbus() {
                                             alt={`${officer.name} portrait`}
                                             loading="lazy"
                                             decoding="async"
-                                            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                            className={`h-full w-full transition-transform duration-700 group-hover:scale-105 ${
+                                                officer.photo === '/Logo.webp'
+                                                    ? 'object-contain p-4 bg-white'
+                                                    : 'object-cover'
+                                            }`}
                                             style={{ objectPosition: officer.photoPosition ?? 'center 25%' }}
                                         />
                                     ) : (
