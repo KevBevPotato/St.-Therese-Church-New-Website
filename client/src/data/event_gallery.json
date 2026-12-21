@@ -108,6 +108,35 @@
       "mediaUrl": "/uploads/all-sports-poster.pdf",
       "title": "Rapid City Sports",
       "startsOn": "2026-12-19"
+    },
+    {
+      "category": "recurring",
+      "isHidden": false,
+      "mediaUrl": "/uploads/bishop-s-monthly-bookclub.pdf",
+      "title": "Bishop's Monthly Bookclub",
+      "startsOn": "2026-12-21"
+    },
+    {
+      "category": "recurring",
+      "isHidden": false,
+      "mediaUrl": "/uploads/formed.pdf",
+      "title": "Formed",
+      "startsOn": "2026-12-21"
+    },
+    {
+      "category": "upcoming",
+      "isHidden": false,
+      "mediaUrl": "/uploads/men-in-black.pdf",
+      "title": "Men in Black",
+      "startsOn": "2026-12-21",
+      "expiresOn": "2027-02-02"
+    },
+    {
+      "category": "upcoming",
+      "isHidden": false,
+      "title": "After Cana Date Nights",
+      "mediaUrl": "/uploads/after-cana-date-nights.pdf",
+      "startsOn": "2026-12-21"
     }
   ]
 }
