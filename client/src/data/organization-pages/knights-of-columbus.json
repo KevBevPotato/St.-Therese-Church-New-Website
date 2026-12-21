@@ -37,45 +37,97 @@
   "description": "The Knights of Columbus is the world's largest Catholic fraternal service organization. Our local council serves Saint Thérèse parish through charitable works, Wednesday Family Faith Formation support, and community fellowship. All Catholic men 18 and older are invited to join.",
   "officers": [
     {
-      "id": "gk",
-      "name": "[Grand Knight Name]",
+      "id": "doug-keyser",
+      "name": "Doug",
       "title": "Grand Knight",
-      "email": "gk@kofc-sttherese.org"
+      "photo": "/uploads/KnightsofColumbus/DougKeyser.jpeg",
+      "bio": "Chief executive officer; presides over meetings and appoints directors."
     },
     {
-      "id": "dgk",
-      "name": "[Deputy Grand Knight Name]",
-      "title": "Deputy Grand Knight"
+      "id": "dick-dalhquist",
+      "name": "Dick",
+      "title": "Deputy Grand Knight",
+      "photo": "/uploads/KnightsofColumbus/DickDalhquist.jpeg",
+      "bio": "Second in command; assists the Grand Knight and presides in his absence."
     },
     {
-      "id": "chancellor",
-      "name": "[Chancellor Name]",
-      "title": "Chancellor"
+      "id": "jason-gifford",
+      "name": "Jason",
+      "title": "Chancellor",
+      "photo": "/uploads/KnightsofColumbus/JasonGifford.jpeg",
+      "bio": "Assists leadership, builds member engagement, and steps in if both top officers are absent."
     },
     {
-      "id": "recorder",
-      "name": "[Recorder Name]",
-      "title": "Recorder"
+      "id": "jeff",
+      "name": "Jeff",
+      "title": "Recorder",
+      "photo": "/Logo.webp",
+      "photoPosition": "center",
+      "bio": "Keeps permanent records and minutes of council meetings."
     },
     {
-      "id": "treasurer",
-      "name": "[Treasurer Name]",
-      "title": "Treasurer"
+      "id": "dj",
+      "name": "DJ",
+      "title": "Treasurer / District Deputy",
+      "photo": "/uploads/KnightsofColumbus/DJ.jpeg",
+      "bio": "Manages council funds, bank accounts, and pays approved expenses."
     },
     {
-      "id": "warden",
-      "name": "[Warden Name]",
-      "title": "Warden"
+      "id": "fred-english",
+      "name": "Fred English",
+      "title": "Warden",
+      "photo": "/uploads/KnightsofColumbus/FredEnglish.jpeg",
+      "bio": "Looks after council property and sets up the meeting room."
     },
     {
-      "id": "advocate",
-      "name": "[Advocate Name]",
-      "title": "Advocate"
+      "id": "tim-whitney",
+      "name": "Tim",
+      "title": "Outside Guard",
+      "photo": "/uploads/KnightsofColumbus/TimWhitney.jpeg",
+      "bio": "Checks membership cards and manages entry at council meetings."
     },
     {
-      "id": "chaplain",
-      "name": "[Chaplain Name]",
-      "title": "Chaplain"
+      "id": "dave",
+      "name": "Dave",
+      "title": "Inside Guard",
+      "photo": "/Logo.webp",
+      "photoPosition": "center",
+      "bio": "Checks membership cards and manages entry at council meetings."
+    },
+    {
+      "id": "mike-quasney",
+      "name": "Mike",
+      "title": "Trustee, Community Director",
+      "photo": "/uploads/KnightsofColumbus/MikeQuasney.jpeg",
+      "bio": "Board of Trustees: audits financial records, supervises finances, and advises the council."
+    },
+    {
+      "id": "rick-edelen",
+      "name": "Rick Edelen",
+      "title": "Trustee",
+      "photo": "/Logo.webp",
+      "photoPosition": "center",
+      "bio": "Board of Trustees: audits financial records, supervises finances, and advises the council."
+    },
+    {
+      "id": "bill-winegar",
+      "name": "Bill Winegar",
+      "title": "Trustee",
+      "photo": "/Logo.webp",
+      "photoPosition": "center",
+      "bio": "Board of Trustees: audits financial records, supervises finances, and advises the council."
+    },
+    {
+      "id": "jim-blackwell",
+      "name": "Jim",
+      "title": "Financial Secretary",
+      "photo": "/uploads/KnightsofColumbus/JimBlackwell.jpeg"
+    },
+    {
+      "id": "fr-todd",
+      "name": "Fr. Todd",
+      "title": "Chaplain",
+      "photo": "/uploads/KnightsofColumbus/Fr.Todd.jpeg"
     }
   ],
   "stats": [
