@@ -317,7 +317,7 @@ export default function KnightsOfColumbus() {
                                 key={officer.id}
                                 className="group overflow-hidden border-2 border-primary/12 bg-white shadow-sm transition-all hover:-translate-y-1 hover:border-primary/30"
                             >
-                                <div className="relative aspect-[3/4] w-full overflow-hidden bg-primary/5 flex items-center justify-center">
+                                <div className="relative aspect-square w-full overflow-hidden bg-primary/5 flex items-center justify-center">
                                     {officer.photo ? (
                                         <img
                                             src={officer.photo}

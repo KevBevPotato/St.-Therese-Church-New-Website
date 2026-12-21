@@ -37,99 +37,78 @@
   "description": "The Knights of Columbus is the world's largest Catholic fraternal service organization. Our local council serves Saint Thérèse parish through charitable works, Wednesday Family Faith Formation support, and community fellowship. All Catholic men 18 and older are invited to join.",
   "officers": [
     {
-      "id": "gk",
-      "name": "[Grand Knight Name]",
-      "title": "Grand Knight",
-      "email": "gk@kofc-sttherese.org"
+      "id": "jim-blackwell",
+      "name": "Jim",
+      "title": "Financial Secretary",
+      "photo": "/uploads/KnightsofColumbus/JimBlackwell.jpeg"
     },
     {
-      "id": "dgk",
-      "name": "[Deputy Grand Knight Name]",
-      "title": "Deputy Grand Knight"
+      "id": "dick-dalhquist",
+      "name": "Dick",
+      "title": "Deputy Grand Knight",
+      "photo": "/uploads/KnightsofColumbus/DickDalhquist.jpeg"
     },
     {
-      "id": "chancellor",
-      "name": "[Chancellor Name]",
-      "title": "Chancellor"
+      "id": "tim-whitney",
+      "name": "Tim",
+      "title": "Outside Guard",
+      "photo": "/uploads/KnightsofColumbus/TimWhitney.jpeg"
     },
     {
-      "id": "recorder",
-      "name": "[Recorder Name]",
+      "id": "jeff",
+      "name": "Jeff",
       "title": "Recorder"
     },
     {
-      "id": "treasurer",
-      "name": "[Treasurer Name]",
-      "title": "Treasurer"
+      "id": "jason-gifford",
+      "name": "Jason",
+      "title": "Chancellor",
+      "photo": "/uploads/KnightsofColumbus/JasonGifford.jpeg"
     },
     {
-      "id": "warden",
-      "name": "[Warden Name]",
-      "title": "Warden"
+      "id": "doug-keyser",
+      "name": "Doug",
+      "title": "Grand Knight",
+      "photo": "/uploads/KnightsofColumbus/DougKeyser.jpeg"
     },
     {
-      "id": "advocate",
-      "name": "[Advocate Name]",
-      "title": "Advocate"
+      "id": "fred-english",
+      "name": "Fred English",
+      "title": "Warden",
+      "photo": "/uploads/KnightsofColumbus/FredEnglish.jpeg"
     },
     {
-      "id": "chaplain",
-      "name": "[Chaplain Name]",
-      "title": "Chaplain"
+      "id": "mike-quasney",
+      "name": "Mike",
+      "title": "Trustee, Community Director",
+      "photo": "/uploads/KnightsofColumbus/MikeQuasney.jpeg"
     },
     {
-      "id": "officer-img-1732",
-      "name": "Name to be added",
-      "title": "Title to be added",
-      "photo": "/uploads/KnightsofColumbus/IMG_1732.jpeg"
+      "id": "dave",
+      "name": "Dave",
+      "title": "Inside Guard"
     },
     {
-      "id": "officer-img-1744",
-      "name": "Name to be added",
-      "title": "Title to be added",
-      "photo": "/uploads/KnightsofColumbus/IMG_1744.jpeg"
+      "id": "fr-todd",
+      "name": "Fr. Todd",
+      "title": "Chaplain",
+      "photo": "/uploads/KnightsofColumbus/Fr.Todd.jpeg"
     },
     {
-      "id": "officer-img-1745",
-      "name": "Name to be added",
-      "title": "Title to be added",
-      "photo": "/uploads/KnightsofColumbus/IMG_1745.jpeg"
+      "id": "dj",
+      "name": "DJ",
+      "title": "Treasurer / District Deputy",
+      "photo": "/uploads/KnightsofColumbus/DJ.jpeg"
     },
     {
-      "id": "officer-img-1747",
-      "name": "Name to be added",
-      "title": "Title to be added",
-      "photo": "/uploads/KnightsofColumbus/IMG_1747.jpeg"
+      "id": "rick-edelen",
+      "name": "Rick Edelen",
+      "title": "Trustee"
     },
     {
-      "id": "officer-img-1748",
-      "name": "Name to be added",
-      "title": "Title to be added",
-      "photo": "/uploads/KnightsofColumbus/IMG_1748.jpeg"
-    },
-    {
-      "id": "officer-img-1750",
-      "name": "Name to be added",
-      "title": "Title to be added",
-      "photo": "/uploads/KnightsofColumbus/IMG_1750.jpeg"
-    },
-    {
-      "id": "officer-img-1751",
-      "name": "Name to be added",
-      "title": "Title to be added",
-      "photo": "/uploads/KnightsofColumbus/IMG_1751.jpeg"
-    },
-    {
-      "id": "officer-img-1752",
-      "name": "Name to be added",
-      "title": "Title to be added",
-      "photo": "/uploads/KnightsofColumbus/IMG_1752.jpeg"
-    },
-    {
-      "id": "officer-img-4392",
-      "name": "Name to be added",
-      "title": "Title to be added",
-      "photo": "/uploads/KnightsofColumbus/IMG_4392.jpeg"
+      "id": "bill-winegar",
+      "name": "Bill Winegar",
+      "title": "Trustee"
     }
   ],
   "stats": [
