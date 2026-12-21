@@ -1,6 +1,6 @@
 {
-  "title": "Parish Event Gallery",
-  "description": "Browse posters for upcoming and recurring parish events.",
+  "title": "Event Flyers",
+  "description": "Browse flyers for upcoming and recurring parish events.",
   "posters": [
     {
       "title": "Advent Reconciliation",
@@ -24,11 +24,11 @@
       "expiresOn": "2026-12-14"
     },
     {
-      "title": "Christmas Carol 12 20 26",
+      "title": "Christmas Cantata",
       "mediaUrl": "/uploads/Christmas%20carol%2012-20-26.jpg",
       "category": "upcoming",
       "startsOn": "2026-12-01",
-      "expiresOn": "2026-12-21"
+      "expiresOn": "2026-12-20"
     },
     {
       "title": "Christmas Mass Times",
@@ -71,11 +71,6 @@
       "startsOn": "2026-12-01"
     },
     {
-      "title": "What Is Formed Poster",
-      "mediaUrl": "/uploads/what%20is%20Formed%20Poster.jpeg",
-      "category": "recurring"
-    },
-    {
       "title": "WSDCF",
       "mediaUrl": "/uploads/WSDCF.jpg",
       "category": "recurring"
@@ -86,6 +81,64 @@
       "category": "upcoming",
       "startsOn": "2026-12-01",
       "expiresOn": "2026-12-16"
+    },
+    {
+      "category": "upcoming",
+      "isHidden": false,
+      "mediaUrl": "/uploads/mother-s-retreat.pdf",
+      "startsOn": "2026-12-19",
+      "expiresOn": "2027-01-29",
+      "title": "Mother's Retreat"
+    },
+    {
+      "category": "recurring",
+      "isHidden": false,
+      "mediaUrl": "/uploads/bishop-s-weekly-podcast.pdf",
+      "title": "Bishop's Weekly Podcast",
+      "startsOn": "2026-12-19"
+    },
+    {
+      "category": "recurring",
+      "isHidden": false,
+      "mediaUrl": "/uploads/all-sports-poster.pdf",
+      "title": "Rapid City Sports",
+      "startsOn": "2026-12-19"
+    },
+    {
+      "category": "recurring",
+      "isHidden": false,
+      "mediaUrl": "/uploads/bishop-s-monthly-bookclub.pdf",
+      "title": "Bishop's Monthly Bookclub",
+      "startsOn": "2026-12-21"
+    },
+    {
+      "category": "recurring",
+      "isHidden": false,
+      "mediaUrl": "/uploads/formed.pdf",
+      "title": "Formed",
+      "startsOn": "2026-12-21"
+    },
+    {
+      "category": "upcoming",
+      "isHidden": false,
+      "mediaUrl": "/uploads/men-in-black.pdf",
+      "title": "Men in Black",
+      "startsOn": "2026-12-21",
+      "expiresOn": "2027-02-02"
+    },
+    {
+      "category": "recurring",
+      "isHidden": false,
+      "title": "After Cana Date Nights",
+      "mediaUrl": "/uploads/after-cana-date-nights.pdf",
+      "startsOn": "2026-12-21"
+    },
+    {
+      "category": "recurring",
+      "isHidden": false,
+      "mediaUrl": "/uploads/knights-of-columbus-1-.pdf",
+      "title": "Knights of Columbus",
+      "startsOn": "2026-12-21"
     }
   ]
 }

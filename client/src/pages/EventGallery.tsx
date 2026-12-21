@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ChevronLeft,
   ChevronRight,
@@ -70,8 +70,96 @@ function isImage(mediaUrl: string): boolean {
   );
 }
 
+async function loadPdfJs() {
+  const [pdfjs, worker] = await Promise.all([
+    import("pdfjs-dist"),
+    import("pdfjs-dist/build/pdf.worker.min.mjs?url"),
+  ]);
+  pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
+  return pdfjs;
+}
+
+function PdfPosterPreview({
+  poster,
+  onError,
+}: {
+  poster: EventGalleryPoster;
+  onError: () => void;
+}) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    let cancelled = false;
+    let renderTask: { cancel: () => void; promise: Promise<void> } | undefined;
+    let destroyLoadingTask: (() => void) | undefined;
+
+    async function renderFirstPage(previewCanvas: HTMLCanvasElement) {
+      try {
+        const pdfjs = await loadPdfJs();
+        if (cancelled) return;
+
+        const loadingTask = pdfjs.getDocument({ url: poster.mediaUrl });
+        destroyLoadingTask = () => {
+          void loadingTask.destroy();
+        };
+        const document = await loadingTask.promise;
+        if (cancelled) return;
+
+        const page = await document.getPage(1);
+        if (cancelled) return;
+
+        const context = previewCanvas.getContext("2d");
+        if (!context) {
+          throw new Error("The browser could not render this flyer preview.");
+        }
+
+        const viewport = page.getViewport({ scale: 2 });
+        previewCanvas.width = Math.ceil(viewport.width);
+        previewCanvas.height = Math.ceil(viewport.height);
+        renderTask = page.render({
+          canvas: previewCanvas,
+          canvasContext: context,
+          viewport,
+        });
+        await renderTask.promise;
+      } catch (error) {
+        if (!cancelled) {
+          console.error(
+            `Rendering the PDF preview for "${poster.title}" failed:`,
+            error
+          );
+          onError();
+        }
+      }
+    }
+
+    void renderFirstPage(canvas);
+
+    return () => {
+      cancelled = true;
+      renderTask?.cancel();
+      destroyLoadingTask?.();
+    };
+  }, [onError, poster.mediaUrl, poster.title]);
+
+  return (
+    <div className="flex h-[clamp(180px,24vh,300px)] w-full items-center justify-center overflow-hidden">
+      <canvas
+        ref={canvasRef}
+        role="img"
+        aria-label={`${poster.title} flyer preview`}
+        className="max-h-full max-w-full bg-white"
+      />
+    </div>
+  );
+}
+
 function PosterMedia({ poster }: { poster: EventGalleryPoster }) {
   const [failed, setFailed] = useState(false);
+  const handlePreviewError = useCallback(() => setFailed(true), []);
 
   useEffect(() => {
     setFailed(false);
@@ -99,14 +187,7 @@ function PosterMedia({ poster }: { poster: EventGalleryPoster }) {
   }
 
   if (isPdf(poster.mediaUrl)) {
-    return (
-      <iframe
-        src={`${poster.mediaUrl}#view=FitH`}
-        title={`${poster.title} poster`}
-        className="h-[clamp(150px,20vh,240px)] w-full rounded-xl bg-white"
-        onError={() => setFailed(true)}
-      />
-    );
+    return <PdfPosterPreview poster={poster} onError={handlePreviewError} />;
   }
 
   if (isImage(poster.mediaUrl)) {
@@ -170,7 +251,7 @@ function EventSlideshow({
   if (posters.length === 0) {
     return (
       <div className="rounded-2xl border border-dashed border-primary/20 bg-primary/[0.03] p-10 text-center text-muted-foreground">
-        No posters are currently available in this category.
+        No flyers are currently available in this category.
       </div>
     );
   }

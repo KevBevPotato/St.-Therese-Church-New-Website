@@ -1,18 +1,25 @@
 {
-  "time": "9:00 AM",
-  "oneTimeOccurrences": [],
   "isHidden": false,
+  "title": "Sunday Mass | 9am",
+  "time": "9:00 AM",
   "location": "Main Sanctuary",
   "schedule": {
     "startDate": "2026-11-15",
     "recurrenceType": "weekly",
     "dayOfWeek": "Sunday",
-    "exclusions": []
+    "exclusions": [],
+    "occurrenceOverrides": [
+      {
+        "date": "2027-01-03",
+        "action": "override",
+        "title": "Knights of Columbus Exemplification Mass"
+      }
+    ]
   },
-  "title": "Sunday Mass (9:00 AM)",
   "categories": [
     {
       "category": "sacramental"
     }
-  ]
+  ],
+  "oneTimeOccurrences": []
 }

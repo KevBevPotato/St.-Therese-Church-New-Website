@@ -247,10 +247,10 @@ const searchablePages: SearchResult[] = [
     searchableText: "parish calendar events schedule",
   },
   {
-    title: "Event Gallery",
+    title: "Event Flyers",
     type: "Page",
     href: "/event-gallery",
-    searchableText: "event gallery posters flyers upcoming recurring parish events",
+    searchableText: "event flyers gallery posters upcoming recurring parish events",
   },
 ];
 
