@@ -1,6 +1,6 @@
 // client/src/data/eventLandingPages.ts
 
-import { createElement, lazy, type ComponentType } from 'react';
+import { createElement, lazy, useEffect, type ComponentType } from 'react';
 import type { EventLandingPageProps } from '@/components/eventfolders/types';
 import FaithFormation from '@/pages/FaithFormation';
 import ConnectGroupsPage from '@/pages/ConnectGroupsPage';
@@ -28,6 +28,12 @@ const PREFIXES_IN_PRIORITY_ORDER: string[] = [
     'rosary-sun',
     'koc-officer',
     'koc-members',
+    'kc-',
+    'koc-',
+    'knights-',
+    'knights-of-columbus-',
+    'ocia-',
+    'parish-council-',
     'family-formation',
     'wednesday-faith-formation',
     'connect-groups',
@@ -46,6 +52,15 @@ const ConnectGroupsEventPage: ComponentType<EventLandingPageProps> = () =>
 const CinemaWithTheShepherd = lazy(() => import('@/pages/HomeEventPages/CinemaWithTheShepherd'));
 const BishopBookclub = lazy(() => import('@/pages/HomeEventPages/BishopBookclub'));
 const RisePodcast = lazy(() => import('@/pages/HomeEventPages/RisePodcast'));
+const OciaLanding = lazy(() => import('@/pages/OciaLanding'));
+const ParishCouncilLanding = lazy(() => import('@/pages/ParishCouncilLanding'));
+
+const KnightsOfColumbusWebsite: ComponentType<EventLandingPageProps> = () => {
+    useEffect(() => {
+        window.location.assign('/knights-of-columbus');
+    }, []);
+    return null;
+};
 
 const CUSTOM_PAGES: Record<string, ComponentType<EventLandingPageProps>> = {
     'daily-mass': MassPage,
@@ -64,16 +79,37 @@ const CUSTOM_PAGES: Record<string, ComponentType<EventLandingPageProps>> = {
     'cinema-': CinemaWithTheShepherd,
     'bookclub-': BishopBookclub,
     'rise-podcast': RisePodcast,
+    'kc-': KnightsOfColumbusWebsite,
+    'koc-': KnightsOfColumbusWebsite,
+    'knights-': KnightsOfColumbusWebsite,
+    'knights-of-columbus-': KnightsOfColumbusWebsite,
+    'ocia-': OciaLanding,
+    'parish-council-': ParishCouncilLanding,
 };
 
 export function getCustomLandingPage(
     eventId: string,
-    organizationTags: readonly string[] = []
+    organizationTags: readonly string[] = [],
+    eventTitle = ''
 ): ComponentType<EventLandingPageProps> | null {
+    const normalizedTitle = eventTitle.toLowerCase();
     for (const prefix of PREFIXES_IN_PRIORITY_ORDER) {
         if (CUSTOM_PAGES[prefix] && eventId.startsWith(prefix)) {
             return CUSTOM_PAGES[prefix];
         }
+    }
+    if (
+        organizationTags.includes('knights-of-columbus') ||
+        normalizedTitle.includes('knights of columbus') ||
+        normalizedTitle.includes('knights meeting')
+    ) {
+        return KnightsOfColumbusWebsite;
+    }
+    if (
+        normalizedTitle.includes('ocia') ||
+        normalizedTitle.includes('order of christian initiation')
+    ) {
+        return OciaLanding;
     }
     if (organizationTags.includes('faith-formation')) {
         return FaithFormationPage;

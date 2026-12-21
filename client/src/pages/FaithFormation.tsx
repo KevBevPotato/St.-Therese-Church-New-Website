@@ -580,6 +580,99 @@ export default function FaithFormation() {
                   ),
               },
               {
+                id: "ocia",
+                title: "Order of Christian Initiation of Adults (OCIA)",
+                content: (
+                  <div className="space-y-5 text-muted-foreground">
+                    <section>
+                      <h3 className="font-semibold text-primary">What is OCIA?</h3>
+                      <p className="mt-2">
+                        The Order of Christian Initiation of Adults (OCIA) is a gradual journey of conversion, discovery, and initiation into the Catholic Christian community. It provides a welcoming space to encounter God and respond to His invitation to a new way of life in the Catholic faith. Grounded in respect for each person&apos;s unique faith journey, OCIA offers an extended period of prayer, study, and fellowship where you can grow in your relationship with God and our parish community.
+                      </p>
+                    </section>
+                    <section>
+                      <h3 className="font-semibold text-primary">Who is OCIA for?</h3>
+                      <p className="mt-2">OCIA is open to anyone seeking to explore the Catholic faith or complete their initiation, including:</p>
+                      <ul className="mt-2 list-disc space-y-2 pl-6">
+                        <li>Unbaptized adults who wish to receive the sacraments of Baptism, Confirmation, and Eucharist (Holy Communion) in the Catholic Church.</li>
+                        <li>Baptized Christians from other denominations who wish to enter into full communion with the Catholic Church by receiving the sacraments of Confirmation and Eucharist.</li>
+                        <li>Baptized Catholics who have not yet completed their sacramental initiation and wish to receive Confirmation and Eucharist.</li>
+                      </ul>
+                    </section>
+                    <section>
+                      <h3 className="font-semibold text-primary">How does OCIA work?</h3>
+                      <p className="mt-2">
+                        Our journey is inspired by the earliest Christians described in Acts 2:42, who &ldquo;devoted themselves to the apostles&apos; teaching and fellowship, to the breaking of bread and the prayers.&rdquo; Each week, we live out this model as we walk through the Catechism of the Catholic Church:
+                      </p>
+                      <ul className="mt-3 list-disc space-y-2 pl-6">
+                        <li><strong className="text-primary">The Apostles&apos; Teaching:</strong> We explore the core truths of what Catholics believe, how we celebrate, and how we live out the Gospel, guided by Scripture and the Catechism.</li>
+                        <li><strong className="text-primary">Fellowship:</strong> You&apos;ll walk alongside others who are asking questions and striving to live Gospel values, building genuine friendships along the way.</li>
+                        <li><strong className="text-primary">Breaking of Bread &amp; Prayer:</strong> We learn to pray together and reflect on the sacraments, preparing our hearts to enter more deeply into the life of the Church and the Eucharist.</li>
+                      </ul>
+                      <p className="mt-3">
+                        The process begins with a period of inquiry—an open, no-pressure environment to ask honest questions about the Catholic faith. Taking that first step to inquire does not commit you to becoming Catholic; it is simply an invitation to come and see.
+                      </p>
+                    </section>
+                  </div>
+                ),
+              },
+              {
+                id: "parish-pastoral-council",
+                title: "Parish Pastoral Council",
+                content: (
+                  <div className="space-y-5 text-muted-foreground">
+                    <p>
+                      The Parish Pastoral Council is a consultative group of parishioners called to work alongside our pastor to foster the spiritual and pastoral life of our parish. Rather than managing day-to-day operations or finances, the council serves as a listening ear and a source of practical wisdom for the whole community.
+                    </p>
+                    <p>
+                      Rooted in the mission of the Church, our council gathers to investigate, ponder, and recommend—specifically by:
+                    </p>
+                    <ul className="list-disc space-y-2 pl-6">
+                      <li><strong className="text-primary">Listening to the community:</strong> Hearing the needs, hopes, and concerns of parishioners across all ages and ministries.</li>
+                      <li><strong className="text-primary">Discerning pastoral goals:</strong> Looking at the big picture of parish life to see what is going well, where we can grow, and how we can better live out the Gospel.</li>
+                      <li><strong className="text-primary">Building unity and mission:</strong> Encouraging parishioners to share their gifts in worship, faith formation, fellowship, and service.</li>
+                    </ul>
+                    <section>
+                      <h3 className="font-semibold text-primary">What to Expect</h3>
+                      <ul className="mt-2 list-disc space-y-2 pl-6">
+                        <li><strong className="text-primary">A consultative role:</strong> In accordance with Canon Law, the council advises and assists the pastor, who holds final decision-making responsibility. We seek consensus through prayerful discussion rather than majority-rules voting.</li>
+                        <li><strong className="text-primary">Whole-parish focus:</strong> Council members set aside individual preferences to look out for the good of the entire parish community.</li>
+                      </ul>
+                    </section>
+                  </div>
+                ),
+              },
+              {
+                id: "wednesday-night-faith-formation",
+                title: "Wednesday Night Faith Formation",
+                content: (
+                  <div className="space-y-5 text-muted-foreground">
+                    <p>
+                      Join us every Wednesday evening as our parish gathers—from our youngest children to adults—to grow in our relationship with Christ, deepen our understanding of the Catholic faith, and build community together. Because parents are the primary educators of their children in the faith, our Wednesday nights are designed to walk alongside and support the whole family rather than serve as a &ldquo;drop-off&rdquo; program.
+                    </p>
+                    <section>
+                      <h3 className="font-semibold text-primary">Programs for All Ages</h3>
+                      <ul className="mt-2 list-disc space-y-3 pl-6">
+                        <li><strong className="text-primary">Catechesis of the Good Shepherd (typically ages 3–6 for Level 1 and up to age 9 for Level 2):</strong> Using a Montessori-based, hands-on approach, our youngest parishioners encounter Scripture and the liturgy in a prepared, quiet space called an atrium. Rather than traditional classroom lectures, CGS emphasizes wonder, joy, and listening to the Good Shepherd at each child&apos;s own pace.</li>
+                        <li><strong className="text-primary">Elementary &amp; Middle School Formation (typically Grades K–8):</strong> Students are guided through the story of salvation in Scripture, the four pillars of the Catechism (the Creed, the Sacraments, the Commandments, and Prayer), and the lives of the saints—helping them build a lasting foundation in the truth, beauty, and goodness of the Catholic faith.</li>
+                        <li><strong className="text-primary">Confirmation Preparation (typically Grades 9–10):</strong> A dedicated, multi-year journey designed to prepare teens to live fully as witnesses of Christ. Preparation includes regular class attendance, Mass participation, retreats, service, and choosing a sponsor.</li>
+                        <li><strong className="text-primary">Community &amp; Adult Options:</strong> While children and teens are in class, the whole family is invited into parish life through an optional family dinner, Mass, weekly Eucharistic Adoration, or adult faith formation—giving parents the opportunity to pray, serve, or study alongside our community.</li>
+                      </ul>
+                    </section>
+                    <section>
+                      <h3 className="font-semibold text-primary">What Other Parishes Emphasize (Reference Notes)</h3>
+                      <ul className="mt-2 list-disc space-y-2 pl-6">
+                        <li><strong className="text-primary">Parents as Primary Educators:</strong> Parishes frequently quote the Church&apos;s teaching that parents are the first educators of their children in the faith, framing Wednesday nights as a support system for the whole family rather than a &ldquo;drop-off&rdquo; program.</li>
+                        <li><strong className="text-primary">Catechesis of the Good Shepherd (CGS):</strong> Described as a Montessori-based, hands-on approach where children (typically ages 3–6 for Level 1, and up to age 9 for Level 2) encounter Scripture and the liturgy in a prepared, quiet space called an atrium. Parishes emphasize wonder, joy, and listening to the Good Shepherd rather than traditional classroom lectures.</li>
+                        <li><strong className="text-primary">Biblical Teachings &amp; Catechism:</strong> Programs for elementary and middle schoolers highlight guiding students through the story of salvation in Scripture, the four pillars of the Catechism (Creed, Sacraments, Commandments, Prayer), and the lives of the saints.</li>
+                        <li><strong className="text-primary">Confirmation Preparation:</strong> Framed as a multi-year or dedicated journey involving regular class attendance, Mass participation, retreats, service, and choosing a sponsor—with the goal of preparing teens to live fully as witnesses of Christ.</li>
+                        <li><strong className="text-primary">Community &amp; Adult Options:</strong> Many parishes weave in an optional family dinner, Mass, or weekly Adoration / adult faith formation so parents can pray, serve, or study while their kids are in class.</li>
+                      </ul>
+                    </section>
+                  </div>
+                ),
+              },
+              {
                 id: "forms-and-downloads",
                 title: "Forms & Downloads",
                 content:

@@ -139,7 +139,11 @@ export default function EventDetail() {
     else navigate("/");
   };
 
-  const CustomPage = getCustomLandingPage(event.id, event.organizationTags);
+  const CustomPage = getCustomLandingPage(
+    event.id,
+    event.organizationTags,
+    event.title
+  );
   if (CustomPage) {
     return (
       <Suspense

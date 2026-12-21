@@ -48,7 +48,8 @@
         }
       ]
     },
-    { "href": "/resources", "label": "Resources" }
+    { "href": "/resources", "label": "Resources" },
+    { "href": "/event-gallery", "label": "Event Flyer Gallery & Slideshow" }
   ],
   "externalLinks": [{ "href": "https://gods-call.com/", "label": "Vocations" }],
   "donateUrl": "https://secure.myvanco.com/L-ZAYT/home"

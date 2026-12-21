@@ -191,7 +191,7 @@ export default function UpcomingEventsCalendar(props: UpcomingEventsCalendarProp
             <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-primary">Parish Calendar</h2>
             <Button asChild size="lg" className="bg-primary font-bold text-white shadow-lg hover:bg-primary/90">
               <Link href="/event-gallery">
-                Event Flyers
+                Event Flyer Gallery &amp; Slideshow
               </Link>
             </Button>
             {props.monthlyCalendarArchiveButton && (

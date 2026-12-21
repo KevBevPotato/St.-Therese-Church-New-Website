@@ -94,11 +94,12 @@ const sacraments: Sacrament[] = [
         id: 'ocia',
         name: 'OCIA (Becoming Catholic)',
         tagline: 'The Order of Christian Initiation of Adults',
-        description: 'OCIA (otherwise known as RCIA) is the process by which adults are welcomed into the Catholic Church. Classes begin in September and continue through the Easter Vigil.',
+        description: 'OCIA is a gradual journey of conversion, discovery, and initiation into the Catholic Christian community. It welcomes people seeking to explore the Catholic faith or complete their initiation.',
         details: [
-            'Classes begin in September and continue through the Easter Vigil',
-            'Open to anyone exploring the Catholic faith',
-            'A journey of formation, prayer, and discernment',
+            'Open to unbaptized adults seeking Baptism, Confirmation, and Eucharist',
+            'Open to baptized Christians seeking full communion through Confirmation and Eucharist',
+            'Open to baptized Catholics seeking to complete Confirmation and Eucharist',
+            'The journey includes prayer, study, fellowship, and discernment',
         ],
         contactName: 'Fr. Mark McCormick / Parish Office / Anthony Flores',
         contactPhone: '(605) 484-3190',
@@ -202,6 +203,45 @@ export default function Sacraments() {
                     >
                         <Phone size={14} /> Call the Parish Office
                     </a>
+                </div>
+            </section>
+
+            <section className="border-t border-primary/10 bg-[#fbfaf6] py-16">
+                <div className="container mx-auto max-w-4xl px-4">
+                    <p className="text-xs font-bold uppercase tracking-[0.22em] text-accent">
+                        Sacramental Preparation
+                    </p>
+                    <h2 className="mt-3 font-serif text-4xl font-bold text-primary">
+                        Order of Christian Initiation of Adults (OCIA)
+                    </h2>
+                    <div className="mt-6 space-y-6 text-muted-foreground leading-relaxed">
+                        <p>
+                            The Order of Christian Initiation of Adults (OCIA) is a gradual journey of conversion, discovery, and initiation into the Catholic Christian community. It provides a welcoming space to encounter God and respond to His invitation to a new way of life in the Catholic faith. Grounded in respect for each person&apos;s unique faith journey, OCIA offers an extended period of prayer, study, and fellowship where you can grow in your relationship with God and our parish community.
+                        </p>
+                        <div>
+                            <h3 className="font-serif text-2xl font-bold text-primary">Who is OCIA for?</h3>
+                            <p className="mt-2">OCIA is open to anyone seeking to explore the Catholic faith or complete their initiation, including:</p>
+                            <ul className="mt-3 list-disc space-y-2 pl-6">
+                                <li>Unbaptized adults who wish to receive the sacraments of Baptism, Confirmation, and Eucharist (Holy Communion) in the Catholic Church.</li>
+                                <li>Baptized Christians from other denominations who wish to enter into full communion with the Catholic Church by receiving the sacraments of Confirmation and Eucharist.</li>
+                                <li>Baptized Catholics who have not yet completed their sacramental initiation and wish to receive Confirmation and Eucharist.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 className="font-serif text-2xl font-bold text-primary">How does OCIA work?</h3>
+                            <p className="mt-2">
+                                Our journey is inspired by the earliest Christians described in Acts 2:42, who &ldquo;devoted themselves to the apostles&apos; teaching and fellowship, to the breaking of bread and the prayers.&rdquo; Each week, we live out this model as we walk through the Catechism of the Catholic Church:
+                            </p>
+                            <ul className="mt-3 list-disc space-y-2 pl-6">
+                                <li><strong className="text-primary">The Apostles&apos; Teaching:</strong> We explore the core truths of what Catholics believe, how we celebrate, and how we live out the Gospel, guided by Scripture and the Catechism.</li>
+                                <li><strong className="text-primary">Fellowship:</strong> You&apos;ll walk alongside others who are asking questions and striving to live Gospel values, building genuine friendships along the way.</li>
+                                <li><strong className="text-primary">Breaking of Bread &amp; Prayer:</strong> We learn to pray together and reflect on the sacraments, preparing our hearts to enter more deeply into the life of the Church and the Eucharist.</li>
+                            </ul>
+                            <p className="mt-3">
+                                The process begins with a period of inquiry—an open, no-pressure environment to ask honest questions about the Catholic faith. Taking that first step to inquire does not commit you to becoming Catholic; it is simply an invitation to come and see.
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </section>
 
