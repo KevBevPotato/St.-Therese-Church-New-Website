@@ -63,6 +63,11 @@ describe("getCustomLandingPage", () => {
     ).not.toBeNull();
   });
 
+  it("uses dedicated landing pages for OCIA and Parish Council events", () => {
+    expect(getCustomLandingPage("ocia-october")).not.toBeNull();
+    expect(getCustomLandingPage("parish-council-october")).not.toBeNull();
+  });
+
   it("corrects the misspelled Wednesday Family Faith Formation event URL", () => {
     expect(canonicalizeEventId("wednesday-faith-formatioin-2026-11-18")).toBe(
       "wednesday-faith-formation-2026-11-18"

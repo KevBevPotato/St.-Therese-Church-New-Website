@@ -32,6 +32,8 @@ const PREFIXES_IN_PRIORITY_ORDER: string[] = [
     'koc-',
     'knights-',
     'knights-of-columbus-',
+    'ocia-',
+    'parish-council-',
     'family-formation',
     'wednesday-faith-formation',
     'connect-groups',
@@ -50,6 +52,8 @@ const ConnectGroupsEventPage: ComponentType<EventLandingPageProps> = () =>
 const CinemaWithTheShepherd = lazy(() => import('@/pages/HomeEventPages/CinemaWithTheShepherd'));
 const BishopBookclub = lazy(() => import('@/pages/HomeEventPages/BishopBookclub'));
 const RisePodcast = lazy(() => import('@/pages/HomeEventPages/RisePodcast'));
+const OciaLanding = lazy(() => import('@/pages/OciaLanding'));
+const ParishCouncilLanding = lazy(() => import('@/pages/ParishCouncilLanding'));
 
 const KnightsOfColumbusWebsite: ComponentType<EventLandingPageProps> = () => {
     useEffect(() => {
@@ -79,6 +83,8 @@ const CUSTOM_PAGES: Record<string, ComponentType<EventLandingPageProps>> = {
     'koc-': KnightsOfColumbusWebsite,
     'knights-': KnightsOfColumbusWebsite,
     'knights-of-columbus-': KnightsOfColumbusWebsite,
+    'ocia-': OciaLanding,
+    'parish-council-': ParishCouncilLanding,
 };
 
 export function getCustomLandingPage(
