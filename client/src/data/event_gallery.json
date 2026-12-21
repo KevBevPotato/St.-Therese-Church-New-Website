@@ -132,6 +132,13 @@
       "title": "After Cana Date Nights",
       "mediaUrl": "/uploads/after-cana-date-nights.pdf",
       "startsOn": "2026-12-21"
+    },
+    {
+      "category": "recurring",
+      "isHidden": false,
+      "mediaUrl": "/uploads/knights-of-columbus-1-.pdf",
+      "title": "Knights of Columbus",
+      "startsOn": "2026-12-21"
     }
   ]
 }
