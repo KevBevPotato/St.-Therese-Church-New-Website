@@ -669,6 +669,9 @@ export default function EventGallery() {
           <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
             {eventGalleryData.description}
           </p>
+          <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
+            Use <strong>View Event Flyer Slideshow</strong> below to open all current upcoming and recurring flyers in a full-screen presentation.
+          </p>
           {slideshowPosters.length > 0 && (
             <button
               type="button"
@@ -676,7 +679,7 @@ export default function EventGallery() {
               className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 font-bold text-white shadow-md transition-colors hover:bg-primary/90"
             >
               <Presentation size={20} aria-hidden="true" />
-              Slideshow
+              View Event Flyer Slideshow
             </button>
           )}
         </div>

@@ -57,7 +57,7 @@ const ParishCouncilLanding = lazy(() => import('@/pages/ParishCouncilLanding'));
 
 const KnightsOfColumbusWebsite: ComponentType<EventLandingPageProps> = () => {
     useEffect(() => {
-        window.location.assign('https://www.stthereserapidcity.org/knights-of-columbus');
+        window.location.assign('/knights-of-columbus');
     }, []);
     return null;
 };
@@ -89,15 +89,27 @@ const CUSTOM_PAGES: Record<string, ComponentType<EventLandingPageProps>> = {
 
 export function getCustomLandingPage(
     eventId: string,
-    organizationTags: readonly string[] = []
+    organizationTags: readonly string[] = [],
+    eventTitle = ''
 ): ComponentType<EventLandingPageProps> | null {
+    const normalizedTitle = eventTitle.toLowerCase();
     for (const prefix of PREFIXES_IN_PRIORITY_ORDER) {
         if (CUSTOM_PAGES[prefix] && eventId.startsWith(prefix)) {
             return CUSTOM_PAGES[prefix];
         }
     }
-    if (organizationTags.includes('knights-of-columbus')) {
+    if (
+        organizationTags.includes('knights-of-columbus') ||
+        normalizedTitle.includes('knights of columbus') ||
+        normalizedTitle.includes('knights meeting')
+    ) {
         return KnightsOfColumbusWebsite;
+    }
+    if (
+        normalizedTitle.includes('ocia') ||
+        normalizedTitle.includes('order of christian initiation')
+    ) {
+        return OciaLanding;
     }
     if (organizationTags.includes('faith-formation')) {
         return FaithFormationPage;

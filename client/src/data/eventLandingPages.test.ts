@@ -63,6 +63,17 @@ describe("getCustomLandingPage", () => {
     ).not.toBeNull();
   });
 
+  it("matches OCIA and Knights events by title as well as event ID", () => {
+    expect(getCustomLandingPage("other-ocia-id", [], "OCIA Class")).not.toBeNull();
+    expect(
+      getCustomLandingPage(
+        "other-knights-id",
+        [],
+        "Knights of Columbus Meeting"
+      )
+    ).not.toBeNull();
+  });
+
   it("uses dedicated landing pages for OCIA and Parish Council events", () => {
     expect(getCustomLandingPage("ocia-october")).not.toBeNull();
     expect(getCustomLandingPage("parish-council-october")).not.toBeNull();

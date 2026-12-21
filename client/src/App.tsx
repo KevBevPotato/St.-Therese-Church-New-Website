@@ -39,6 +39,7 @@ import MonthlyCalendarArchive from "./pages/MonthlyCalendarArchive";
 import KnightsNewsletterArchive from "./pages/KnightsNewsletterArchive";
 
 import WednesdaySupper from "./components/WednesdaySupper";
+import KnightsOfColumbus from "./components/KnightsOfColumbus";
 import AltarSociety from "./components/AltarSociety";
 
 import Sacraments from "./pages/Sacraments";
@@ -48,15 +49,6 @@ import EventGallery from "./pages/EventGallery";
 import ParishCouncilVote from "./pages/ParishCouncilVote";
 
 const spriteFusionProxyBase = "/p/https/www.stthereserapidcity.org";
-
-function KnightsOfColumbusRedirect() {
-  useEffect(() => {
-    window.location.replace(
-      "https://www.stthereserapidcity.org/knights-of-columbus"
-    );
-  }, []);
-  return null;
-}
 
 function LegacyOpportunityRedirect() {
   const { id } = useParams<{ id: string }>();
@@ -95,7 +87,7 @@ function Router() {
       />
       <Route path={"/supper-week"} component={WednesdaySupper} />
       <Route path={"/altar-society"} component={AltarSociety} />
-      <Route path={"/knights-of-columbus"} component={KnightsOfColumbusRedirect} />
+      <Route path={"/knights-of-columbus"} component={KnightsOfColumbus} />
       <Route
         path={"/knights-of-columbus/newsletter-archive"}
         component={KnightsNewsletterArchive}

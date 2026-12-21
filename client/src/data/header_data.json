@@ -10,7 +10,7 @@
       "label": "Join an Organization",
       "children": [
         {
-          "href": "https://www.stthereserapidcity.org/knights-of-columbus",
+          "href": "/knights-of-columbus",
           "label": "Knights of Columbus"
         },
         {
@@ -48,7 +48,8 @@
         }
       ]
     },
-    { "href": "/resources", "label": "Resources" }
+    { "href": "/resources", "label": "Resources" },
+    { "href": "/event-gallery", "label": "Event Flyer Gallery & Slideshow" }
   ],
   "externalLinks": [{ "href": "https://gods-call.com/", "label": "Vocations" }],
   "donateUrl": "https://secure.myvanco.com/L-ZAYT/home"
