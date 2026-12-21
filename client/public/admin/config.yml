@@ -271,7 +271,7 @@ collections:
           - { label: "Email", name: "email", widget: "string" , required: false }
           - { label: "Address", name: "address", widget: "markdown" , required: false }
       - file: "client/src/data/event_gallery.json"
-        label: "Event Gallery"
+        label: "Event Flyers"
         name: "event_gallery_file"
         fields:
           - {
@@ -279,7 +279,7 @@ collections:
               name: "title",
               widget: "string",
               required: true,
-              default: "Parish Event Gallery",
+              default: "Event Flyers",
             }
           - {
               label: "Page Description",
@@ -287,11 +287,68 @@ collections:
               widget: "text",
               required: false,
             }
-          - label: "Event Posters"
+          - label: "Event Flyers"
             name: "posters"
-            widget: "event-gallery-posters"
+            widget: "list"
             required: false
-            hint: "Choose multiple files to create one gallery entry per upload. Leave expiration dates blank for ongoing posters."
+            collapsed: true
+            minimize_collapsed: true
+            summary: "{{fields.title}} ({{fields.category}})"
+            hint: "Add one flyer per row. Upload PDFs with the same CMS file picker used for bulletins, and drag rows to reorder. Leave dates blank when they do not apply."
+            fields:
+              - {
+                  label: "Flyer Title",
+                  name: "title",
+                  widget: "string",
+                  required: true,
+                }
+              - {
+                  label: "PDF Upload",
+                  name: "mediaUrl",
+                  widget: "file",
+                  required: true,
+                }
+              - label: "Category"
+                name: "category"
+                widget: "select"
+                default: "upcoming"
+                options:
+                  - { label: "Upcoming Parish Events", value: "upcoming" }
+                  - { label: "Recurring Parish Events", value: "recurring" }
+                required: true
+              - {
+                  label: "Start Date",
+                  name: "startsOn",
+                  widget: "datetime",
+                  format: "YYYY-MM-DD",
+                  date_format: "YYYY-MM-DD",
+                  time_format: false,
+                  picker_utc: false,
+                  required: false,
+                }
+              - {
+                  label: "Expiration Date",
+                  name: "expiresOn",
+                  widget: "datetime",
+                  format: "YYYY-MM-DD",
+                  date_format: "YYYY-MM-DD",
+                  time_format: false,
+                  picker_utc: false,
+                  required: false,
+                }
+              - {
+                  label: "Description",
+                  name: "description",
+                  widget: "text",
+                  required: false,
+                }
+              - {
+                  label: "Hide this flyer",
+                  name: "isHidden",
+                  widget: "boolean",
+                  default: false,
+                  required: false,
+                }
   - name: "navigation"
     label: "Header"
     files:

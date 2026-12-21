@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ChevronLeft,
   ChevronRight,
@@ -6,6 +6,10 @@ import {
   Grid3X3,
   Images,
   ImageIcon,
+  Maximize2,
+  Pause,
+  Play,
+  Presentation,
   X,
 } from "lucide-react";
 import Header from "@/components/Header";
@@ -66,8 +70,96 @@ function isImage(mediaUrl: string): boolean {
   );
 }
 
+async function loadPdfJs() {
+  const [pdfjs, worker] = await Promise.all([
+    import("pdfjs-dist"),
+    import("pdfjs-dist/build/pdf.worker.min.mjs?url"),
+  ]);
+  pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
+  return pdfjs;
+}
+
+function PdfPosterPreview({
+  poster,
+  onError,
+}: {
+  poster: EventGalleryPoster;
+  onError: () => void;
+}) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    let cancelled = false;
+    let renderTask: { cancel: () => void; promise: Promise<void> } | undefined;
+    let destroyLoadingTask: (() => void) | undefined;
+
+    async function renderFirstPage(previewCanvas: HTMLCanvasElement) {
+      try {
+        const pdfjs = await loadPdfJs();
+        if (cancelled) return;
+
+        const loadingTask = pdfjs.getDocument({ url: poster.mediaUrl });
+        destroyLoadingTask = () => {
+          void loadingTask.destroy();
+        };
+        const document = await loadingTask.promise;
+        if (cancelled) return;
+
+        const page = await document.getPage(1);
+        if (cancelled) return;
+
+        const context = previewCanvas.getContext("2d");
+        if (!context) {
+          throw new Error("The browser could not render this flyer preview.");
+        }
+
+        const viewport = page.getViewport({ scale: 2 });
+        previewCanvas.width = Math.ceil(viewport.width);
+        previewCanvas.height = Math.ceil(viewport.height);
+        renderTask = page.render({
+          canvas: previewCanvas,
+          canvasContext: context,
+          viewport,
+        });
+        await renderTask.promise;
+      } catch (error) {
+        if (!cancelled) {
+          console.error(
+            `Rendering the PDF preview for "${poster.title}" failed:`,
+            error
+          );
+          onError();
+        }
+      }
+    }
+
+    void renderFirstPage(canvas);
+
+    return () => {
+      cancelled = true;
+      renderTask?.cancel();
+      destroyLoadingTask?.();
+    };
+  }, [onError, poster.mediaUrl, poster.title]);
+
+  return (
+    <div className="flex h-[clamp(180px,24vh,300px)] w-full items-center justify-center overflow-hidden">
+      <canvas
+        ref={canvasRef}
+        role="img"
+        aria-label={`${poster.title} flyer preview`}
+        className="max-h-full max-w-full bg-white"
+      />
+    </div>
+  );
+}
+
 function PosterMedia({ poster }: { poster: EventGalleryPoster }) {
   const [failed, setFailed] = useState(false);
+  const handlePreviewError = useCallback(() => setFailed(true), []);
 
   useEffect(() => {
     setFailed(false);
@@ -95,14 +187,7 @@ function PosterMedia({ poster }: { poster: EventGalleryPoster }) {
   }
 
   if (isPdf(poster.mediaUrl)) {
-    return (
-      <iframe
-        src={`${poster.mediaUrl}#view=FitH`}
-        title={`${poster.title} poster`}
-        className="h-[clamp(150px,20vh,240px)] w-full rounded-xl bg-white"
-        onError={() => setFailed(true)}
-      />
-    );
+    return <PdfPosterPreview poster={poster} onError={handlePreviewError} />;
   }
 
   if (isImage(poster.mediaUrl)) {
@@ -166,7 +251,7 @@ function EventSlideshow({
   if (posters.length === 0) {
     return (
       <div className="rounded-2xl border border-dashed border-primary/20 bg-primary/[0.03] p-10 text-center text-muted-foreground">
-        No posters are currently available in this category.
+        No flyers are currently available in this category.
       </div>
     );
   }
@@ -349,7 +434,195 @@ function EventSlideshow({
   );
 }
 
+const SLIDESHOW_INTERVAL_MS = 5000;
+
+function SlideshowOverlay({
+  open,
+  posters,
+  startFullscreen,
+  onFullscreenStarted,
+  onClose,
+}: {
+  open: boolean;
+  posters: EventGalleryPoster[];
+  startFullscreen: boolean;
+  onFullscreenStarted: () => void;
+  onClose: () => void;
+}) {
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    setIndex(0);
+    setPlaying(true);
+  }, [open]);
+
+  useEffect(() => {
+    if (!open || !startFullscreen) return;
+    const frame = window.requestAnimationFrame(() => {
+      const container = containerRef.current;
+      if (container && document.fullscreenEnabled) {
+        container.requestFullscreen?.().catch(() => undefined);
+      }
+      onFullscreenStarted();
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [open, startFullscreen, onFullscreenStarted]);
+
+  useEffect(() => {
+    if (!open || !playing || posters.length < 2) return;
+    const timer = window.setInterval(() => {
+      setIndex(current => (current + 1) % posters.length);
+    }, SLIDESHOW_INTERVAL_MS);
+    return () => window.clearInterval(timer);
+  }, [open, playing, posters.length, index]);
+
+  useEffect(() => {
+    if (!open || posters.length === 0) return;
+
+    const next = posters[(index + 1) % posters.length];
+    if (next && isImage(next.mediaUrl)) {
+      const image = new Image();
+      image.src = next.mediaUrl;
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        setIndex(current => (current - 1 + posters.length) % posters.length);
+      }
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        setIndex(current => (current + 1) % posters.length);
+      }
+      if (event.key === " " || event.key === "k") {
+        event.preventDefault();
+        setPlaying(current => !current);
+      }
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [index, onClose, open, posters]);
+
+  if (!open || posters.length === 0) return null;
+
+  const poster = posters[index];
+  const showPrevious = () => {
+    setIndex(current => (current - 1 + posters.length) % posters.length);
+  };
+  const showNext = () => {
+    setIndex(current => (current + 1) % posters.length);
+  };
+  const enterFullscreen = () => {
+    containerRef.current?.requestFullscreen?.().catch(() => undefined);
+  };
+  const closeSlideshow = () => {
+    if (document.fullscreenElement) {
+      document.exitFullscreen?.().catch(() => undefined);
+    }
+    onClose();
+  };
+
+  return (
+    <div
+      ref={containerRef}
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-black text-white"
+    >
+      <div className="absolute left-0 right-0 top-0 z-20 flex items-center justify-between bg-gradient-to-b from-black/80 to-transparent px-5 py-4">
+        <p className="truncate pr-4 font-serif text-xl font-bold sm:text-2xl">
+          {poster.title}
+        </p>
+        <span className="shrink-0 rounded-full bg-black/50 px-3 py-1 text-sm tabular-nums">
+          {index + 1} / {posters.length}
+        </span>
+      </div>
+
+      {isPdf(poster.mediaUrl) ? (
+        <iframe
+          src={`${poster.mediaUrl}#view=Fit`}
+          title={`${poster.title} slideshow flyer`}
+          className="h-full w-full border-0 bg-white"
+        />
+      ) : isImage(poster.mediaUrl) ? (
+        <img
+          src={poster.mediaUrl}
+          alt={poster.title}
+          className="h-full w-full object-contain p-2"
+        />
+      ) : (
+        <a
+          href={poster.mediaUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-full bg-white px-5 py-3 font-bold text-primary"
+        >
+          Open {poster.title}
+        </a>
+      )}
+
+      {posters.length > 1 && (
+        <>
+          <button
+            type="button"
+            onClick={showPrevious}
+            className="absolute left-3 top-1/2 z-20 size-12 -translate-y-1/2 rounded-full bg-black/55 hover:bg-black/75"
+            aria-label="Previous flyer"
+          >
+            <ChevronLeft className="mx-auto" size={32} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={showNext}
+            className="absolute right-3 top-1/2 z-20 size-12 -translate-y-1/2 rounded-full bg-black/55 hover:bg-black/75"
+            aria-label="Next flyer"
+          >
+            <ChevronRight className="mx-auto" size={32} aria-hidden="true" />
+          </button>
+        </>
+      )}
+
+      <div className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full bg-black/70 p-2">
+        <button
+          type="button"
+          onClick={() => setPlaying(current => !current)}
+          className="rounded-full p-2 hover:bg-white/20"
+          aria-label={playing ? "Pause slideshow" : "Play slideshow"}
+        >
+          {playing ? <Pause size={22} /> : <Play size={22} />}
+        </button>
+        {!document.fullscreenElement && (
+          <button
+            type="button"
+            onClick={enterFullscreen}
+            className="rounded-full p-2 hover:bg-white/20"
+            aria-label="Enter fullscreen"
+          >
+            <Maximize2 size={22} />
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={closeSlideshow}
+          className="rounded-full p-2 hover:bg-white/20"
+          aria-label="Exit slideshow"
+        >
+          <X size={22} />
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export default function EventGallery() {
+  const [slideshowOpen, setSlideshowOpen] = useState(false);
+  const [slideshowFullscreen, setSlideshowFullscreen] = useState(false);
   const upcomingPosters = getEventGalleryPosters(
     eventGalleryData.posters,
     "upcoming"
@@ -361,6 +634,17 @@ export default function EventGallery() {
   const archivedPosters = getArchivedEventGalleryPosters(
     eventGalleryData.posters
   );
+  const slideshowPosters = [...upcomingPosters, ...recurringPosters];
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("slideshow") === "1") setSlideshowOpen(true);
+  }, []);
+
+  const startSlideshow = (fullscreen: boolean) => {
+    setSlideshowFullscreen(fullscreen);
+    setSlideshowOpen(true);
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-[#fbfaf6]">
@@ -368,6 +652,13 @@ export default function EventGallery() {
       <div className="pt-[var(--header-height)]" />
 
       <main className="container mx-auto flex-grow px-4 py-12">
+        <SlideshowOverlay
+          open={slideshowOpen}
+          posters={slideshowPosters}
+          startFullscreen={slideshowFullscreen}
+          onFullscreenStarted={() => setSlideshowFullscreen(false)}
+          onClose={() => setSlideshowOpen(false)}
+        />
         <div className="mb-10">
           <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-accent">
             Parish Events
@@ -378,6 +669,16 @@ export default function EventGallery() {
           <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
             {eventGalleryData.description}
           </p>
+          {slideshowPosters.length > 0 && (
+            <button
+              type="button"
+              onClick={() => startSlideshow(true)}
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 font-bold text-white shadow-md transition-colors hover:bg-primary/90"
+            >
+              <Presentation size={20} aria-hidden="true" />
+              Slideshow
+            </button>
+          )}
         </div>
 
         <Card className="rounded-3xl border border-primary/12 bg-white p-4 shadow-lg sm:p-8">

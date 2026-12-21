@@ -306,11 +306,11 @@
         "div",
         { style: { display: "grid", gap: 16 } },
         card(
-          data.title || "Parish Event Gallery",
+          data.title || "Event Flyers",
           h(
             "p",
             { style: { margin: 0, color: "#53657a" } },
-            data.description || "Event posters for parishioners."
+            data.description || "Event flyers for parishioners."
           )
         ),
         ...["upcoming", "recurring", "archived"].map(category => {
@@ -347,7 +347,7 @@
                   },
                   ...categoryPosters.map(poster =>
                     card(
-                      poster.title || "Untitled poster",
+                      poster.title || "Untitled flyer",
                       h(
                         "div",
                         null,
@@ -388,7 +388,7 @@
               : h(
                   "p",
                   { style: { margin: 0, color: "#64748b" } },
-                  "No posters in this category."
+                  "No flyers in this category."
                 )
           );
         })
