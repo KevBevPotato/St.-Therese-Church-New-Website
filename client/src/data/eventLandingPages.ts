@@ -1,6 +1,6 @@
 // client/src/data/eventLandingPages.ts
 
-import { createElement, lazy, type ComponentType } from 'react';
+import { createElement, lazy, useEffect, type ComponentType } from 'react';
 import type { EventLandingPageProps } from '@/components/eventfolders/types';
 import FaithFormation from '@/pages/FaithFormation';
 import ConnectGroupsPage from '@/pages/ConnectGroupsPage';
@@ -28,6 +28,10 @@ const PREFIXES_IN_PRIORITY_ORDER: string[] = [
     'rosary-sun',
     'koc-officer',
     'koc-members',
+    'kc-',
+    'koc-',
+    'knights-',
+    'knights-of-columbus-',
     'family-formation',
     'wednesday-faith-formation',
     'connect-groups',
@@ -47,6 +51,13 @@ const CinemaWithTheShepherd = lazy(() => import('@/pages/HomeEventPages/CinemaWi
 const BishopBookclub = lazy(() => import('@/pages/HomeEventPages/BishopBookclub'));
 const RisePodcast = lazy(() => import('@/pages/HomeEventPages/RisePodcast'));
 
+const KnightsOfColumbusWebsite: ComponentType<EventLandingPageProps> = () => {
+    useEffect(() => {
+        window.location.assign('https://www.stthereserapidcity.org/knights-of-columbus');
+    }, []);
+    return null;
+};
+
 const CUSTOM_PAGES: Record<string, ComponentType<EventLandingPageProps>> = {
     'daily-mass': MassPage,
     'sunday-mass-9am': MassPage,
@@ -64,6 +75,10 @@ const CUSTOM_PAGES: Record<string, ComponentType<EventLandingPageProps>> = {
     'cinema-': CinemaWithTheShepherd,
     'bookclub-': BishopBookclub,
     'rise-podcast': RisePodcast,
+    'kc-': KnightsOfColumbusWebsite,
+    'koc-': KnightsOfColumbusWebsite,
+    'knights-': KnightsOfColumbusWebsite,
+    'knights-of-columbus-': KnightsOfColumbusWebsite,
 };
 
 export function getCustomLandingPage(
@@ -74,6 +89,9 @@ export function getCustomLandingPage(
         if (CUSTOM_PAGES[prefix] && eventId.startsWith(prefix)) {
             return CUSTOM_PAGES[prefix];
         }
+    }
+    if (organizationTags.includes('knights-of-columbus')) {
+        return KnightsOfColumbusWebsite;
     }
     if (organizationTags.includes('faith-formation')) {
         return FaithFormationPage;

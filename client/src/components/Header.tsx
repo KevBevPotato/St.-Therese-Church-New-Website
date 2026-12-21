@@ -73,10 +73,22 @@ function DesktopParishLifeItem({
   return (
     <div className={`relative ${groupStyles.group}`}>
       {link.href ? (
-        <Link href={link.href} className={className}>
-          <span>{link.label}</span>
-          {trailingIcon}
-        </Link>
+        /^https?:\/\//i.test(link.href) ? (
+          <a
+            href={link.href}
+            className={className}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>{link.label}</span>
+            {trailingIcon}
+          </a>
+        ) : (
+          <Link href={link.href} className={className}>
+            <span>{link.label}</span>
+            {trailingIcon}
+          </Link>
+        )
       ) : (
         <button
           type="button"
@@ -123,15 +135,29 @@ function MobileParishLifeItem({
   return (
     <div className={`flex flex-col ${indentation}`}>
       {link.href ? (
-        <Link
-          href={link.href}
-          className={`block py-2 font-medium transition-colors hover:text-primary ${
-            depth === 0 ? "text-foreground" : "text-muted-foreground"
-          }`}
-          onClick={onNavigate}
-        >
-          {link.label}
-        </Link>
+        /^https?:\/\//i.test(link.href) ? (
+          <a
+            href={link.href}
+            className={`block py-2 font-medium transition-colors hover:text-primary ${
+              depth === 0 ? "text-foreground" : "text-muted-foreground"
+            }`}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onNavigate}
+          >
+            {link.label}
+          </a>
+        ) : (
+          <Link
+            href={link.href}
+            className={`block py-2 font-medium transition-colors hover:text-primary ${
+              depth === 0 ? "text-foreground" : "text-muted-foreground"
+            }`}
+            onClick={onNavigate}
+          >
+            {link.label}
+          </Link>
+        )
       ) : (
         <span className="block py-2 font-semibold text-foreground">
           {link.label}

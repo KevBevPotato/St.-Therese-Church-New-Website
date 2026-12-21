@@ -54,6 +54,15 @@ describe("getCustomLandingPage", () => {
     expect(getCustomLandingPage("connect-groups-2026-11-24")).not.toBeNull();
   });
 
+  it("routes Knights of Columbus events to their external website page", () => {
+    expect(
+      getCustomLandingPage("knights-meeting", ["knights-of-columbus"])
+    ).not.toBeNull();
+    expect(
+      getCustomLandingPage("kc-breakfast-sept", ["knights-of-columbus"])
+    ).not.toBeNull();
+  });
+
   it("corrects the misspelled Wednesday Family Faith Formation event URL", () => {
     expect(canonicalizeEventId("wednesday-faith-formatioin-2026-11-18")).toBe(
       "wednesday-faith-formation-2026-11-18"
