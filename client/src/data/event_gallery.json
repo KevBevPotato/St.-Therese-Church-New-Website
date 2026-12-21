@@ -132,7 +132,7 @@
       "expiresOn": "2027-02-02"
     },
     {
-      "category": "upcoming",
+      "category": "recurring",
       "isHidden": false,
       "title": "After Cana Date Nights",
       "mediaUrl": "/uploads/after-cana-date-nights.pdf",
