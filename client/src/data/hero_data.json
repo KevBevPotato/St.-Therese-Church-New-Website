@@ -35,6 +35,12 @@
       "pdfUrl": "/uploads/december-2026-calendar.pdf",
       "startDate": "2026-12-01",
       "endDate": "2026-12-31"
+    },
+    {
+      "label": "Jan. Calendar",
+      "pdfUrl": "/uploads/january-2027.pdf",
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-31"
     }
   ],
   "quote": "\"My vocation, at last I have found it; my vocation is love.\"",
