@@ -301,21 +301,19 @@ export default function InterestSignupModal({
                       Do you have any friends you would recommend we reach out
                       to to ask? Let us know name, contact info, and if you want
                       them to know who suggested them to us (you can choose to be
-                      an anonymous suggester!) *
+                      an anonymous suggester!) (optional)
                       <textarea
                         className={`${inputClassName} min-h-24 resize-y`}
                         name="friend_recommendations"
-                        required
                         maxLength={1000}
                       />
                     </label>
                     <label className="block text-sm font-medium text-foreground">
                       Do you have extra items (or even want to donate) to St.
-                      Therese Church? If so, what? *
+                      Therese Church? If so, what? (optional)
                       <textarea
                         className={`${inputClassName} min-h-24 resize-y`}
                         name="extra_items"
-                        required
                         maxLength={1000}
                       />
                     </label>
