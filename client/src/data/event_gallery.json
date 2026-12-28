@@ -3,6 +3,14 @@
   "description": "Browse flyers for upcoming and recurring parish events.",
   "posters": [
     {
+      "title": "St. Therese 2027 Summer Church League Softball",
+      "mediaUrl": "/uploads/Church%20League%20Softball.pdf",
+      "category": "upcoming",
+      "startsOn": "2026-12-28",
+      "expiresOn": "2027-09-30",
+      "description": "2027 summer church league softball signup information."
+    },
+    {
       "title": "Advent Reconciliation",
       "mediaUrl": "/uploads/Advent%20Reconciliation.jpg",
       "category": "upcoming",

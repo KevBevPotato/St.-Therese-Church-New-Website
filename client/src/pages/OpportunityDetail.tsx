@@ -48,6 +48,7 @@ interface OpportunityDetailData {
     images?: Array<string | { photo?: string }>;
     gallery?: OpportunityGalleryItem[];
     signUpLinks?: Array<{ label: string; url: string }>;
+    flyerUrl?: string;
 }
 
 /**
@@ -239,6 +240,16 @@ export default function OpportunityDetail() {
                                     >
                                         Fill Interest Form
                                     </Button>
+                                    {opportunity.flyerUrl && (
+                                        <a
+                                            href={opportunity.flyerUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="block rounded-full border border-primary/20 bg-white px-4 py-3 text-center text-xs font-bold uppercase tracking-wider text-primary transition-colors hover:border-accent hover:text-accent"
+                                        >
+                                            View Church League Softball PDF
+                                        </a>
+                                    )}
                                     {details.signUpLinks.map((link) => (
                                         <a
                                             key={`${link.label}-${link.url}`}
