@@ -4,7 +4,7 @@
 
 The prior Apps Script shared form token was included in browser-delivered source. Treat it as exposed even though it has now been removed from the current code. Revoke/rotate it in Apps Script and retire or restrict the old public Apps Script deployment after the replacement is live. Removing a value from Git does not revoke it, and it remains in Git history unless history is deliberately rewritten.
 
-The endpoint does not send email notifications or use Power Automate/Excel. It writes submissions directly to Google Sheets and returns success only after the row is saved.
+The endpoint writes submissions directly to Google Sheets and returns success only after the row is saved. It can optionally send a Microsoft 365 notification through Microsoft Graph after the row has been saved. Email delivery is best-effort and does not change the submission result.
 
 ## Google Sheets setup
 
@@ -15,6 +15,20 @@ The endpoint does not send email notifications or use Power Automate/Excel. It w
    Website feedback is written to the `Website Feedback` worksheet. Each row includes the page URL where it was submitted, plus the visitor's optional name and email.
    Wednesday Family Faith Formation rows are placed by locating the next empty cell in the `Time Submitted` column, rather than relying on Sheets' automatic append detection around the tracking checkbox columns. The function log records the worksheet and row number after a successful write.
 5. Verify the row appears in the expected worksheet after a test submission. The endpoint only reports success after Google Sheets accepts the row. If Google Sheets configuration is missing or the write fails, it returns an error; there is no local database or email backup.
+
+## Microsoft 365 submission notifications
+
+The notification is sent after the Google Sheets write succeeds. The message identifies the destination worksheet tab.
+
+Configure these server-only Vercel variables:
+
+- `MICROSOFT_TENANT_ID`
+- `MICROSOFT_CLIENT_ID`
+- `MICROSOFT_CLIENT_SECRET`
+- `MICROSOFT_SENDER_EMAIL`
+- `MICROSOFT_NOTIFICATION_EMAIL`
+
+Create a single-tenant Microsoft Entra app registration, grant Microsoft Graph application permission `Mail.Send`, and grant tenant admin consent. Create a client secret and add it only to Vercel. The sender and notification addresses may both be `kevin.baltzer@strcstaff.org`. For least-privilege production use, have an Exchange administrator restrict the app to the intended sender mailbox with an Exchange application access policy.
 
 Form submissions may contain personal contact details and, for registrations, information about children and religious/sacramental details. Restrict spreadsheet access to staff who need it, use a separate spreadsheet for Preview/testing where appropriate, and establish an appropriate retention/deletion policy. Do not send test registrations containing real family or child information.
 
