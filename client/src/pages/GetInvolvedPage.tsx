@@ -106,13 +106,31 @@ function getSectionContent(link: ParishLifeLink) {
 export default function GetInvolvedPage() {
   const sections: MinimalAccordionItem[] = pageLinks
     .filter((link): link is ParishLifeLink & { href: string } =>
-      Boolean(link.href)
+      Boolean(link.href) && link.href !== "/church-league-softball"
     )
     .map(link => ({
       id: link.href,
       title: link.label,
       content: getSectionContent(link),
     }));
+
+  sections.push({
+    id: "church-league-softball",
+    title: "Church League Softball",
+    content: (
+      <div>
+        <CmsMarkdown className="mb-4 text-muted-foreground">
+          Interested in playing or learning more about St. Thérèse Church League Softball? Details will be shared as they become available.
+        </CmsMarkdown>
+        <Link
+          href="/church-league-softball"
+          className="inline-flex items-center rounded-full bg-primary px-5 py-3 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-primary/90"
+        >
+          View Softball Details
+        </Link>
+      </div>
+    ),
+  });
 
   sections.push({
     id: "youth-fundraisers-events",

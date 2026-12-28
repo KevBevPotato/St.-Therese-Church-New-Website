@@ -23792,7 +23792,8 @@ var ALLOWED_INTEREST_IDS = /* @__PURE__ */ new Set([
   "st-vincent-de-paul-food-drive",
   "altar-society",
   "knights-of-columbus",
-  "catholic-daughters"
+  "catholic-daughters",
+  "church-league-softball"
 ]);
 var ALLOWED_FIELDS = /* @__PURE__ */ new Set([
   "form_type",
@@ -23841,6 +23842,14 @@ var ALLOWED_FIELDS = /* @__PURE__ */ new Set([
   "participant_name",
   "participant_grade",
   "guardian_name",
+  "softball_first_name",
+  "softball_last_name",
+  "softball_email",
+  "softball_phone",
+  "has_bat",
+  "has_glove",
+  "friend_recommendations",
+  "extra_items",
   "number_of_children",
   "father_full_name",
   "father_religion",
@@ -24243,7 +24252,7 @@ function validateBody(bodyValue) {
       break;
     case "interest":
     case "faith_formation":
-      tab = "Get Involved";
+      tab = getString(body, "context_opportunity") === "church-league-softball" ? "Church Softball Interest Form" : "Get Involved";
       break;
     case "engagement":
       tab = ENGAGEMENT_TABS[getString(body, "engagement_type")];

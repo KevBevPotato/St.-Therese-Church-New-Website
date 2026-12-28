@@ -95,6 +95,7 @@ const ALLOWED_INTEREST_IDS = new Set([
   "altar-society",
   "knights-of-columbus",
   "catholic-daughters",
+  "church-league-softball",
 ]);
 const ALLOWED_FIELDS = new Set([
   "form_type",
@@ -143,6 +144,14 @@ const ALLOWED_FIELDS = new Set([
   "participant_name",
   "participant_grade",
   "guardian_name",
+  "softball_first_name",
+  "softball_last_name",
+  "softball_email",
+  "softball_phone",
+  "has_bat",
+  "has_glove",
+  "friend_recommendations",
+  "extra_items",
   "number_of_children",
   "father_full_name",
   "father_religion",
@@ -662,7 +671,10 @@ export function validateBody(bodyValue: unknown): {
       break;
     case "interest":
     case "faith_formation":
-      tab = "Get Involved";
+      tab =
+        getString(body, "context_opportunity") === "church-league-softball"
+          ? "Church Softball Interest Form"
+          : "Get Involved";
       break;
     case "engagement":
       tab = ENGAGEMENT_TABS[getString(body, "engagement_type")];
