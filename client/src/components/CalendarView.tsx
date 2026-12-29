@@ -91,7 +91,16 @@ export function CalendarView({
           const isSelected = selectedDate && date.getFullYear() === selectedDate.getFullYear() && date.getMonth() === selectedDate.getMonth() && date.getDate() === selectedDate.getDate();
           const isHovered = hoveredDate && date.getFullYear() === hoveredDate.getFullYear() && date.getMonth() === hoveredDate.getMonth() && date.getDate() === hoveredDate.getDate();
           const isPast = date < today && !isToday;
-          const fontSize = events.length <= 2 ? 'text-[9px]' : events.length <= 4 ? 'text-[8px]' : 'text-[7px]';
+          const fontSize = events.length <= 2
+            ? 'text-[11px]'
+            : events.length === 3
+              ? 'text-[10px]'
+              : 'text-[9px]';
+          const eventListHeight = events.length <= 2
+            ? '50%'
+            : events.length === 3
+              ? '75%'
+              : '90%';
           const showDayDetailsButton = events.length > 3 || isHovered;
 
           return (
@@ -125,7 +134,10 @@ export function CalendarView({
                   </button>
                 )}
               </div>
-              <div className="flex min-h-0 flex-1 flex-col space-y-0.5 pointer-events-auto overflow-y-auto [&::-webkit-scrollbar]:hidden">
+              <div
+                className="flex shrink-0 flex-col space-y-0.5 pointer-events-auto overflow-y-auto [&::-webkit-scrollbar]:hidden"
+                style={{ flexBasis: eventListHeight }}
+              >
                 {events.map(event => (
                   <CalendarCellEvent key={event.id} event={event} isPast={isPast} fontSize={fontSize} onEventClick={onEventClick} />
                 ))}
