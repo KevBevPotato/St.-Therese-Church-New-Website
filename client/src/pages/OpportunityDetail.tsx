@@ -241,14 +241,26 @@ export default function OpportunityDetail() {
                                         Fill Interest Form
                                     </Button>
                                     {opportunity.flyerUrl && (
-                                        <a
-                                            href={opportunity.flyerUrl}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="block rounded-full border border-primary/20 bg-white px-4 py-3 text-center text-xs font-bold uppercase tracking-wider text-primary transition-colors hover:border-accent hover:text-accent"
-                                        >
-                                            View Church League Softball PDF
-                                        </a>
+                                        <section className="space-y-3">
+                                            <h2 className="font-serif text-2xl font-bold text-primary">
+                                                Church League Softball Flyer
+                                            </h2>
+                                            <div className="overflow-hidden rounded-2xl border border-primary/15 bg-white shadow-sm">
+                                                <iframe
+                                                    src={`${opportunity.flyerUrl}#view=FitH`}
+                                                    title="Church League Softball flyer preview"
+                                                    className="h-[720px] w-full"
+                                                />
+                                            </div>
+                                            <a
+                                                href={opportunity.flyerUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex text-sm font-bold text-primary underline underline-offset-4 hover:text-accent"
+                                            >
+                                                Open PDF in a new tab
+                                            </a>
+                                        </section>
                                     )}
                                     {details.signUpLinks.map((link) => (
                                         <a
