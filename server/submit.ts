@@ -978,6 +978,12 @@ async function sendMicrosoft365Notification(tabName: string): Promise<void> {
   const clientSecret = process.env.MICROSOFT_CLIENT_SECRET;
   const sender = process.env.MICROSOFT_SENDER_EMAIL;
   const recipient = process.env.MICROSOFT_NOTIFICATION_EMAIL;
+  const membershipCcRecipient =
+    process.env.MICROSOFT_MEMBERSHIP_NOTIFICATION_CC_EMAIL ||
+    "melanie.karp@strcstaff.org";
+  const membershipSheetUrl =
+    process.env.MICROSOFT_MEMBERSHIP_SHEET_URL ||
+    "https://docs.google.com/spreadsheets/d/1BOmrNFTeqQ2bcy6O5aTxhMSmOFKj2i8RsMmI6N6tgW0/edit";
 
   if (!tenantId || !clientId || !clientSecret || !sender || !recipient) {
     console.warn("Microsoft 365 notification is not configured.", {
@@ -1011,6 +1017,16 @@ async function sendMicrosoft365Notification(tabName: string): Promise<void> {
       );
     }
 
+    const isMembershipSubmission = tabName === "Parish Registrations";
+    const ccRecipients =
+      isMembershipSubmission && membershipCcRecipient
+        ? [{ emailAddress: { address: membershipCcRecipient } }]
+        : [];
+    const notificationBody =
+      isMembershipSubmission && membershipSheetUrl
+        ? `A new submission was received in the "Parish Registrations" tab. You can view the sheet <a href="${membershipSheetUrl}">here</a>.`
+        : `A new submission was received in the "${tabName}" tab.`;
+
     const sendResponse = await fetch(
       `https://graph.microsoft.com/v1.0/users/${encodeURIComponent(sender)}/sendMail`,
       {
@@ -1023,10 +1039,12 @@ async function sendMicrosoft365Notification(tabName: string): Promise<void> {
           message: {
             subject: "New website form submission",
             body: {
-              contentType: "Text",
-              content: `A new submission was received in the "${tabName}" tab.`,
+              contentType:
+                isMembershipSubmission && membershipSheetUrl ? "HTML" : "Text",
+              content: notificationBody,
             },
             toRecipients: [{ emailAddress: { address: recipient } }],
+            ccRecipients,
           },
           saveToSentItems: true,
         }),

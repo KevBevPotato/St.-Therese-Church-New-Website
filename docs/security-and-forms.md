@@ -28,6 +28,13 @@ Configure these server-only Vercel variables:
 - `MICROSOFT_SENDER_EMAIL`
 - `MICROSOFT_NOTIFICATION_EMAIL`
 
+For Parish Membership Registration notifications, set these optional overrides:
+
+- `MICROSOFT_MEMBERSHIP_NOTIFICATION_CC_EMAIL`
+- `MICROSOFT_MEMBERSHIP_SHEET_URL`
+
+The code defaults to CCing `melanie.karp@strcstaff.org` and linking to the configured Parish Registrations sheet. Set both variables to override those defaults. The existing notification address remains the primary recipient.
+
 Create a single-tenant Microsoft Entra app registration, grant Microsoft Graph application permission `Mail.Send`, and grant tenant admin consent. Create a client secret and add it only to Vercel. The sender and notification addresses may both be `kevin.baltzer@strcstaff.org`. For least-privilege production use, have an Exchange administrator restrict the app to the intended sender mailbox with an Exchange application access policy.
 
 Form submissions may contain personal contact details and, for registrations, information about children and religious/sacramental details. Restrict spreadsheet access to staff who need it, use a separate spreadsheet for Preview/testing where appropriate, and establish an appropriate retention/deletion policy. Do not send test registrations containing real family or child information.

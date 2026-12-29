@@ -29,6 +29,7 @@
   "name": "Knights of Columbus",
   "contactName": "Grand Knight: Doug Keyser",
   "contactPhone": "",
+  "hideMembersSection": true,
   "tagline": "Charity, Unity, Fraternity, and Patriotism",
   "meetingSchedule": "2nd Monday of each month",
   "audienceTag": "Men's",

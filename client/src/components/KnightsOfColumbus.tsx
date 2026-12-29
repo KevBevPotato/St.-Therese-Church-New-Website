@@ -196,15 +196,6 @@ export default function KnightsOfColumbus() {
                 </div>
             </section>
 
-            {org.gallery?.length ? (
-                <section className="container mx-auto w-full max-w-6xl px-4 py-12">
-                    <EventMedia
-                        event={{ title: org.name, image: undefined, photos: [], gallery: org.gallery }}
-                        galleryTitle={`${org.name} Gallery`}
-                    />
-                </section>
-            ) : null}
-
             {/* Stats Bar - Temporarily hidden; keep for future updates.
             <section className="bg-primary text-white py-8">
                 <div className="container mx-auto px-4">
@@ -476,6 +467,15 @@ export default function KnightsOfColumbus() {
                     </div>
                 </div>
             </section>}
+
+            {org.gallery?.length ? (
+                <section className="container mx-auto w-full max-w-6xl px-4 py-12">
+                    <EventMedia
+                        event={{ title: org.name, image: undefined, photos: [], gallery: org.gallery }}
+                        galleryTitle={`${org.name} Gallery`}
+                    />
+                </section>
+            ) : null}
 
             <Footer />
         </div>
