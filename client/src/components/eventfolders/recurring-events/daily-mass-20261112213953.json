@@ -48,8 +48,8 @@
       },
       {
         "date": "2027-01-01",
-        "action": "cancelled",
-        "title": "NO 7:30 AM MASS"
+        "action": "override",
+        "title": "Daily Mass"
       }
     ]
   },
