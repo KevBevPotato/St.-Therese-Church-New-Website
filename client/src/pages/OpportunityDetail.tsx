@@ -1,4 +1,5 @@
 import { useRoute } from 'wouter';
+import { useEffect, useRef } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Card } from '@/components/ui/card';
@@ -49,6 +50,83 @@ interface OpportunityDetailData {
     gallery?: OpportunityGalleryItem[];
     signUpLinks?: Array<{ label: string; url: string }>;
     flyerUrl?: string;
+}
+
+async function loadPdfJs() {
+    const [pdfjs, worker] = await Promise.all([
+        import('pdfjs-dist'),
+        import('pdfjs-dist/build/pdf.worker.min.mjs?url'),
+    ]);
+    pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
+    return pdfjs;
+}
+
+function FullPdfDocument({ url, title }: { url: string; title: string }) {
+    const containerRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const containerElement = containerRef.current;
+        if (!containerElement) return;
+        const container = containerElement;
+
+        let cancelled = false;
+        let loadingTask: { destroy: () => Promise<void> } | undefined;
+        const renderTasks: Array<{ cancel: () => void }> = [];
+
+        async function renderDocument() {
+            try {
+                const pdfjs = await loadPdfJs();
+                if (cancelled) return;
+                const task = pdfjs.getDocument({ url });
+                loadingTask = task;
+                const pdfDocument = await task.promise;
+                if (cancelled) return;
+
+                container.replaceChildren();
+                for (let pageNumber = 1; pageNumber <= pdfDocument.numPages; pageNumber += 1) {
+                    const page = await pdfDocument.getPage(pageNumber);
+                    if (cancelled) return;
+                    const baseViewport = page.getViewport({ scale: 1 });
+                    const scale = container.clientWidth / baseViewport.width;
+                    const viewport = page.getViewport({ scale });
+                    const canvas = window.document.createElement('canvas');
+                    canvas.setAttribute('aria-label', `${title} page ${pageNumber}`);
+                    canvas.style.width = '100%';
+                    canvas.style.height = 'auto';
+                    canvas.style.display = 'block';
+                    canvas.width = Math.ceil(viewport.width);
+                    canvas.height = Math.ceil(viewport.height);
+                    container.appendChild(canvas);
+
+                    const context = canvas.getContext('2d');
+                    if (!context) throw new Error('The browser could not render this PDF.');
+                    const renderTask = page.render({
+                        canvas,
+                        canvasContext: context,
+                        viewport,
+                    });
+                    renderTasks.push(renderTask);
+                    await renderTask.promise;
+                }
+            } catch (error) {
+                if (!cancelled) console.error(`Rendering "${title}" failed:`, error);
+            }
+        }
+
+        void renderDocument();
+        return () => {
+            cancelled = true;
+            renderTasks.forEach(task => task.cancel());
+            void loadingTask?.destroy();
+        };
+    }, [title, url]);
+
+    return (
+        <div
+            ref={containerRef}
+            className="w-full overflow-hidden rounded-2xl border border-primary/15 bg-white"
+        />
+    );
 }
 
 /**
@@ -245,13 +323,10 @@ export default function OpportunityDetail() {
                                             <h2 className="font-serif text-2xl font-bold text-primary">
                                                 Church League Softball Flyer
                                             </h2>
-                                            <div className="overflow-hidden rounded-2xl border border-primary/15 bg-white shadow-sm">
-                                                <iframe
-                                                    src={`${opportunity.flyerUrl}#view=FitH`}
-                                                    title="Church League Softball flyer preview"
-                                                    className="h-[720px] w-full"
-                                                />
-                                            </div>
+                                            <FullPdfDocument
+                                                url={opportunity.flyerUrl}
+                                                title="Church League Softball flyer"
+                                            />
                                             <a
                                                 href={opportunity.flyerUrl}
                                                 target="_blank"
