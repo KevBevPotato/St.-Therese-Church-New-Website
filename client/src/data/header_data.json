@@ -40,6 +40,10 @@
         },
         { "href": "/connect-groups", "label": "Connect Groups" },
         { "href": "/faith-formation", "label": "Wednesday Family Faith Formation" },
+        {
+          "href": "/church-league-softball",
+          "label": "Church League Softball"
+        },
         { "href": "/sacraments", "label": "Sacraments" },
         { "href": "/need-help", "label": "Need Help" },
         {

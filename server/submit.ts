@@ -95,6 +95,7 @@ const ALLOWED_INTEREST_IDS = new Set([
   "altar-society",
   "knights-of-columbus",
   "catholic-daughters",
+  "church-league-softball",
 ]);
 const ALLOWED_FIELDS = new Set([
   "form_type",
@@ -143,6 +144,14 @@ const ALLOWED_FIELDS = new Set([
   "participant_name",
   "participant_grade",
   "guardian_name",
+  "softball_first_name",
+  "softball_last_name",
+  "softball_email",
+  "softball_phone",
+  "has_bat",
+  "has_glove",
+  "friend_recommendations",
+  "extra_items",
   "number_of_children",
   "father_full_name",
   "father_religion",
@@ -662,7 +671,10 @@ export function validateBody(bodyValue: unknown): {
       break;
     case "interest":
     case "faith_formation":
-      tab = "Get Involved";
+      tab =
+        getString(body, "context_opportunity") === "church-league-softball"
+          ? "Church Softball Interest Form"
+          : "Get Involved";
       break;
     case "engagement":
       tab = ENGAGEMENT_TABS[getString(body, "engagement_type")];
@@ -686,7 +698,7 @@ export function validateBody(bodyValue: unknown): {
 async function submitToGoogleSheet(
   body: JsonObject,
   sheetTitle: string | undefined
-): Promise<void> {
+): Promise<string> {
   const email = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL_PERSONAL;
   const key = process.env.GOOGLE_PRIVATE_KEY_PERSONAL?.replace(/\\n/g, "\n");
   const sheetId = process.env.GOOGLE_SHEET_ID_PERSONAL;
@@ -957,6 +969,102 @@ async function submitToGoogleSheet(
       }
     }
   }
+  return sheet.title;
+}
+
+async function sendMicrosoft365Notification(tabName: string): Promise<void> {
+  const tenantId = process.env.MICROSOFT_TENANT_ID;
+  const clientId = process.env.MICROSOFT_CLIENT_ID;
+  const clientSecret = process.env.MICROSOFT_CLIENT_SECRET;
+  const sender = process.env.MICROSOFT_SENDER_EMAIL;
+  const recipient = process.env.MICROSOFT_NOTIFICATION_EMAIL;
+  const membershipCcRecipient =
+    process.env.MICROSOFT_MEMBERSHIP_NOTIFICATION_CC_EMAIL ||
+    "melanie.karp@strcstaff.org";
+  const membershipSheetUrl =
+    process.env.MICROSOFT_MEMBERSHIP_SHEET_URL ||
+    "https://docs.google.com/spreadsheets/d/1BOmrNFTeqQ2bcy6O5aTxhMSmOFKj2i8RsMmI6N6tgW0/edit";
+
+  if (!tenantId || !clientId || !clientSecret || !sender || !recipient) {
+    console.warn("Microsoft 365 notification is not configured.", {
+      reason: "missing_microsoft_365_configuration",
+    });
+    return;
+  }
+
+  try {
+    const tokenResponse = await fetch(
+      `https://login.microsoftonline.com/${encodeURIComponent(tenantId)}/oauth2/v2.0/token`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          grant_type: "client_credentials",
+          client_id: clientId,
+          client_secret: clientSecret,
+          scope: "https://graph.microsoft.com/.default",
+        }),
+      }
+    );
+    const tokenPayload = (await tokenResponse.json()) as {
+      access_token?: string;
+      error?: string;
+      error_description?: string;
+    };
+    if (!tokenResponse.ok || !tokenPayload.access_token) {
+      throw new Error(
+        tokenPayload.error_description || tokenPayload.error || "Token request failed."
+      );
+    }
+
+    const isMembershipSubmission = tabName === "Parish Registrations";
+    const ccRecipients =
+      isMembershipSubmission && membershipCcRecipient
+        ? [{ emailAddress: { address: membershipCcRecipient } }]
+        : [];
+    const notificationBody =
+      isMembershipSubmission && membershipSheetUrl
+        ? `A new submission was received in the "Parish Registrations" tab. You can view the sheet <a href="${membershipSheetUrl}">here</a>.`
+        : `A new submission was received in the "${tabName}" tab.`;
+
+    const sendResponse = await fetch(
+      `https://graph.microsoft.com/v1.0/users/${encodeURIComponent(sender)}/sendMail`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${tokenPayload.access_token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          message: {
+            subject: "New website form submission",
+            body: {
+              contentType:
+                isMembershipSubmission && membershipSheetUrl ? "HTML" : "Text",
+              content: notificationBody,
+            },
+            toRecipients: [{ emailAddress: { address: recipient } }],
+            ccRecipients,
+          },
+          saveToSentItems: true,
+        }),
+      }
+    );
+    if (!sendResponse.ok) {
+      const responseText = await sendResponse.text();
+      throw new Error(
+        `Microsoft Graph sendMail failed (${sendResponse.status}): ${responseText}`
+      );
+    }
+    console.info("Microsoft 365 form submission notification sent.", {
+      targetTab: tabName,
+    });
+  } catch (error) {
+    console.error("Microsoft 365 form submission notification failed.", {
+      targetTab: tabName,
+      reason: error instanceof Error ? error.message : "unexpected_error",
+    });
+  }
 }
 
 export default async function handler(
@@ -1009,7 +1117,11 @@ export default async function handler(
   }
 
   try {
-    await submitToGoogleSheet(validation.body, validation.tab);
+    const targetTab = await submitToGoogleSheet(
+      validation.body,
+      validation.tab
+    );
+    await sendMicrosoft365Notification(targetTab);
     respond(response, 200, { success: true });
   } catch (error) {
     console.error("Form submission failed.", {

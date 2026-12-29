@@ -28,6 +28,8 @@ export default function InterestSignupModal({
   const [errorMessage, setErrorMessage] = useState("");
   const { reviewSubmission, reviewDialog } = useSubmissionReview();
   const isFaithFormation = request?.id === "wednesday-faith-formation";
+  const isChurchLeagueSoftball =
+    request?.id === "church-league-softball";
 
   useEffect(() => {
     setKind(
@@ -49,11 +51,23 @@ export default function InterestSignupModal({
 
     const form = event.currentTarget;
     const formData = new FormData(form);
+    const softballFirstName = String(
+      formData.get("softball_first_name") ?? ""
+    ).trim();
+    const softballLastName = String(
+      formData.get("softball_last_name") ?? ""
+    ).trim();
     const payload: Record<string, string> = {
       website: String(formData.get("website") ?? ""),
-      from_name: String(formData.get("from_name") ?? "").trim(),
-      from_email: String(formData.get("from_email") ?? "").trim(),
-      from_phone: String(formData.get("from_phone") ?? "").trim(),
+      from_name: isChurchLeagueSoftball
+        ? `${softballFirstName} ${softballLastName}`.trim()
+        : String(formData.get("from_name") ?? "").trim(),
+      from_email: isChurchLeagueSoftball
+        ? String(formData.get("softball_email") ?? "").trim()
+        : String(formData.get("from_email") ?? "").trim(),
+      from_phone: isChurchLeagueSoftball
+        ? String(formData.get("softball_phone") ?? "").trim()
+        : String(formData.get("from_phone") ?? "").trim(),
       interest: request.title,
       context_opportunity: request.id,
       signup_kind: kind,
@@ -62,6 +76,20 @@ export default function InterestSignupModal({
       participant_name: String(formData.get("participant_name") ?? "").trim(),
       participant_grade: String(formData.get("participant_grade") ?? ""),
       guardian_name: String(formData.get("guardian_name") ?? "").trim(),
+      softball_first_name: softballFirstName,
+      softball_last_name: softballLastName,
+      softball_email: isChurchLeagueSoftball
+        ? String(formData.get("softball_email") ?? "").trim()
+        : "",
+      softball_phone: isChurchLeagueSoftball
+        ? String(formData.get("softball_phone") ?? "").trim()
+        : "",
+      has_bat: String(formData.get("has_bat") ?? ""),
+      has_glove: String(formData.get("has_glove") ?? ""),
+      friend_recommendations: String(
+        formData.get("friend_recommendations") ?? ""
+      ).trim(),
+      extra_items: String(formData.get("extra_items") ?? "").trim(),
     };
 
     reviewSubmission(request.title, payload, async () => {
@@ -183,6 +211,114 @@ export default function InterestSignupModal({
                   </fieldset>
                 )}
 
+                {isChurchLeagueSoftball ? (
+                  <div className="space-y-5">
+                    <p className="text-sm text-muted-foreground">
+                      St. Thérèse 2027 Summer Church League Softball Signup
+                    </p>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <label className="text-sm font-medium text-foreground">
+                        First Name? *
+                        <input
+                          className={inputClassName}
+                          name="softball_first_name"
+                          required
+                          maxLength={200}
+                          autoComplete="given-name"
+                        />
+                      </label>
+                      <label className="text-sm font-medium text-foreground">
+                        Last Name? *
+                        <input
+                          className={inputClassName}
+                          name="softball_last_name"
+                          required
+                          maxLength={200}
+                          autoComplete="family-name"
+                        />
+                      </label>
+                      <label className="text-sm font-medium text-foreground">
+                        Email? *
+                        <input
+                          className={inputClassName}
+                          name="softball_email"
+                          type="email"
+                          required
+                          maxLength={200}
+                          autoComplete="email"
+                        />
+                      </label>
+                      <label className="text-sm font-medium text-foreground">
+                        Phone #? *
+                        <input
+                          className={inputClassName}
+                          name="softball_phone"
+                          type="tel"
+                          required
+                          maxLength={80}
+                          autoComplete="tel"
+                        />
+                      </label>
+                    </div>
+
+                    {[
+                      {
+                        name: "has_bat",
+                        question:
+                          "Do you have a bat? (if not, we can figure out how many we would need to get)",
+                      },
+                      {
+                        name: "has_glove",
+                        question:
+                          "Do you have a glove? (if not, we can figure out how many we would need to get)",
+                      },
+                    ].map(field => (
+                      <fieldset key={field.name} className="space-y-2">
+                        <legend className="text-sm font-medium text-foreground">
+                          {field.question} *
+                        </legend>
+                        <div className="flex gap-6">
+                          {["Yes", "No"].map(value => (
+                            <label
+                              key={value}
+                              className="flex items-center gap-2 text-sm"
+                            >
+                              <input
+                                type="radio"
+                                name={field.name}
+                                value={value}
+                                required
+                                className="accent-primary"
+                              />
+                              {value}
+                            </label>
+                          ))}
+                        </div>
+                      </fieldset>
+                    ))}
+
+                    <label className="block text-sm font-medium text-foreground">
+                      Do you have any friends you would recommend we reach out
+                      to to ask? Let us know name, contact info, and if you want
+                      them to know who suggested them to us (you can choose to be
+                      an anonymous suggester!) (optional)
+                      <textarea
+                        className={`${inputClassName} min-h-24 resize-y`}
+                        name="friend_recommendations"
+                        maxLength={1000}
+                      />
+                    </label>
+                    <label className="block text-sm font-medium text-foreground">
+                      Do you have extra items (or even want to donate) to St.
+                      Therese Church? If so, what? (optional)
+                      <textarea
+                        className={`${inputClassName} min-h-24 resize-y`}
+                        name="extra_items"
+                        maxLength={1000}
+                      />
+                    </label>
+                  </div>
+                ) : (
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className="text-sm font-medium text-foreground">
                     Your name
@@ -284,6 +420,7 @@ export default function InterestSignupModal({
                     />
                   </label>
                 </div>
+                )}
 
                 <p className="text-xs leading-relaxed text-muted-foreground">
                   Your information will be used by parish staff to follow up

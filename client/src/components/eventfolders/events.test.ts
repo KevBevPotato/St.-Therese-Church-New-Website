@@ -197,17 +197,15 @@ describe("generateRecurringEventsForMonth", () => {
         "Immaculate Conception Mass | 7:30am",
         "NO 7:30 AM MASS",
         "Christmas Mass | 9am",
-        "Solemnity of Mary Mass | 5:30pm",
       ])
-    );
-    expect(januaryEvents.map(event => event.title)).toContain(
-      "Solemnity of Mary Mass | 8:30am"
     );
     expect(staticEvents.map(event => event.title)).toEqual(
       expect.arrayContaining([
         "Christmas Eve Mass | 4pm",
         "Christmas Eve Mass | 9pm",
         "Immaculate Conception Mass | 7pm",
+        "Solemnity of Mary Mass | 5:30pm",
+        "Solemnity of Mary Mass | 8:30am",
       ])
     );
   });

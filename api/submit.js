@@ -7920,12 +7920,12 @@ __export(src_exports, {
   Response: () => Response2,
   blobFrom: () => blobFrom,
   blobFromSync: () => blobFromSync,
-  default: () => fetch,
+  default: () => fetch2,
   fileFrom: () => fileFrom,
   fileFromSync: () => fileFromSync,
   isRedirect: () => isRedirect
 });
-async function fetch(url, options_) {
+async function fetch2(url, options_) {
   return new Promise((resolve, reject) => {
     const request = new Request2(url, options_);
     const { parsedURL, options } = getNodeRequestOptions(request);
@@ -8057,7 +8057,7 @@ async function fetch(url, options_) {
             if (responseReferrerPolicy) {
               requestOptions.referrerPolicy = responseReferrerPolicy;
             }
-            resolve(fetch(new Request2(locationURL, requestOptions)));
+            resolve(fetch2(new Request2(locationURL, requestOptions)));
             finalize();
             return;
           }
@@ -19255,8 +19255,8 @@ async function timeout(request, init, abortController, options) {
         abortController?.abort();
         reject(new TimeoutError(request));
       }, options.timeout);
-      const { fetch: fetch2 } = options;
-      fetch2(request, init).then((response) => {
+      const { fetch: fetch3 } = options;
+      fetch3(request, init).then((response) => {
         if (timedOut2) {
           cancelBody(response);
           return;
@@ -19604,7 +19604,7 @@ var validateTimeoutOption = (value, name) => {
     throw new RangeError(`The \`${name}\` option cannot be greater than ${maxSafeTimeout}`);
   }
 };
-var withAttemptDefaults = ({ throwHttpErrors = true, timeout: timeout2 = 1e4, fetch: fetch2 = globalThis.fetch.bind(globalThis) }) => ({ throwHttpErrors, timeout: timeout2, fetch: fetch2 });
+var withAttemptDefaults = ({ throwHttpErrors = true, timeout: timeout2 = 1e4, fetch: fetch3 = globalThis.fetch.bind(globalThis) }) => ({ throwHttpErrors, timeout: timeout2, fetch: fetch3 });
 var validateCallbackOptions = (options) => {
   for (const key of ["parseJson", "stringifyJson", "fetch", "onDownloadProgress", "onUploadProgress"]) {
     if (options[key] !== void 0 && typeof options[key] !== "function") {
@@ -20317,10 +20317,10 @@ var Ky = class _Ky {
     }
     try {
       const effectiveTimeout = this.#getEffectiveTimeout();
-      const { fetch: fetch2 } = this.#options;
-      const response = effectiveTimeout === void 0 ? await fetch2(request, nonRequestOptions) : await timeout(request, nonRequestOptions, this.#abortController, {
+      const { fetch: fetch3 } = this.#options;
+      const response = effectiveTimeout === void 0 ? await fetch3(request, nonRequestOptions) : await timeout(request, nonRequestOptions, this.#abortController, {
         timeout: effectiveTimeout,
-        fetch: fetch2
+        fetch: fetch3
       });
       if (!isResponse(response)) {
         throw new TypeError("The `fetch` option must resolve with a `Response`");
@@ -20370,7 +20370,7 @@ var Ky = class _Ky {
   }
   #getNormalizedOptions() {
     if (!this.#cachedNormalizedOptions) {
-      const { hooks, json, parseJson, stringifyJson, searchParams, timeout: timeout2, totalTimeout, maxResponseSize, throwHttpErrors, fetch: fetch2, ...normalizedOptions } = this.#options;
+      const { hooks, json, parseJson, stringifyJson, searchParams, timeout: timeout2, totalTimeout, maxResponseSize, throwHttpErrors, fetch: fetch3, ...normalizedOptions } = this.#options;
       this.#cachedNormalizedOptions = Object.freeze(normalizedOptions);
     }
     return this.#cachedNormalizedOptions;
@@ -23792,7 +23792,8 @@ var ALLOWED_INTEREST_IDS = /* @__PURE__ */ new Set([
   "st-vincent-de-paul-food-drive",
   "altar-society",
   "knights-of-columbus",
-  "catholic-daughters"
+  "catholic-daughters",
+  "church-league-softball"
 ]);
 var ALLOWED_FIELDS = /* @__PURE__ */ new Set([
   "form_type",
@@ -23841,6 +23842,14 @@ var ALLOWED_FIELDS = /* @__PURE__ */ new Set([
   "participant_name",
   "participant_grade",
   "guardian_name",
+  "softball_first_name",
+  "softball_last_name",
+  "softball_email",
+  "softball_phone",
+  "has_bat",
+  "has_glove",
+  "friend_recommendations",
+  "extra_items",
   "number_of_children",
   "father_full_name",
   "father_religion",
@@ -24243,7 +24252,7 @@ function validateBody(bodyValue) {
       break;
     case "interest":
     case "faith_formation":
-      tab = "Get Involved";
+      tab = getString(body, "context_opportunity") === "church-league-softball" ? "Church Softball Interest Form" : "Get Involved";
       break;
     case "engagement":
       tab = ENGAGEMENT_TABS[getString(body, "engagement_type")];
@@ -24506,6 +24515,82 @@ async function submitToGoogleSheet(body, sheetTitle) {
       }
     }
   }
+  return sheet.title;
+}
+async function sendMicrosoft365Notification(tabName) {
+  const tenantId = process.env.MICROSOFT_TENANT_ID;
+  const clientId = process.env.MICROSOFT_CLIENT_ID;
+  const clientSecret = process.env.MICROSOFT_CLIENT_SECRET;
+  const sender = process.env.MICROSOFT_SENDER_EMAIL;
+  const recipient = process.env.MICROSOFT_NOTIFICATION_EMAIL;
+  const membershipCcRecipient = process.env.MICROSOFT_MEMBERSHIP_NOTIFICATION_CC_EMAIL || "melanie.karp@strcstaff.org";
+  const membershipSheetUrl = process.env.MICROSOFT_MEMBERSHIP_SHEET_URL || "https://docs.google.com/spreadsheets/d/1BOmrNFTeqQ2bcy6O5aTxhMSmOFKj2i8RsMmI6N6tgW0/edit";
+  if (!tenantId || !clientId || !clientSecret || !sender || !recipient) {
+    console.warn("Microsoft 365 notification is not configured.", {
+      reason: "missing_microsoft_365_configuration"
+    });
+    return;
+  }
+  try {
+    const tokenResponse = await fetch(
+      `https://login.microsoftonline.com/${encodeURIComponent(tenantId)}/oauth2/v2.0/token`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          grant_type: "client_credentials",
+          client_id: clientId,
+          client_secret: clientSecret,
+          scope: "https://graph.microsoft.com/.default"
+        })
+      }
+    );
+    const tokenPayload = await tokenResponse.json();
+    if (!tokenResponse.ok || !tokenPayload.access_token) {
+      throw new Error(
+        tokenPayload.error_description || tokenPayload.error || "Token request failed."
+      );
+    }
+    const isMembershipSubmission = tabName === "Parish Registrations";
+    const ccRecipients = isMembershipSubmission && membershipCcRecipient ? [{ emailAddress: { address: membershipCcRecipient } }] : [];
+    const notificationBody = isMembershipSubmission && membershipSheetUrl ? `A new submission was received in the "Parish Registrations" tab. You can view the sheet <a href="${membershipSheetUrl}">here</a>.` : `A new submission was received in the "${tabName}" tab.`;
+    const sendResponse = await fetch(
+      `https://graph.microsoft.com/v1.0/users/${encodeURIComponent(sender)}/sendMail`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${tokenPayload.access_token}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: {
+            subject: "New website form submission",
+            body: {
+              contentType: isMembershipSubmission && membershipSheetUrl ? "HTML" : "Text",
+              content: notificationBody
+            },
+            toRecipients: [{ emailAddress: { address: recipient } }],
+            ccRecipients
+          },
+          saveToSentItems: true
+        })
+      }
+    );
+    if (!sendResponse.ok) {
+      const responseText = await sendResponse.text();
+      throw new Error(
+        `Microsoft Graph sendMail failed (${sendResponse.status}): ${responseText}`
+      );
+    }
+    console.info("Microsoft 365 form submission notification sent.", {
+      targetTab: tabName
+    });
+  } catch (error) {
+    console.error("Microsoft 365 form submission notification failed.", {
+      targetTab: tabName,
+      reason: error instanceof Error ? error.message : "unexpected_error"
+    });
+  }
 }
 async function handler(request, response) {
   response.setHeader("Cache-Control", "no-store");
@@ -24542,7 +24627,11 @@ async function handler(request, response) {
     return;
   }
   try {
-    await submitToGoogleSheet(validation.body, validation.tab);
+    const targetTab = await submitToGoogleSheet(
+      validation.body,
+      validation.tab
+    );
+    await sendMicrosoft365Notification(targetTab);
     respond(response, 200, { success: true });
   } catch (error) {
     console.error("Form submission failed.", {

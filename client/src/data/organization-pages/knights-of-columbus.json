@@ -2,16 +2,34 @@
   "founded": 1900,
   "audience": "Catholic Men of the Parish",
   "joinUrl": "https://www.kofc.org/join-kofc/",
+  "gallery": [
+    {
+      "photo": "/uploads/KoC Coats 4 Kids.jpg",
+      "caption": "Coats for Kids",
+      "showInCarousel": false
+    }
+  ],
   "newsletters": [
     {
       "title": "October 2026",
       "pdfUrl": "/uploads/10-oct-26-newsletter.pdf",
       "expiresOn": "2026-10-31"
+    },
+    {
+      "title": "November 2026",
+      "pdfUrl": "/uploads/KoC November Newsletter.pdf",
+      "expiresOn": "2026-11-30"
+    },
+    {
+      "title": "December 2026",
+      "pdfUrl": "/uploads/KoC December Newsletter.pdf",
+      "expiresOn": "2026-12-31"
     }
   ],
   "name": "Knights of Columbus",
   "contactName": "Grand Knight: Doug Keyser",
   "contactPhone": "",
+  "hideMembersSection": true,
   "tagline": "Charity, Unity, Fraternity, and Patriotism",
   "meetingSchedule": "2nd Monday of each month",
   "audienceTag": "Men's",

@@ -494,6 +494,25 @@
         "join"
       ],
       "description": "Join us for prayer, fellowship, and planning charitable works."
+    },
+    {
+      "signUpLinks": [],
+      "contactName": "Bobby Myers",
+      "contactPhone": "(605) 342-1556",
+      "contactEmail": "bobby@strcstaff.org",
+      "organization": "St. Thérèse Parish",
+      "title": "Church League Softball",
+      "landingPageTitle": "Church League Softball",
+      "landingPageDescription": "Interested in playing or learning more about St. Thérèse Church League Softball? Details will be shared as they become available.",
+      "flyerUrl": "/uploads/Church%20League%20Softball.pdf",
+      "tags": [
+        "Parish Events"
+      ],
+      "id": "church-league-softball",
+      "categories": [
+        "join"
+      ],
+      "description": "Share your interest in St. Thérèse Church League Softball. More information will be shared as it becomes available."
     }
   ]
 }

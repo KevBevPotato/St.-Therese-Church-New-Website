@@ -3,6 +3,14 @@
   "description": "Browse flyers for upcoming and recurring parish events.",
   "posters": [
     {
+      "title": "St. Therese 2027 Summer Church League Softball",
+      "mediaUrl": "/uploads/Church%20League%20Softball.pdf",
+      "category": "upcoming",
+      "startsOn": "2026-12-28",
+      "expiresOn": "2027-09-30",
+      "description": "2027 summer church league softball signup information."
+    },
+    {
       "title": "Advent Reconciliation",
       "mediaUrl": "/uploads/Advent%20Reconciliation.jpg",
       "category": "upcoming",
@@ -24,11 +32,11 @@
       "expiresOn": "2026-12-14"
     },
     {
-      "title": "Christmas Carol 12 20 26",
+      "title": "Christmas Cantata",
       "mediaUrl": "/uploads/Christmas%20carol%2012-20-26.jpg",
       "category": "upcoming",
       "startsOn": "2026-12-01",
-      "expiresOn": "2026-12-21"
+      "expiresOn": "2026-12-20"
     },
     {
       "title": "Christmas Mass Times",
@@ -132,6 +140,36 @@
       "title": "After Cana Date Nights",
       "mediaUrl": "/uploads/after-cana-date-nights.pdf",
       "startsOn": "2026-12-21"
+    },
+    {
+      "category": "recurring",
+      "isHidden": false,
+      "mediaUrl": "/uploads/knights-of-columbus-1-.pdf",
+      "title": "Knights of Columbus",
+      "startsOn": "2026-12-21"
+    },
+    {
+      "category": "upcoming",
+      "isHidden": false,
+      "mediaUrl": "/uploads/mother-of-god-1-1-27.jpg",
+      "title": "Solemnity of Mary Theotokos",
+      "startsOn": "2026-12-28",
+      "expiresOn": "2027-01-02"
+    },
+    {
+      "category": "recurring",
+      "isHidden": false,
+      "mediaUrl": "/uploads/into-the-breach-1-31-27.jpg",
+      "title": "Into the Breach Study",
+      "startsOn": "2026-12-28"
+    },
+    {
+      "category": "upcoming",
+      "isHidden": false,
+      "mediaUrl": "/uploads/life-inc-winter-1-7-27.jpg",
+      "title": "Life Inc Free Adult Classes",
+      "startsOn": "2026-12-28",
+      "expiresOn": "2027-02-26"
     }
   ]
 }
