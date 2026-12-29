@@ -30,7 +30,7 @@ public_folder: "/uploads"
 
 collections:
   - name: "homepage"
-    label: "Home (/)"
+    label: "Home"
     files:
       - file: "client/src/data/hero_data.json"
         label: "Hero Video & Text Options"
@@ -403,7 +403,7 @@ collections:
               required: false,
             }
   - name: "staff"
-    label: "About & Staff (/about)"
+    label: "About & Staff"
     files:
       - file: "client/src/data/staff_data.json"
         label: "Staff Directory"
@@ -531,7 +531,7 @@ collections:
                   required: false,
                 }
   - name: "one_time_events"
-    label: "Home (/): Parish Events — One-Time"
+    label: "Parish Events — One-Time: Individual one-time event entries"
     folder: "client/src/components/eventfolders/one-time-events"
     create: true
     extension: "json"
@@ -699,7 +699,7 @@ collections:
           - { label: "Answer", name: "answer", widget: "markdown" , required: false }
 
   - name: "recurring_events"
-    label: "Home (/): Parish Events — Recurring"
+    label: "Parish Events — Recurring: Individual recurring event entries"
     folder: "client/src/components/eventfolders/recurring-events"
     create: true
     extension: "json"
@@ -879,7 +879,7 @@ collections:
             }
 
   - name: "bulletins"
-    label: "Bulletins (/bulletin)"
+    label: "Bulletins"
     files:
       - file: "client/src/data/bulletins_data.json"
         label: "Weekly Bulletins"
@@ -1085,7 +1085,7 @@ collections:
                   required: false,
                 }
   - name: "resources"
-    label: "Resources (/resources)"
+    label: "Resources"
     files:
       - file: "client/src/data/resources_data.json"
         label: "Resource Categories and Cards"
@@ -1325,7 +1325,7 @@ collections:
                           required: false,
                         }
   - name: "faith_formation"
-    label: "Faith Formation (/faith-formation)"
+    label: "Wednesday Faith Formation"
     files:
       - file: "client/src/data/faith-formation.json"
         label: "Wednesday Faith Formation Programs"
@@ -1674,7 +1674,7 @@ collections:
                       required: false,
                     }
   - name: "get_involved"
-    label: "Get Involved (/get-involved)"
+    label: "Get Involved"
     files:
       - file: "client/src/data/get-involved_data.json"
         label: "Get Involved and Ways to Serve"
@@ -2305,7 +2305,7 @@ collections:
               - { label: "Link URL (optional)", name: "linkUrl", widget: "string", required: false }
               - { label: "Include in carousel", name: "showInCarousel", widget: "boolean", default: true, required: false }
   - name: "organizations"
-    label: "Organizations (/join-an-organization)"
+    label: "Organizations"
     folder: "client/src/data/organization-pages"
     create: false
     summary: "{{name}}"
