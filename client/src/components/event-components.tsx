@@ -29,8 +29,7 @@ export function CalendarCellEvent({
   return (
     <button
       onClick={(e) => onEventClick(e, event)}
-      /* REMOVED 'flex-1' and ADDED 'h-fit' so it doesn't stretch to fill the day */
-      className={`h-fit block w-full rounded px-1 py-0.5 text-left whitespace-normal break-words ${colors.bg} border-l-2 ${colors.border} ${colors.labelColor} hover:brightness-95 transition-all font-bold ${isPast ? 'opacity-30' : 'opacity-100'} leading-tight ${fontSize}`}
+      className={`block min-h-0 flex-1 w-full rounded px-1 py-0.5 text-left whitespace-normal break-words ${colors.bg} border-l-2 ${colors.border} ${colors.labelColor} hover:brightness-95 transition-all font-bold ${isPast ? 'opacity-30' : 'opacity-100'} leading-tight ${fontSize}`}
       title={`${event.time}: ${event.title}`}
     >
       {event.title}

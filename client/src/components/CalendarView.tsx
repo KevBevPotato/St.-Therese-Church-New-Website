@@ -125,7 +125,7 @@ export function CalendarView({
                   </button>
                 )}
               </div>
-              <div className="flex flex-col space-y-0.5 pointer-events-auto">
+              <div className="flex min-h-0 flex-1 flex-col space-y-0.5 pointer-events-auto overflow-y-auto [&::-webkit-scrollbar]:hidden">
                 {events.map(event => (
                   <CalendarCellEvent key={event.id} event={event} isPast={isPast} fontSize={fontSize} onEventClick={onEventClick} />
                 ))}
