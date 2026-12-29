@@ -223,7 +223,7 @@ function EventSlideshow({
   posters: EventGalleryPoster[];
   category: EventGallerySection;
 }) {
-  const [view, setView] = useState<"carousel" | "grid">("carousel");
+  const [view, setView] = useState<"carousel" | "grid">("grid");
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   useEffect(() => {
