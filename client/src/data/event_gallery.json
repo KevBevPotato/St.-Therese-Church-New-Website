@@ -88,7 +88,7 @@
       "mediaUrl": "/uploads/St%20John%20order%20form.jpg",
       "category": "upcoming",
       "startsOn": "2026-12-01",
-      "expiresOn": "2026-12-16"
+      "expiresOn": ""
     },
     {
       "category": "upcoming",
@@ -157,7 +157,7 @@
       "expiresOn": "2027-01-02"
     },
     {
-      "category": "recurring",
+      "category": "upcoming",
       "isHidden": false,
       "mediaUrl": "/uploads/into-the-breach-1-31-27.jpg",
       "title": "Into the Breach Study",
@@ -170,6 +170,72 @@
       "title": "Life Inc Free Adult Classes",
       "startsOn": "2026-12-28",
       "expiresOn": "2027-02-26"
+    },
+    {
+      "category": "recurring",
+      "isHidden": false,
+      "mediaUrl": "/uploads/caramel-rolls.jpg",
+      "startsOn": "2026-12-28",
+      "title": "Damascus Fundraisers"
+    },
+    {
+      "category": "recurring",
+      "isHidden": false,
+      "title": "Light of Mine Ranch",
+      "mediaUrl": "/uploads/light-of-mine-ranch.pdf",
+      "startsOn": "2026-12-29"
+    },
+    {
+      "category": "recurring",
+      "isHidden": false,
+      "title": "Seminarians of Rapid City",
+      "mediaUrl": "/uploads/seminarians.jpg",
+      "startsOn": "2026-12-29"
+    },
+    {
+      "category": "recurring",
+      "isHidden": false,
+      "title": "Mom's Group",
+      "mediaUrl": "/uploads/mom-sgroup.pdf",
+      "startsOn": "2026-12-29"
+    },
+    {
+      "category": "upcoming",
+      "isHidden": false,
+      "title": "Radiate",
+      "mediaUrl": "/uploads/radiate.jpg",
+      "startsOn": "2026-12-29",
+      "expiresOn": "2027-03-02"
+    },
+    {
+      "category": "upcoming",
+      "isHidden": false,
+      "mediaUrl": "/uploads/refuel-2027-poster.pdf",
+      "title": "Refuel Retreat",
+      "startsOn": "2026-12-29",
+      "expiresOn": "2027-01-24"
+    },
+    {
+      "category": "upcoming",
+      "isHidden": false,
+      "title": "Rooted Regional Recharge",
+      "mediaUrl": "/uploads/regional-recharge.jpg",
+      "startsOn": "2026-12-29",
+      "expiresOn": "2027-04-11"
+    },
+    {
+      "category": "recurring",
+      "isHidden": false,
+      "title": "ND Come & See",
+      "mediaUrl": "/uploads/ndcome-see.pdf",
+      "startsOn": "2026-12-29"
+    },
+    {
+      "category": "recurring",
+      "isHidden": false,
+      "mediaUrl": "/uploads/bh-catholic-women-group.pdf",
+      "title": "BH Catholic Women's Group",
+      "startsOn": "2026-12-29"
     }
   ]
 }
