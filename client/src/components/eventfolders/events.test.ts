@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
+  compareCalendarEventsChronologically,
   generateRecurringEventsForMonth,
   recurringEventForDate,
   recurringEventsForDate,
   staticEvents,
 } from "./events";
+import type { CalendarEvent } from "./types";
 
 const recurringRule = {
   id: "weekday-mass",
@@ -14,6 +16,27 @@ const recurringRule = {
   categories: [{ category: "sacramental" }],
   description: "Weekday Mass.",
 };
+
+describe("compareCalendarEventsChronologically", () => {
+  it("sorts events by their actual date and time", () => {
+    const event = (id: string, title: string, time: string): CalendarEvent => ({
+      id,
+      title,
+      time,
+      date: new Date(`2027-01-02T${time}`),
+      location: "",
+      categories: ["sacramental"],
+    });
+
+    const events = [
+      event("mass", "Daily Mass", "08:00:00"),
+      event("holy-hour", "Holy Hour", "07:00:00"),
+    ];
+
+    expect(events.sort(compareCalendarEventsChronologically).map(({ title }) => title))
+      .toEqual(["Holy Hour", "Daily Mass"]);
+  });
+});
 
 describe("recurringEventForDate", () => {
   it("applies only the date-specific details and inherits the rest", () => {

@@ -1,12 +1,13 @@
 import { useState, useMemo } from 'react';
 import { Calendar as CalendarIcon, ChevronLeft, ChevronRight, Clock, ExternalLink, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Switch } from '@/components/ui/switch';
 import CmsMarkdown from '@/components/CmsMarkdown';
 import { Card } from '@/components/ui/card';
 import { useLocation, useSearch, Link } from 'wouter';
 
 import { CalendarEvent, EventCategory } from './eventfolders/types';
-import { staticEvents, generateRecurringEventsForMonth, ExtendedTimeFilter, EVENT_COLORS } from './eventfolders/events';
+import { staticEvents, generateRecurringEventsForMonth, ExtendedTimeFilter, EVENT_COLORS, compareCalendarEventsChronologically } from './eventfolders/events';
 import { EventCategoryPill } from './event-components';
 import { CalendarView } from './CalendarView';
 import { EventsListView } from './EventsListView';
@@ -29,7 +30,14 @@ export default function UpcomingEventsCalendar(props: UpcomingEventsCalendarProp
   const search = useSearch();
   const calendarViewRequested = new URLSearchParams(search).get('view') === 'calendar';
   const [currentDate, setCurrentDate] = useState(new Date());
-  const [selectedTypes, setSelectedTypes] = useState<Set<EventCategory>>(new Set(Object.keys(EVENT_COLORS) as EventCategory[]));
+  const [selectedTypes, setSelectedTypes] = useState<Set<EventCategory>>(
+    new Set(
+      (Object.keys(EVENT_COLORS) as EventCategory[]).filter(
+        (category) => category !== 'sacramental'
+      )
+    )
+  );
+  const [hideUpcomingEventCards, setHideUpcomingEventCards] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [highlightedEventId, setHighlightedEventId] = useState<string | null>(null);
   const [timeFilter, setTimeFilter] = useState<ExtendedTimeFilter>('all');
@@ -59,7 +67,7 @@ export default function UpcomingEventsCalendar(props: UpcomingEventsCalendarProp
     today.setHours(0, 0, 0, 0);
     
     // Always maintain strict chronological order first
-    let list = [...filteredEvents].sort((a, b) => a.date.getTime() - b.date.getTime());
+    let list = [...filteredEvents].sort(compareCalendarEventsChronologically);
 
     const anchorDate = selectedDate;
 
@@ -108,10 +116,14 @@ export default function UpcomingEventsCalendar(props: UpcomingEventsCalendarProp
     return list;
   }, [filteredEvents, timeFilter, currentDate, eventSearchQuery, selectedDate]);
 
-  const getEventsForDay = (date: Date) => filteredEvents.filter((e) => {
-    const eDate = new Date(e.date);
-    return (eDate.getDate() === date.getDate() && eDate.getMonth() === date.getMonth() && eDate.getFullYear() === date.getFullYear());
-  });
+  const getEventsForDay = (date: Date) => filteredEvents
+    .filter((event) => {
+      const eventDate = new Date(event.date);
+      return eventDate.getDate() === date.getDate()
+        && eventDate.getMonth() === date.getMonth()
+        && eventDate.getFullYear() === date.getFullYear();
+    })
+    .sort(compareCalendarEventsChronologically);
 
   const handleDayClick = (day: Date) => {
     const normalizedDay = new Date(day);
@@ -219,18 +231,35 @@ export default function UpcomingEventsCalendar(props: UpcomingEventsCalendarProp
             ))}
           </div>
           <p className="mt-2 text-muted-foreground text-sm sm:text-base max-w-2xl lg:mx-0 mx-auto">Browse upcoming events. Use the filters below to narrow by category.</p>
+          {homeView && (
+            <div className="mt-4 flex items-center justify-center gap-3 lg:justify-start">
+              <Switch
+                id="hide-upcoming-event-cards"
+                checked={hideUpcomingEventCards}
+                onCheckedChange={setHideUpcomingEventCards}
+              />
+              <label
+                htmlFor="hide-upcoming-event-cards"
+                className="cursor-pointer text-sm font-medium text-muted-foreground"
+              >
+                Hide upcoming event cards
+              </label>
+            </div>
+          )}
         </div>
         <div className="lg:hidden w-full">
-          {calendarViewRequested && (
+          {(calendarViewRequested || (homeView && hideUpcomingEventCards)) && (
             <CalendarView currentDate={currentDate} setCurrentDate={setCurrentDate} selectedTypes={selectedTypes} setSelectedTypes={setSelectedTypes} monthDays={monthDays} emptyDaysBefore={emptyDaysBefore} getEventsForDay={getEventsForDay} onDayClick={handleDayClick} onDayHover={() => {}} onDayLeave={() => {}} onEventClick={handleEventClick} today={today} selectedDate={selectedDate} />
           )}
         </div>
-        <div className={calendarViewRequested ? 'hidden' : 'lg:hidden w-full'}>
+        <div className={calendarViewRequested || (homeView && hideUpcomingEventCards) ? 'hidden' : 'lg:hidden w-full'}>
           <EventsListView sortedUpcomingEvents={sortedUpcomingEvents} timeFilter={timeFilter} setTimeFilter={setTimeFilter} highlightedEventId={highlightedEventId} navigate={navigate} onReset={resetFilters} selectedTypes={selectedTypes} setSelectedTypes={setSelectedTypes} showCalendarLink={homeView} eventSearchQuery={eventSearchQuery} setEventSearchQuery={setEventSearchQuery} />
         </div>
-        <div className="hidden lg:grid lg:grid-cols-[1.1fr_0.9fr] gap-12 items-start w-full relative">
+        <div className={`hidden lg:grid gap-12 items-start w-full relative ${homeView && hideUpcomingEventCards ? 'lg:grid-cols-1' : 'lg:grid-cols-[1.1fr_0.9fr]'}`}>
           <CalendarView currentDate={currentDate} setCurrentDate={setCurrentDate} selectedTypes={selectedTypes} setSelectedTypes={setSelectedTypes} monthDays={monthDays} emptyDaysBefore={emptyDaysBefore} getEventsForDay={getEventsForDay} onDayClick={handleDayClick} onDayHover={() => {}} onDayLeave={() => {}} onEventClick={handleEventClick} today={today} selectedDate={selectedDate} />
-          <EventsListView sortedUpcomingEvents={sortedUpcomingEvents} timeFilter={timeFilter} setTimeFilter={setTimeFilter} highlightedEventId={highlightedEventId} navigate={navigate} onReset={resetFilters} selectedTypes={selectedTypes} setSelectedTypes={setSelectedTypes} showCalendarLink={homeView} eventSearchQuery={eventSearchQuery} setEventSearchQuery={setEventSearchQuery} />
+          {!hideUpcomingEventCards && (
+            <EventsListView sortedUpcomingEvents={sortedUpcomingEvents} timeFilter={timeFilter} setTimeFilter={setTimeFilter} highlightedEventId={highlightedEventId} navigate={navigate} onReset={resetFilters} selectedTypes={selectedTypes} setSelectedTypes={setSelectedTypes} showCalendarLink={homeView} eventSearchQuery={eventSearchQuery} setEventSearchQuery={setEventSearchQuery} />
+          )}
         </div>
       </div>
     </div>

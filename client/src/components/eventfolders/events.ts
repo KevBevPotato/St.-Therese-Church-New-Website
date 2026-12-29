@@ -194,6 +194,19 @@ export const staticEvents: CalendarEvent[] = [
     ...oneTimeEvents,
 ];
 
+export function compareCalendarEventsChronologically(
+    firstEvent: CalendarEvent,
+    secondEvent: CalendarEvent
+): number {
+    const dateComparison = firstEvent.date.getTime() - secondEvent.date.getTime();
+    if (dateComparison !== 0) return dateComparison;
+
+    const titleComparison = firstEvent.title.localeCompare(secondEvent.title);
+    return titleComparison !== 0
+        ? titleComparison
+        : firstEvent.id.localeCompare(secondEvent.id);
+}
+
 export function generateRecurringEventsForMonth(month: number, year: number): CalendarEvent[] {
     const events: CalendarEvent[] = [];
     const daysInMonth = new Date(year, month + 1, 0).getDate();
