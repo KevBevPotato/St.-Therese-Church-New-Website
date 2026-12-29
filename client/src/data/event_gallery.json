@@ -93,7 +93,7 @@
     {
       "category": "upcoming",
       "isHidden": false,
-      "mediaUrl": "/uploads/mother-s-retreat.pdf",
+      "mediaUrl": "/uploads/moms-retreat-2027-bulletin-ad_16547760170848862272-copy.jpg",
       "startsOn": "2026-12-19",
       "expiresOn": "2027-01-29",
       "title": "Mother's Retreat"
@@ -135,11 +135,12 @@
       "expiresOn": "2027-02-02"
     },
     {
-      "category": "recurring",
+      "category": "upcoming",
       "isHidden": false,
       "title": "After Cana Date Nights",
-      "mediaUrl": "/uploads/after-cana-date-nights.pdf",
-      "startsOn": "2026-12-21"
+      "mediaUrl": "/uploads/after-cana-2026-copy.jpg",
+      "startsOn": "2026-12-21",
+      "expiresOn": "2027-01-16"
     },
     {
       "category": "recurring",
@@ -236,6 +237,14 @@
       "mediaUrl": "/uploads/bh-catholic-women-group.pdf",
       "title": "BH Catholic Women's Group",
       "startsOn": "2026-12-29"
+    },
+    {
+      "category": "upcoming",
+      "isHidden": false,
+      "title": "Grief Support",
+      "mediaUrl": "/uploads/grief-support.jpg",
+      "startsOn": "2026-12-29",
+      "expiresOn": "2027-02-22"
     }
   ]
 }
