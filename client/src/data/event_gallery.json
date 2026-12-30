@@ -245,6 +245,15 @@
       "mediaUrl": "/uploads/grief-support.jpg",
       "startsOn": "2026-12-29",
       "expiresOn": "2027-02-22"
+    },
+    {
+      "category": "upcoming",
+      "isHidden": false,
+      "mediaUrl": "/uploads/strc-blood-drive.pdf",
+      "startsOn": "2026-12-30",
+      "expiresOn": "2027-01-27",
+      "description": "Click [here](https://www.canvaqr.com/RGbU-rx31x) to sign up or call the office! ",
+      "title": "Blood Drive 1.26.27"
     }
   ]
 }
