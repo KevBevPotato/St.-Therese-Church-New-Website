@@ -20,8 +20,16 @@
       {
         "date": "2026-12-01",
         "action": "override"
+      },
+      {
+        "date": "2027-01-26",
+        "action": "override",
+        "title": "Blood Drive",
+        "time": "2:30-6:30pm",
+        "location": "St. Therese Parking Lot"
       }
-    ]
+    ],
+    "endDate": "2026-12-02"
   },
   "categories": [
     {
