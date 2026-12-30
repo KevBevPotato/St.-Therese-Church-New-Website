@@ -1,0 +1,33 @@
+{
+  "isHidden": false,
+  "title": "Catholic Daughters Meeting",
+  "time": "6pm",
+  "location": "Rm 103",
+  "schedule": {
+    "startDate": "2027-01-02",
+    "recurrenceType": "monthly",
+    "ordinalWeek": "2",
+    "dayOfWeek": "Monday"
+  },
+  "description": "All ladies of the parish (18+) are members of Catholic Daughters, so please come join us!",
+  "categories": [
+    {
+      "isHidden": false,
+      "category": "meeting"
+    }
+  ],
+  "organizationTags": [
+    "catholic-daughters"
+  ],
+  "gallery": [
+    {
+      "isHidden": false,
+      "showInCarousel": true
+    }
+  ],
+  "faqItems": [
+    {
+      "isHidden": false
+    }
+  ]
+}
