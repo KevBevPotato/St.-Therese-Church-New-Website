@@ -41,6 +41,7 @@ import FeedbackButton from "./components/FeedbackButton";
 import Bulletin from "./components/Bulletin";
 import PreviousBulletins from "./components/PreviousBulletins";
 import NextWeekBulletin from "./components/NextWeekBulletin";
+import BishopsLetterForSpanishMass from "./pages/BishopsLetterForSpanishMass";
 import UpcomingEventsCalendar from "./components/UpcomingEventsCalendar";
 import EventDetail from "./pages/EventDetail";
 import MonthlyCalendarArchive from "./pages/MonthlyCalendarArchive";
@@ -124,6 +125,10 @@ function Router() {
       <Route path={"/bulletin"} component={Bulletin} />
       <Route path={"/bulletin/previous"} component={PreviousBulletins} />
       <Route path={"/bulletin/next"} component={NextWeekBulletin} />
+      <Route
+        path={"/Bishops-Letter-for-Spanish-Mass"}
+        component={BishopsLetterForSpanishMass}
+      />
 
       <Route path={"/sacraments"} component={Sacraments} />
       <Route path={"/resources"} component={Resources} />

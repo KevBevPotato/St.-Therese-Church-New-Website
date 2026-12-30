@@ -103,7 +103,14 @@ export default function Bulletin() {
             <Header />
             <div className="pt-[var(--header-height)]" />
 
-            <main className="flex-grow container mx-auto px-4 py-12">
+            <main className="relative flex-grow container mx-auto px-4 py-12">
+                <Link
+                    href="/Bishops-Letter-for-Spanish-Mass"
+                    className="absolute right-4 top-3 z-10 inline-flex max-w-[220px] items-center justify-center gap-2 rounded-full bg-accent px-4 py-3 text-center text-xs font-bold leading-tight text-white shadow-lg transition-colors hover:bg-accent/90 sm:right-6 sm:top-5 sm:text-sm"
+                >
+                    <FileText size={16} className="shrink-0" aria-hidden="true" />
+                    Check out Bishop&apos;s Letter about Spanish Mass
+                </Link>
                 <div className="mt-16 mb-12">
                     <div className="flex items-center gap-3 mb-4">
                         <FileText className="text-accent" size={28} />
