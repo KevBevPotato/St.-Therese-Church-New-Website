@@ -1,0 +1,37 @@
+{
+  "isHidden": false,
+  "title": "Sursum Corda",
+  "time": "6:30pm",
+  "location": "St. Therese Chapel/Sanctuary",
+  "schedule": {
+    "startDate": "2027-01-11",
+    "recurrenceType": "weekly",
+    "dayOfWeek": "Monday",
+    "daysOfWeek": [
+      "Monday"
+    ]
+  },
+  "about": "Sursum Corda means \"Lift up your hearts\", for we indeed do *Lift them up to the Lord!*\n\nIt is an Adoration & Worship Night where all are welcome to gaze upon our Lord in the Eucharist and to Praise Him for all He has done in our lives. ",
+  "contactPerson": "Fr. Mark McCormick",
+  "categories": [
+    {
+      "isHidden": false,
+      "category": "sacramental"
+    },
+    {
+      "isHidden": false,
+      "category": "parishEvents"
+    }
+  ],
+  "gallery": [
+    {
+      "isHidden": false,
+      "showInCarousel": true
+    }
+  ],
+  "faqItems": [
+    {
+      "isHidden": false
+    }
+  ]
+}
