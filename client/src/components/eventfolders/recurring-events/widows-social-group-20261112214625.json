@@ -1,31 +1,42 @@
 {
-  "faqItems": [
-    {
-      "isHidden": false
-    }
-  ],
-  "time": "11:30am",
-  "oneTimeOccurrences": [],
-  "gallery": [
-    {
-      "isHidden": false,
-      "showInCarousel": true
-    }
-  ],
   "isHidden": false,
+  "title": "Widow's Social Group",
+  "time": "11:30am",
   "location": "Pizza Ranch North",
   "schedule": {
     "startDate": "2026-11-12",
     "recurrenceType": "monthly",
     "dayOfWeek": "Thursday",
-    "ordinalWeek": "3"
+    "ordinalWeek": "3",
+    "endDate": "2026-11-30",
+    "exclusions": [],
+    "occurrenceOverrides": [
+      {
+        "date": "2027-01-13",
+        "action": "override",
+        "title": "Widows Social Group",
+        "time": "11:30am",
+        "location": "Olive Garden"
+      }
+    ]
   },
-  "title": "Widow's Social Group",
+  "description": "All widows are welcome! Take note that location will change every month!",
   "categories": [
     {
       "isHidden": false,
       "category": "parishEvents"
     }
   ],
-  "description": "All widows are welcome! Take note that location will change every month!"
+  "gallery": [
+    {
+      "isHidden": false,
+      "showInCarousel": true
+    }
+  ],
+  "faqItems": [
+    {
+      "isHidden": false
+    }
+  ],
+  "oneTimeOccurrences": []
 }
