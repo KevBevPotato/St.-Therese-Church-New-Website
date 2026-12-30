@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CalendarDays, ChevronLeft, ChevronRight, Filter } from "lucide-react";
 import type { CalendarEvent, EventCategory } from "./eventfolders/types";
 import { EVENT_COLORS } from "./eventfolders/types";
@@ -8,6 +8,7 @@ interface ThreeDayCalendarViewProps {
   onDayClick: (date: Date) => void;
   onDatePick: (date: Date) => void;
   onEventClick: (event: React.MouseEvent, calendarEvent: CalendarEvent) => void;
+  showOnlyThreeDays: boolean;
   selectedDate: Date | null;
   selectedTypes: Set<EventCategory>;
   setSelectedTypes: (types: Set<EventCategory>) => void;
@@ -35,6 +36,7 @@ export function ThreeDayCalendarView({
   onDayClick,
   onDatePick,
   onEventClick,
+  showOnlyThreeDays,
   selectedDate,
   selectedTypes,
   setSelectedTypes,
@@ -64,6 +66,9 @@ export function ThreeDayCalendarView({
       ),
     [days]
   );
+  const visibleDayGroups = showOnlyThreeDays
+    ? dayGroups.slice(visibleDayIndex / 3, visibleDayIndex / 3 + 1)
+    : dayGroups;
   const firstVisibleDay = days[visibleDayIndex] ?? days[0];
   const lastVisibleDay = days[Math.min(visibleDayIndex + 2, days.length - 1)];
   const dateRange = `${firstVisibleDay.toLocaleDateString("en-US", {
@@ -75,6 +80,21 @@ export function ThreeDayCalendarView({
     year: "numeric",
   })}`;
 
+  useEffect(() => {
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+
+    if (showOnlyThreeDays) {
+      scroller.scrollTop = 0;
+      return;
+    }
+
+    const visibleGroup = scroller.querySelector<HTMLElement>(
+      `[data-day-group-index="${visibleDayIndex / 3}"]`
+    );
+    if (visibleGroup) scroller.scrollTop = visibleGroup.offsetTop;
+  }, [rangeStart, showOnlyThreeDays]);
+
   const moveByThreeDays = (direction: -1 | 1) => {
     const scroller = scrollerRef.current;
     if (!scroller) return;
@@ -83,6 +103,8 @@ export function ThreeDayCalendarView({
     if (nextDayIndex < 0 || nextDayIndex > days.length - 3) return;
 
     setVisibleDayIndex(nextDayIndex);
+    if (showOnlyThreeDays) return;
+
     const nextGroup = scroller.querySelector<HTMLElement>(
       `[data-day-group-index="${nextDayIndex / 3}"]`
     );
@@ -208,9 +230,11 @@ export function ThreeDayCalendarView({
         ref={scrollerRef}
         role="region"
         aria-label="Upcoming calendar dates"
-        tabIndex={0}
+        tabIndex={showOnlyThreeDays ? undefined : 0}
         onScroll={event => {
           const scroller = event.currentTarget;
+          if (showOnlyThreeDays) return;
+
           if (
             scroller.scrollTop + scroller.clientHeight >=
             scroller.scrollHeight - 1
@@ -232,13 +256,21 @@ export function ThreeDayCalendarView({
           );
           setVisibleDayIndex(nearestGroup * 3);
         }}
-        className="relative max-h-[70vh] snap-y snap-proximity overflow-y-auto scroll-smooth [scrollbar-width:thin]"
+        className={`relative ${
+          showOnlyThreeDays
+            ? "overflow-visible"
+            : "max-h-[70vh] snap-y snap-proximity overflow-y-auto scroll-smooth [scrollbar-width:thin]"
+        }`}
       >
-        {dayGroups.map((group, groupIndex) => (
+        {visibleDayGroups.map((group, groupIndex) => (
           <div
             key={group[0].toISOString()}
-            data-day-group-index={groupIndex}
-            className="grid grid-cols-3 snap-start"
+            data-day-group-index={
+              showOnlyThreeDays ? visibleDayIndex / 3 : groupIndex
+            }
+            className={`grid grid-cols-3 ${
+              showOnlyThreeDays ? "" : "snap-start"
+            }`}
           >
             {group.map(date => {
               const events = getEventsForDay(date);

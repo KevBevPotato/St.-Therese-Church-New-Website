@@ -45,7 +45,9 @@ export default function UpcomingEventsCalendar(props: UpcomingEventsCalendarProp
   const [highlightedEventId, setHighlightedEventId] = useState<string | null>(null);
   const [timeFilter, setTimeFilter] = useState<ExtendedTimeFilter>('all');
   const [eventSearchQuery, setEventSearchQuery] = useState('');
-  const [mobileCalendarView, setMobileCalendarView] = useState<'three-day' | 'month'>('three-day');
+  const [mobileCalendarView, setMobileCalendarView] = useState<
+    'scroll' | 'three-day-only'
+  >('scroll');
 
   const eventDetailId = location.startsWith('/events/') ? location.split('/events/')[1] : null;
 
@@ -286,58 +288,47 @@ export default function UpcomingEventsCalendar(props: UpcomingEventsCalendarProp
                 <Button
                   type="button"
                   size="sm"
-                  variant={mobileCalendarView === 'three-day' ? 'default' : 'outline'}
-                  aria-pressed={mobileCalendarView === 'three-day'}
-                  onClick={() => setMobileCalendarView('three-day')}
+                  variant={
+                    mobileCalendarView === 'scroll' ? 'default' : 'outline'
+                  }
+                  aria-pressed={mobileCalendarView === 'scroll'}
+                  onClick={() => setMobileCalendarView('scroll')}
                 >
-                  3 days
+                  3-day scroll
                 </Button>
                 <Button
                   type="button"
                   size="sm"
-                  variant={mobileCalendarView === 'month' ? 'default' : 'outline'}
-                  aria-pressed={mobileCalendarView === 'month'}
-                  onClick={() => setMobileCalendarView('month')}
+                  variant={
+                    mobileCalendarView === 'three-day-only'
+                      ? 'default'
+                      : 'outline'
+                  }
+                  aria-pressed={mobileCalendarView === 'three-day-only'}
+                  onClick={() => setMobileCalendarView('three-day-only')}
                 >
-                  Month
+                  3 days only
                 </Button>
               </div>
-              {mobileCalendarView === 'three-day' ? (
-                <ThreeDayCalendarView
-                  getEventsForDay={getEventsForDay}
-                  onDayClick={day => {
-                    setCurrentDate(new Date(day.getFullYear(), day.getMonth(), 1));
-                    handleDayClick(day);
-                  }}
-                  onDatePick={date => {
-                    setCurrentDate(
-                      new Date(date.getFullYear(), date.getMonth(), 1)
-                    );
-                    setSelectedDate(date);
-                  }}
-                  onEventClick={handleEventClick}
-                  selectedDate={selectedDate}
-                  selectedTypes={selectedTypes}
-                  setSelectedTypes={setSelectedTypes}
-                  today={today}
-                />
-              ) : (
-                <CalendarView
-                  currentDate={currentDate}
-                  setCurrentDate={setCurrentDate}
-                  selectedTypes={selectedTypes}
-                  setSelectedTypes={setSelectedTypes}
-                  monthDays={monthDays}
-                  emptyDaysBefore={emptyDaysBefore}
-                  getEventsForDay={getEventsForDay}
-                  onDayClick={handleDayClick}
-                  onDayHover={() => {}}
-                  onDayLeave={() => {}}
-                  onEventClick={handleEventClick}
-                  today={today}
-                  selectedDate={selectedDate}
-                />
-              )}
+              <ThreeDayCalendarView
+                getEventsForDay={getEventsForDay}
+                onDayClick={day => {
+                  setCurrentDate(new Date(day.getFullYear(), day.getMonth(), 1));
+                  handleDayClick(day);
+                }}
+                onDatePick={date => {
+                  setCurrentDate(
+                    new Date(date.getFullYear(), date.getMonth(), 1)
+                  );
+                  setSelectedDate(date);
+                }}
+                onEventClick={handleEventClick}
+                showOnlyThreeDays={mobileCalendarView === 'three-day-only'}
+                selectedDate={selectedDate}
+                selectedTypes={selectedTypes}
+                setSelectedTypes={setSelectedTypes}
+                today={today}
+              />
             </>
           ) : null}
         </div>
