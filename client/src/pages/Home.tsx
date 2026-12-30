@@ -61,9 +61,10 @@ function updateFocalPosition(
 /**
  * Home Page
  *
- * The header is 113px tall. The hero video is contained in an aspect-ratio box
- * (16:9) with a max height of 85vh so the Mass Times bar is always visible.
- * Hero text uses clamp() to scale fluidly with viewport size.
+ * Header height is measured dynamically and can expand on mobile. The hero
+ * video is contained in an aspect-ratio box (16:9) with a max height of 85vh
+ * so the Mass Times bar is always visible. Hero text uses clamp() to scale
+ * fluidly with viewport size.
  */
 
 export default function Home() {

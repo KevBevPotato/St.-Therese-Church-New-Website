@@ -108,10 +108,12 @@ function MobileParishLifeItem({
   link,
   depth = 0,
   onNavigate,
+  isExpanded,
 }: {
   link: ParishLifeLink;
   depth?: number;
   onNavigate: () => void;
+  isExpanded: boolean;
 }) {
   const indentation =
     depth === 0
@@ -137,14 +139,16 @@ function MobileParishLifeItem({
           {link.label}
         </span>
       )}
-      {link.children?.map(child => (
-        <MobileParishLifeItem
-          key={child.href ?? child.label}
-          link={child}
-          depth={depth + 1}
-          onNavigate={onNavigate}
-        />
-      ))}
+      {isExpanded &&
+        link.children?.map(child => (
+          <MobileParishLifeItem
+            key={child.href ?? child.label}
+            link={child}
+            depth={depth + 1}
+            onNavigate={onNavigate}
+            isExpanded={isExpanded}
+          />
+        ))}
     </div>
   );
 }
@@ -383,6 +387,8 @@ export default function Header({
   donateUrl,
 }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isMobileParishLifeExpanded, setIsMobileParishLifeExpanded] =
+    useState(true);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -392,7 +398,8 @@ export default function Header({
   const [sundayEveningMassPhase, setSundayEveningMassPhase] =
     useState(getSundayEveningMassPhase);
   const isParishCouncilVotingOpen = useParishCouncilVotingOpen();
-  const headerRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
+  const massTimesRef = useRef<HTMLDivElement>(null);
   const [headerHeight, setHeaderHeight] = useState(69);
   const electionNoticeStorageKey = "parish-council-election-2026-2027";
 
@@ -431,7 +438,9 @@ export default function Header({
   useEffect(() => {
     const measure = () => {
       if (headerRef.current) {
-        const h = headerRef.current.getBoundingClientRect().height;
+        const h =
+          headerRef.current.getBoundingClientRect().height +
+          (massTimesRef.current?.getBoundingClientRect().height ?? 0);
         setHeaderHeight(h);
         document.documentElement.style.setProperty("--header-height", `${h}px`);
       }
@@ -578,12 +587,12 @@ export default function Header({
     ) : null;
 
   return (
-    <header
-      ref={headerRef}
-      className="fixed top-0 left-0 right-0 z-50 border-b border-border shadow-sm"
-    >
+    <header className="fixed top-0 left-0 right-0 z-50 border-b border-border shadow-sm">
       {/* Increased py-3 to py-4 to restore height */}
-      <div className="relative z-50 bg-white/95 backdrop-blur-md">
+      <div
+        ref={headerRef}
+        className="relative z-50 bg-white/95 backdrop-blur-md"
+      >
         <div className="container mx-auto flex items-center justify-between gap-2 px-3 py-3 sm:gap-6 sm:px-4 sm:py-4">
           {/* Logo - Restored to h-20 */}
           <Link
@@ -713,6 +722,8 @@ export default function Header({
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             className="md:hidden p-2 hover:bg-secondary rounded-lg transition-colors shrink-0"
             aria-label="Toggle menu"
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
           >
             {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -720,7 +731,10 @@ export default function Header({
       </div>
 
       {showMassTimes && (
-        <div className="relative z-0 bg-white/80 text-primary backdrop-blur-md">
+        <div
+          ref={massTimesRef}
+          className="relative z-0 bg-white/80 text-primary backdrop-blur-md"
+        >
           <div className="container mx-auto grid grid-cols-3 items-center gap-1 px-1 sm:gap-0 sm:px-4">
             <div className="relative min-w-0 py-2 text-center sm:py-3 sm:pr-6 sm:text-left">
               <p className="break-words text-[clamp(0.5rem,2.2vw,0.625rem)] font-bold uppercase leading-tight tracking-[0.04em] text-[#9b762f] sm:text-[10px] sm:tracking-[0.18em]">
@@ -728,11 +742,15 @@ export default function Header({
               </p>
               <p className="mt-0.5 flex flex-wrap items-center justify-center gap-x-1 break-words font-serif text-[clamp(0.48rem,2.2vw,0.875rem)] font-bold leading-tight sm:mt-1 sm:justify-start sm:text-sm lg:flex-nowrap lg:text-base">
                 <span>
-                  9:00 AM · {sundayEveningMassPhase === "regular" ? "5:30 PM" : "4:30 PM"}
+                  9:00 AM ·{" "}
+                  {sundayEveningMassPhase === "regular" ? "5:30 PM" : "4:30 PM"}
                 </span>
                 <span className="whitespace-nowrap font-sans text-[clamp(0.48rem,2vw,0.75rem)] sm:text-xs lg:text-sm">
                   | 11:30 AM (Spanish)
                 </span>
+              </p>
+              <p className="mt-1 text-[clamp(0.5rem,2vw,0.625rem)] font-sans font-medium leading-tight opacity-80 lg:hidden">
+                Confession: 8 AM & 3:30–4:30 PM
               </p>
               <p className="mt-1 hidden text-[10px] font-sans font-medium leading-tight opacity-80 lg:block">
                 Confession: 8 AM & 3:30–4:30 PM
@@ -747,6 +765,9 @@ export default function Header({
                 <span className="hidden text-[10px] font-sans font-medium opacity-80 lg:inline lg:ml-2">
                   | Confession starts 3 PM
                 </span>
+              </p>
+              <p className="mt-1 text-[clamp(0.5rem,2vw,0.625rem)] font-sans font-medium leading-tight opacity-80 lg:hidden">
+                Confession starts 3 PM
               </p>
             </div>
             <div className="min-w-0 py-2 text-center sm:pl-6 sm:py-3 sm:text-left">
@@ -852,7 +873,10 @@ export default function Header({
 
       {/* Mobile Navigation */}
       {isMenuOpen && (
-        <nav className="md:hidden border-t border-border bg-white">
+        <nav
+          id="mobile-navigation"
+          className="md:hidden max-h-[calc(100dvh-var(--header-height))] overflow-y-auto overscroll-contain border-t border-border bg-white"
+        >
           <div className="container mx-auto px-4 py-4 flex flex-col gap-4">
             <div className="relative">
               <div className="flex items-center gap-2">
@@ -881,14 +905,27 @@ export default function Header({
               </Link>
             ))}
             <div className="flex flex-col">
-              <p className="py-2 text-xs font-bold uppercase tracking-widest text-[#9b762f]">
-                Parish Life
-              </p>
+              <div className="flex items-center justify-between gap-3">
+                <p className="py-2 text-xs font-bold uppercase tracking-widest text-[#9b762f]">
+                  Parish Life
+                </p>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setIsMobileParishLifeExpanded(expanded => !expanded)
+                  }
+                  aria-expanded={isMobileParishLifeExpanded}
+                  className="text-[10px] font-bold text-primary underline underline-offset-2"
+                >
+                  {isMobileParishLifeExpanded ? "Collapse all" : "Expand all"}
+                </button>
+              </div>
               {parishLifeLinks.map(link => (
                 <MobileParishLifeItem
                   key={link.href ?? link.label}
                   link={link}
                   onNavigate={() => setIsMenuOpen(false)}
+                  isExpanded={isMobileParishLifeExpanded}
                 />
               ))}
             </div>

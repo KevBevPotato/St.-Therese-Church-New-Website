@@ -1,34 +1,47 @@
 import { useMemo, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import type { CalendarEvent } from "./eventfolders/types";
+import { CalendarDays, ChevronLeft, ChevronRight, Filter } from "lucide-react";
+import type { CalendarEvent, EventCategory } from "./eventfolders/types";
 import { EVENT_COLORS } from "./eventfolders/types";
 
 interface ThreeDayCalendarViewProps {
   getEventsForDay: (date: Date) => CalendarEvent[];
   onDayClick: (date: Date) => void;
+  onDatePick: (date: Date) => void;
   onEventClick: (event: React.MouseEvent, calendarEvent: CalendarEvent) => void;
   selectedDate: Date | null;
+  selectedTypes: Set<EventCategory>;
+  setSelectedTypes: (types: Set<EventCategory>) => void;
   today: Date;
 }
 
 function isSameDay(first: Date | null, second: Date): boolean {
   return Boolean(
     first &&
-      first.getFullYear() === second.getFullYear() &&
-      first.getMonth() === second.getMonth() &&
-      first.getDate() === second.getDate()
+    first.getFullYear() === second.getFullYear() &&
+    first.getMonth() === second.getMonth() &&
+    first.getDate() === second.getDate()
   );
+}
+
+function formatDateInputValue(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
 }
 
 export function ThreeDayCalendarView({
   getEventsForDay,
   onDayClick,
+  onDatePick,
   onEventClick,
   selectedDate,
+  selectedTypes,
+  setSelectedTypes,
   today,
 }: ThreeDayCalendarViewProps) {
   const scrollerRef = useRef<HTMLDivElement>(null);
-  const [weekStart] = useState(() => {
+  const [weekStart, setWeekStart] = useState(() => {
     const date = new Date();
     date.setHours(0, 0, 0, 0);
     date.setDate(date.getDate() - date.getDay());
@@ -65,6 +78,35 @@ export function ThreeDayCalendarView({
     }
   };
 
+  const handleDatePick = (value: string) => {
+    if (!value) return;
+
+    const date = new Date(`${value}T00:00:00`);
+    if (Number.isNaN(date.getTime())) return;
+
+    const nextWeekStart = new Date(date);
+    nextWeekStart.setDate(date.getDate() - date.getDay());
+    setWeekStart(nextWeekStart);
+    setVisibleDayIndex(date.getDay());
+
+    const scroller = scrollerRef.current;
+    if (scroller) {
+      scroller.scrollTo({
+        left: (date.getDay() * scroller.clientWidth) / 3,
+        behavior: "smooth",
+      });
+    }
+
+    onDatePick(date);
+  };
+
+  const toggleEventType = (category: EventCategory) => {
+    const next = new Set(selectedTypes);
+    if (next.has(category)) next.delete(category);
+    else next.add(category);
+    setSelectedTypes(next);
+  };
+
   return (
     <section
       className="overflow-hidden rounded-2xl border-2 border-primary/30 bg-white shadow-sm"
@@ -94,6 +136,65 @@ export function ThreeDayCalendarView({
           <ChevronRight className="size-5" />
         </button>
       </header>
+
+      <div className="space-y-3 border-b border-primary/15 bg-gray-50/70 p-3">
+        <label className="flex items-center gap-2 text-xs font-semibold text-primary">
+          <CalendarDays className="size-4" aria-hidden="true" />
+          <span>Jump to date</span>
+          <input
+            type="date"
+            value={formatDateInputValue(firstVisibleDay)}
+            onChange={event => handleDatePick(event.target.value)}
+            aria-label="Jump to date"
+            className="ml-auto min-w-0 rounded-md border border-primary/20 bg-white px-2 py-1.5 text-sm text-foreground"
+          />
+        </label>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="mr-1 inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-widest text-primary/60">
+            <Filter className="size-3" aria-hidden="true" />
+            Filter
+          </span>
+          {(
+            Object.entries(EVENT_COLORS) as [
+              EventCategory,
+              (typeof EVENT_COLORS)[EventCategory],
+            ][]
+          ).map(([category, colors]) => (
+            <button
+              key={category}
+              type="button"
+              onClick={() => toggleEventType(category)}
+              aria-pressed={selectedTypes.has(category)}
+              className={`inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[10px] font-bold transition-colors ${
+                selectedTypes.has(category)
+                  ? `${colors.bg} ${colors.border} ${colors.labelColor}`
+                  : "border-gray-200 bg-white text-gray-400 opacity-70"
+              }`}
+            >
+              <span className={`size-1.5 rounded-full ${colors.dot}`} />
+              {colors.label}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() =>
+              setSelectedTypes(
+                new Set(Object.keys(EVENT_COLORS) as EventCategory[])
+              )
+            }
+            className="px-1 text-[9px] font-black uppercase text-primary hover:underline"
+          >
+            All
+          </button>
+          <button
+            type="button"
+            onClick={() => setSelectedTypes(new Set())}
+            className="px-1 text-[9px] font-black uppercase text-muted-foreground hover:underline"
+          >
+            None
+          </button>
+        </div>
+      </div>
 
       <div
         ref={scrollerRef}

@@ -281,8 +281,16 @@ export default function UpcomingEventsCalendar(props: UpcomingEventsCalendarProp
                     setCurrentDate(new Date(day.getFullYear(), day.getMonth(), 1));
                     handleDayClick(day);
                   }}
+                  onDatePick={date => {
+                    setCurrentDate(
+                      new Date(date.getFullYear(), date.getMonth(), 1)
+                    );
+                    setSelectedDate(date);
+                  }}
                   onEventClick={handleEventClick}
                   selectedDate={selectedDate}
+                  selectedTypes={selectedTypes}
+                  setSelectedTypes={setSelectedTypes}
                   today={today}
                 />
               ) : (
