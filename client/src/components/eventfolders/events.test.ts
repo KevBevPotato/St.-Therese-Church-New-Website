@@ -39,6 +39,25 @@ describe("compareCalendarEventsChronologically", () => {
 });
 
 describe("recurringEventForDate", () => {
+  it("preserves a custom landing page URL from an occurrence override", () => {
+    const event = recurringEventForDate(
+      {
+        id: "knights-special-events",
+        title: "Knights Special Events",
+        time: "6:30pm",
+        location: "Main Hall",
+      },
+      "2027-01-17",
+      {
+        action: "override",
+        title: "KoC Potluck Christmas Party",
+        landingPageUrl: "/knights-of-columbus",
+      }
+    );
+
+    expect(event?.landingPageUrl).toBe("/knights-of-columbus");
+  });
+
   it("applies only the date-specific details and inherits the rest", () => {
     const event = recurringEventForDate(recurringRule, "2026-11-13", {
       date: "2026-11-13",

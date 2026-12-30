@@ -558,6 +558,12 @@
                     ),
                     overrideField(
                       occurrence.date,
+                      "Landing Page URL",
+                      "landingPageUrl",
+                      false
+                    ),
+                    overrideField(
+                      occurrence.date,
                       "Contact person",
                       "contactPerson",
                       false

@@ -12,7 +12,8 @@
         "action": "override",
         "title": "KoC Potluck Christmas Party",
         "time": "6:30pm",
-        "location": "Main Hall"
+        "location": "Main Hall",
+        "landingPageUrl": "/knights-of-columbus"
       }
     ]
   },
