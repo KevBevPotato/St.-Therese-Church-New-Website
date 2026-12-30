@@ -1,19 +1,27 @@
 {
+  "id": "knights-meeting",
+  "title": "Knights of Columbus Meeting",
   "time": "7-8pm",
   "location": "BKC",
-  "title": "Knights of Columbus Meeting",
-  "id": "knights-meeting",
-  "categories": [
-    {
-      "category": "meeting"
-    }
-  ],
   "schedule": {
     "recurrenceType": "monthly",
     "dayOfWeek": "Monday",
     "ordinalWeek": "2",
     "startDate": "2026-10-12",
     "endDate": "",
-    "exclusions": []
-  }
+    "exclusions": [],
+    "occurrenceOverrides": [
+      {
+        "date": "2027-01-09",
+        "action": "override",
+        "title": "Coats for Kids / KC Bowling Tournament at Meadowood Lanes",
+        "description": "Check out the flyer [here](https://www.stthereserapidcity.org/event-gallery) for more information: https://www.stthereserapidcity.org/event-gallery"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "category": "meeting"
+    }
+  ]
 }
