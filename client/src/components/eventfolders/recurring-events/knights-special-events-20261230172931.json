@@ -1,7 +1,7 @@
 {
   "isHidden": false,
   "title": "Knights Special Events",
-  "schedule": {
+  "cmsGroup": "Meetings","schedule": {
     "startDate": "2027-01-01",
     "recurrenceType": "monthly",
     "endDate": "2027-01-02",

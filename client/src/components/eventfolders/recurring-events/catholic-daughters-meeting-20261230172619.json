@@ -1,7 +1,7 @@
 {
   "isHidden": false,
   "title": "Catholic Daughters Meeting",
-  "time": "6pm",
+  "cmsGroup": "Meetings","time": "6pm",
   "location": "Rm 103",
   "schedule": {
     "startDate": "2027-01-02",

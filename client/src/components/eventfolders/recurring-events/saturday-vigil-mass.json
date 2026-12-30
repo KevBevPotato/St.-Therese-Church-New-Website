@@ -10,7 +10,7 @@
     "exclusions": []
   },
   "title": "Saturday Vigil Mass | 4:30pm",
-  "categories": [
+  "cmsGroup": "Liturgical","categories": [
     {
       "category": "sacramental"
     }

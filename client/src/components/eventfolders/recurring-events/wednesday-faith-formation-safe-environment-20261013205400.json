@@ -78,7 +78,7 @@
     ]
   },
   "title": "Wednesday Family Faith Formation (Safe Environment)",
-  "categories": [
+  "cmsGroup": "Formation","categories": [
     {
       "isHidden": false,
       "category": "parishEvents"

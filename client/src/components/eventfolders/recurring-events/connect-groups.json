@@ -16,7 +16,7 @@
     ]
   },
   "title": "Connect Groups",
-  "id": "connect-groups",
+  "cmsGroup": "Fun Events","id": "connect-groups",
   "categories": [
     {
       "category": "meeting"

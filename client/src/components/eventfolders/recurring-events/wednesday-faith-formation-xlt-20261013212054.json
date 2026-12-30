@@ -22,7 +22,7 @@
     "exclusions": []
   },
   "title": "Wednesday Family Faith Formation (XLT)",
-  "categories": [
+  "cmsGroup": "Formation","categories": [
     {
       "isHidden": false,
       "category": "parishEvents"

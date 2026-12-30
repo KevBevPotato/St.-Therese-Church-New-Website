@@ -2,7 +2,7 @@
   "time": "4-6pm",
   "location": "Rm 103",
   "title": "Epic Journey",
-  "id": "epic-journey-october",
+  "cmsGroup": "Formation","id": "epic-journey-october",
   "categories": [
     {
       "category": "parishEvents"

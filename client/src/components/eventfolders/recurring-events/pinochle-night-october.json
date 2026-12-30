@@ -1,7 +1,7 @@
 {
   "id": "pinochle-night-october",
   "title": "Pinochle Night",
-  "time": "6pm",
+  "cmsGroup": "Fun Events","time": "6pm",
   "location": "North Hall (Basement)",
   "schedule": {
     "recurrenceType": "weekly",

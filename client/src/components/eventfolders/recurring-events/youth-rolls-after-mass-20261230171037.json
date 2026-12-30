@@ -1,7 +1,7 @@
 {
   "isHidden": false,
   "title": "Youth Rolls After Mass",
-  "time": "~ 5:30pm",
+  "cmsGroup": "Fun Events","time": "~ 5:30pm",
   "location": "Basement Main Hall",
   "schedule": {
     "recurrenceType": "monthly",

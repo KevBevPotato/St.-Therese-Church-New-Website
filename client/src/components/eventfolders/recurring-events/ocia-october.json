@@ -1,7 +1,7 @@
 {
   "id": "ocia-october",
   "title": "OCIA",
-  "time": "6:30pm-7:30pm",
+  "cmsGroup": "Formation","time": "6:30pm-7:30pm",
   "location": "Rm 103",
   "schedule": {
     "recurrenceType": "weekly",

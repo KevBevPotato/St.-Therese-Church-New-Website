@@ -2,7 +2,7 @@
   "id": "wednesday-faith-formation",
   "isHidden": false,
   "title": "Wednesday Family Faith Formation",
-  "time": "5:30-7:30pm",
+  "cmsGroup": "Formation","time": "5:30-7:30pm",
   "location": "St. Therese Church",
   "schedule": {
     "startDate": "2026-09-02",

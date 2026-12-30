@@ -19,7 +19,7 @@
     "exclusions": []
   },
   "title": "Daily Rosary",
-  "categories": [
+  "cmsGroup": "Liturgical","categories": [
     {
       "category": "sacramental"
     }

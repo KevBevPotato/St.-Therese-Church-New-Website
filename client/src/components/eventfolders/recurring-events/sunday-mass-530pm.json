@@ -11,7 +11,7 @@
     "exclusions": []
   },
   "title": "Sunday Mass | 5:30pm",
-  "categories": [
+  "cmsGroup": "Liturgical","categories": [
     {
       "category": "sacramental"
     }

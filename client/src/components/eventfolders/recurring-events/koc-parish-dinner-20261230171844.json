@@ -1,7 +1,7 @@
 {
   "isHidden": false,
   "title": "KoC Parish Dinner",
-  "time": "5:30pm",
+  "cmsGroup": "Meetings","time": "5:30pm",
   "location": "Main Hall",
   "schedule": {
     "recurrenceType": "monthly",

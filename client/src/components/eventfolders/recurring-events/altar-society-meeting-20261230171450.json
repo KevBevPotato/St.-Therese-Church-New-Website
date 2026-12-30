@@ -1,7 +1,7 @@
 {
   "isHidden": false,
   "title": "Altar Society Meeting",
-  "time": "10:15am",
+  "cmsGroup": "Meetings","time": "10:15am",
   "location": "Room 103",
   "schedule": {
     "recurrenceType": "monthly",

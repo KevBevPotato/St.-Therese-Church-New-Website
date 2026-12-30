@@ -1,7 +1,7 @@
 {
   "isHidden": false,
   "title": "First Fridays Adoration",
-  "time": "6-7pm",
+  "cmsGroup": "Liturgical","time": "6-7pm",
   "location": "",
   "schedule": {
     "startDate": "2026-12-04",

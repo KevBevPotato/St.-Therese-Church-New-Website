@@ -537,7 +537,7 @@ collections:
     extension: "json"
     format: "json"
     slug: "{{slug}}-{{year}}{{month}}{{day}}{{hour}}{{minute}}{{second}}"
-    summary: "{{title}} · {{date}}"
+    summary: "{{cmsGroup}} · {{title}} · {{date}}"
     sortable_fields:
       - field: "date"
         label: "Event date (oldest/newest)"
@@ -557,6 +557,21 @@ collections:
           widget: "markdown",
           required: false,
           hint: "Use this collection for a separate one-time event, including an additional event on a recurring Mass date.",
+        }
+      - {
+          label: "CMS Group",
+          name: "cmsGroup",
+          widget: "select",
+          required: false,
+          options:
+            [
+              "Formation",
+              "Fun Events",
+              "Charitable Events",
+              "Meetings",
+              "Liturgical",
+            ],
+          hint: "Choose which CMS heading this event appears under.",
         }
       - {
           label: "Date",
@@ -712,7 +727,7 @@ collections:
     extension: "json"
     format: "json"
     slug: "{{slug}}-{{year}}{{month}}{{day}}{{hour}}{{minute}}{{second}}"
-    summary: "{{title}}"
+    summary: "{{cmsGroup}} · {{title}}"
     sortable_fields:
       - "title"
       - field: "schedule.startDate"
@@ -733,6 +748,21 @@ collections:
           widget: "markdown",
           required: false,
           hint: "Top-level event details are shared by every occurrence. Use Schedule, Previews, and Exceptions to customize or cancel one occurrence; use One-Time Events to add a separate event on the same date.",
+        }
+      - {
+          label: "CMS Group",
+          name: "cmsGroup",
+          widget: "select",
+          required: false,
+          options:
+            [
+              "Formation",
+              "Fun Events",
+              "Charitable Events",
+              "Meetings",
+              "Liturgical",
+            ],
+          hint: "Choose which CMS heading this event appears under.",
         }
       - { label: "Time", name: "time", widget: "string" , required: false }
       - { label: "Location", name: "location", widget: "markdown" , required: false }

@@ -1,7 +1,7 @@
 {
   "isHidden": false,
   "title": "Sunday Mass | 9am",
-  "time": "9:00 AM",
+  "cmsGroup": "Liturgical","time": "9:00 AM",
   "location": "Main Sanctuary",
   "schedule": {
     "startDate": "2026-11-15",

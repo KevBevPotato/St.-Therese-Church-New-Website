@@ -1,7 +1,7 @@
 {
   "isHidden": false,
   "title": "Widow's Social Group",
-  "time": "11:30am",
+  "cmsGroup": "Meetings","time": "11:30am",
   "location": "Pizza Ranch North",
   "schedule": {
     "startDate": "2026-11-12",

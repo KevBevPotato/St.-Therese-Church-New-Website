@@ -1,7 +1,7 @@
 {
   "id": "knights-meeting",
   "title": "Knights of Columbus Meeting",
-  "time": "7-8pm",
+  "cmsGroup": "Meetings","time": "7-8pm",
   "location": "BKC",
   "schedule": {
     "recurrenceType": "monthly",

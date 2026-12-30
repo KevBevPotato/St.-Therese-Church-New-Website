@@ -24,7 +24,7 @@
     }
   ],
   "title": "Holy Hour",
-  "categories": [
+  "cmsGroup": "Liturgical","categories": [
     {
       "category": "sacramental"
     }

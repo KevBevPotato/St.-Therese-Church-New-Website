@@ -1,7 +1,7 @@
 {
   "id": "parish-council-october",
   "title": "Parish Council Meeting",
-  "time": "6:30-7:30pm",
+  "cmsGroup": "Meetings","time": "6:30-7:30pm",
   "location": "Rm 103",
   "categories": [
     {

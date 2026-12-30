@@ -20,14 +20,61 @@
   document.head.appendChild(style);
 
   let scheduled = false;
+  const GROUP_ORDER = [
+    "Formation",
+    "Fun Events",
+    "Charitable Events",
+    "Meetings",
+    "Liturgical",
+  ];
+  const GROUP_SET = new Set(GROUP_ORDER);
+  const TITLE_ORDER = [
+    "Wednesday Family Faith Formation",
+    "Wednesday Family Faith Formation (XLT)",
+    "Wednesday Family Faith Formation (Safe Environment)",
+    "OCIA",
+    "OCIA Info Meeting",
+    "OCIA Class",
+    "Epic Journey",
+    "Pinochle Night",
+    "Parish Pinochle Night",
+    "Connect Groups",
+    "Youth Rolls After Mass",
+    "Youth Rolls after Mass",
+    "Blood Drive",
+    "Knights of Columbus Meeting",
+    "Knights Special Events",
+    "KoC Parish Dinner",
+    "Catholic Daughters Meeting",
+    "Catholic Daughters",
+    "Altar Society Meeting",
+    "Secular Franciscans Meeting | 1pm",
+    "Secular Franciscans Meeting",
+    "Parish Council Meeting",
+    "Widow's Social Group",
+    "Widows' Social Group",
+    "Widow's Group Lunch",
+    "Saturday Vigil Mass | 4:30pm",
+    "Sunday Mass | 9am",
+    "Sunday Mass | 4:30pm",
+    "Sunday Mass | 5:30pm",
+    "Daily Mass",
+    "Daily Rosary",
+    "Holy Hour",
+    "Adoration & Reconciliation",
+    "First Fridays Adoration",
+    "Family Rosary",
+  ];
+  const TITLE_RANK = new Map(TITLE_ORDER.map((title, index) => [title, index]));
 
   function normalize(text) {
     return (text || "").replace(/\s+/g, " ").trim();
   }
 
-  function isRecurringEventEntryLink(link) {
+  function isEventEntryLink(link) {
     const href = link.getAttribute("href") || "";
-    return href.includes("/collections/recurring_events/entries/");
+    return href.includes("/collections/recurring_events/entries/") ||
+      href.includes("/collections/one_time_events/entries/");
   }
 
   function getEntryRow(link) {
@@ -35,8 +82,17 @@
   }
 
   function getEntryTitle(link) {
-    const title = normalize(link.textContent);
-    return title || "Untitled event";
+    const text = normalize(link.textContent);
+    const separatorIndex = text.indexOf(" · ");
+    if (separatorIndex === -1) return { group: "Unassigned", title: text || "Untitled event" };
+
+    const group = text.slice(0, separatorIndex);
+    const parts = text.slice(separatorIndex + 3).split(" · ");
+    const title = parts[0];
+    return {
+      group: GROUP_SET.has(group) ? group : "Unassigned",
+      title: title || "Untitled event",
+    };
   }
 
   function removeExistingHeadings(parent) {
@@ -51,22 +107,32 @@
     const grouped = new Map();
     rows.forEach((row) => {
       const link = row.querySelector("a[href]");
-      const title = link ? getEntryTitle(link) : "Untitled event";
-      if (!grouped.has(title)) grouped.set(title, []);
-      grouped.get(title).push(row);
+      const entry = link ? getEntryTitle(link) : { group: "Unassigned", title: "Untitled event" };
+      if (!grouped.has(entry.group)) grouped.set(entry.group, []);
+      grouped.get(entry.group).push(row);
     });
 
-    const sortedTitles = Array.from(grouped.keys()).sort((a, b) =>
-      a.localeCompare(b, undefined, { sensitivity: "base" })
-    );
+    const orderedGroups = [
+      ...GROUP_ORDER.filter(group => grouped.has(group)),
+      ...Array.from(grouped.keys()).filter(group => !GROUP_SET.has(group)).sort(),
+    ];
 
     const fragment = document.createDocumentFragment();
-    sortedTitles.forEach((title) => {
-      const titleRows = grouped.get(title);
+    orderedGroups.forEach((group) => {
+      const titleRows = grouped.get(group).sort((left, right) => {
+        const leftLink = left.querySelector("a[href]");
+        const rightLink = right.querySelector("a[href]");
+        const leftTitle = leftLink ? getEntryTitle(leftLink).title : "";
+        const rightTitle = rightLink ? getEntryTitle(rightLink).title : "";
+        const leftRank = TITLE_RANK.get(leftTitle) ?? Number.MAX_SAFE_INTEGER;
+        const rightRank = TITLE_RANK.get(rightTitle) ?? Number.MAX_SAFE_INTEGER;
+        if (leftRank !== rightRank) return leftRank - rightRank;
+        return leftTitle.localeCompare(rightTitle);
+      });
       const firstRow = titleRows[0];
       const heading = document.createElement(firstRow.tagName === "LI" ? "li" : "div");
       heading.className = "recurring-event-title-heading";
-      heading.textContent = title;
+      heading.textContent = group;
       heading.setAttribute("role", "heading");
       heading.setAttribute("aria-level", "3");
       fragment.appendChild(heading);
@@ -77,10 +143,13 @@
   }
 
   function applyGrouping() {
-    if (!window.location.hash.includes("/collections/recurring_events")) return;
+    if (
+      !window.location.hash.includes("/collections/recurring_events") &&
+      !window.location.hash.includes("/collections/one_time_events")
+    ) return;
 
     const links = Array.from(document.querySelectorAll("a[href]"))
-      .filter(isRecurringEventEntryLink);
+      .filter(isEventEntryLink);
     if (!links.length) return;
 
     const rowsByParent = new Map();

@@ -11,7 +11,7 @@
     "exclusions": []
   },
   "title": "Family Rosary",
-  "categories": [
+  "cmsGroup": "Liturgical","categories": [
     {
       "category": "sacramental"
     },
