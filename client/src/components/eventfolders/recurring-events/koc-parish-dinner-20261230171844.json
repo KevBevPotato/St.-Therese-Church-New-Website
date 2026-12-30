@@ -1,0 +1,29 @@
+{
+  "isHidden": false,
+  "title": "KoC Parish Dinner",
+  "time": "5:30pm",
+  "location": "Main Hall",
+  "schedule": {
+    "recurrenceType": "monthly",
+    "ordinalWeek": "3",
+    "dayOfWeek": "Saturday",
+    "startDate": "2027-01-02"
+  },
+  "description": "Come enjoy a free meal for the Parish on the Knights!",
+  "categories": [
+    {
+      "isHidden": false
+    }
+  ],
+  "gallery": [
+    {
+      "isHidden": false,
+      "showInCarousel": true
+    }
+  ],
+  "faqItems": [
+    {
+      "isHidden": false
+    }
+  ]
+}
