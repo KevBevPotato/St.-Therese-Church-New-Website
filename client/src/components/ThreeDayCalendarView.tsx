@@ -5,6 +5,7 @@ import { EVENT_COLORS } from "./eventfolders/types";
 
 interface ThreeDayCalendarViewProps {
   getEventsForDay: (date: Date) => CalendarEvent[];
+  jumpDate: Date | null;
   onDayClick: (date: Date) => void;
   onDatePick: (date: Date) => void;
   onEventClick: (event: React.MouseEvent, calendarEvent: CalendarEvent) => void;
@@ -33,6 +34,7 @@ function formatDateInputValue(date: Date): string {
 
 export function ThreeDayCalendarView({
   getEventsForDay,
+  jumpDate,
   onDayClick,
   onDatePick,
   onEventClick,
@@ -113,13 +115,13 @@ export function ThreeDayCalendarView({
     }
   };
 
-  const handleDatePick = (value: string) => {
-    if (!value) return;
-
-    const date = new Date(`${value}T00:00:00`);
-    if (Number.isNaN(date.getTime())) return;
-
-    setRangeStart(date);
+  const jumpToDate = (date: Date) => {
+    const normalizedDate = new Date(
+      date.getFullYear(),
+      date.getMonth(),
+      date.getDate()
+    );
+    setRangeStart(normalizedDate);
     setVisibleDayIndex(0);
 
     const scroller = scrollerRef.current;
@@ -127,8 +129,30 @@ export function ThreeDayCalendarView({
       scroller.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    onDatePick(date);
+    onDatePick(normalizedDate);
   };
+
+  const handleDatePick = (value: string) => {
+    if (!value) return;
+
+    const date = new Date(`${value}T00:00:00`);
+    if (Number.isNaN(date.getTime())) return;
+
+    jumpToDate(date);
+  };
+
+  useEffect(() => {
+    if (!jumpDate) return;
+
+    const normalizedDate = new Date(
+      jumpDate.getFullYear(),
+      jumpDate.getMonth(),
+      jumpDate.getDate()
+    );
+    setRangeStart(normalizedDate);
+    setVisibleDayIndex(0);
+    scrollerRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+  }, [jumpDate]);
 
   const toggleEventType = (category: EventCategory) => {
     const next = new Set(selectedTypes);

@@ -46,6 +46,21 @@ export default function LiturgyPage() {
               <p className="mt-3 flex-grow leading-relaxed text-muted-foreground">
                 {role.description}
               </p>
+              {role.id === 'lector' && (
+                <p className="mt-4 border-t border-primary/10 pt-4 text-sm leading-relaxed text-muted-foreground">
+                  Worried about reading well? Click{' '}
+                  <a
+                    href="https://bible.usccb.org/podcasts/audio"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Listen to an upcoming reading on USCCB"
+                    className="font-semibold text-primary underline underline-offset-2 hover:text-accent"
+                  >
+                    here
+                  </a>{' '}
+                  to hear an upcoming reading to practice with!
+                </p>
+              )}
               <div className="mt-6 grid gap-2 sm:grid-cols-2">
                 <Button
                   onClick={() =>

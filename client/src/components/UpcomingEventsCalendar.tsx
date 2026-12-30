@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { Calendar as CalendarIcon, ChevronLeft, ChevronRight, Clock, ExternalLink, MapPin } from 'lucide-react';
+import { Calendar as CalendarIcon, ChevronLeft, ChevronRight, Clock, ExternalLink, MapPin, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import CmsMarkdown from '@/components/CmsMarkdown';
@@ -42,6 +42,7 @@ export default function UpcomingEventsCalendar(props: UpcomingEventsCalendarProp
   );
   const [hideUpcomingEventCards, setHideUpcomingEventCards] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+  const [calendarJumpDate, setCalendarJumpDate] = useState<Date | null>(null);
   const [highlightedEventId, setHighlightedEventId] = useState<string | null>(null);
   const [timeFilter, setTimeFilter] = useState<ExtendedTimeFilter>('all');
   const [eventSearchQuery, setEventSearchQuery] = useState('');
@@ -62,6 +63,20 @@ export default function UpcomingEventsCalendar(props: UpcomingEventsCalendarProp
     }
     return events;
   }, [currentDate]);
+
+  const calendarSearchResults = useMemo(() => {
+    const query = eventSearchQuery.trim().toLowerCase();
+    if (query.length < 2) return [];
+
+    return allEvents
+      .filter(event =>
+        `${event.title} ${event.description ?? ''} ${event.location}`
+          .toLowerCase()
+          .includes(query)
+      )
+      .sort((first, second) => first.date.getTime() - second.date.getTime())
+      .slice(0, 6);
+  }, [allEvents, eventSearchQuery]);
 
   const filteredEvents = useMemo(() => {
     return allEvents.filter((event) => event.categories.some((cat) => selectedTypes.has(cat)));
@@ -149,6 +164,21 @@ export default function UpcomingEventsCalendar(props: UpcomingEventsCalendarProp
     const eventLink = getEventLink(event);
     if (/^https?:\/\//i.test(eventLink)) window.location.assign(eventLink);
     else navigate(eventLink);
+  };
+
+  const handleCalendarSearchResult = (event: CalendarEvent) => {
+    const date = new Date(
+      event.date.getFullYear(),
+      event.date.getMonth(),
+      event.date.getDate()
+    );
+    const nextSelectedTypes = new Set(selectedTypes);
+    event.categories.forEach(category => nextSelectedTypes.add(category));
+    setSelectedTypes(nextSelectedTypes);
+    setCurrentDate(new Date(date.getFullYear(), date.getMonth(), 1));
+    setSelectedDate(date);
+    setCalendarJumpDate(date);
+    setEventSearchQuery('');
   };
 
   const resetFilters = () => { 
@@ -280,46 +310,92 @@ export default function UpcomingEventsCalendar(props: UpcomingEventsCalendarProp
         <div className="lg:hidden w-full">
           {calendarViewRequested || homeView ? (
             <>
-              <div
-                className="mb-3 flex justify-center gap-2"
-                role="group"
-                aria-label="Mobile calendar view"
-              >
-                <Button
-                  type="button"
-                  size="sm"
-                  variant={
-                    mobileCalendarView === 'scroll' ? 'default' : 'outline'
-                  }
-                  aria-pressed={mobileCalendarView === 'scroll'}
-                  onClick={() => setMobileCalendarView('scroll')}
+              <div className="mb-3 flex flex-wrap items-center justify-center gap-2">
+                <div
+                  className="flex justify-center gap-2"
+                  role="group"
+                  aria-label="Mobile calendar view"
                 >
-                  3-day scroll
-                </Button>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant={
-                    mobileCalendarView === 'three-day-only'
-                      ? 'default'
-                      : 'outline'
-                  }
-                  aria-pressed={mobileCalendarView === 'three-day-only'}
-                  onClick={() => setMobileCalendarView('three-day-only')}
-                >
-                  3 days only
-                </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant={
+                      mobileCalendarView === 'scroll' ? 'default' : 'outline'
+                    }
+                    aria-pressed={mobileCalendarView === 'scroll'}
+                    onClick={() => setMobileCalendarView('scroll')}
+                  >
+                    3-day scroll
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant={
+                      mobileCalendarView === 'three-day-only'
+                        ? 'default'
+                        : 'outline'
+                    }
+                    aria-pressed={mobileCalendarView === 'three-day-only'}
+                    onClick={() => setMobileCalendarView('three-day-only')}
+                  >
+                    3 days only
+                  </Button>
+                </div>
+                <div className="relative min-w-[180px] flex-1 sm:max-w-[240px]">
+                  <Search
+                    className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                    aria-hidden="true"
+                  />
+                  <input
+                    type="search"
+                    value={eventSearchQuery}
+                    onChange={event => setEventSearchQuery(event.target.value)}
+                    placeholder="Search events"
+                    aria-label="Search calendar events"
+                    className="h-9 w-full rounded-md border border-primary/15 bg-white pl-9 pr-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/15"
+                  />
+                  {eventSearchQuery.trim().length >= 2 && (
+                    <div className="absolute left-0 top-full z-30 mt-1 max-h-64 w-full overflow-y-auto rounded-md border border-border bg-white shadow-xl">
+                      {calendarSearchResults.length > 0 ? (
+                        calendarSearchResults.map(event => (
+                          <button
+                            key={event.id}
+                            type="button"
+                            onClick={() => handleCalendarSearchResult(event)}
+                            className="block w-full border-b border-border/60 px-3 py-2 text-left last:border-0 hover:bg-secondary"
+                          >
+                            <span className="block text-sm font-semibold text-primary">
+                              {event.title}
+                            </span>
+                            <span className="mt-0.5 block text-xs text-muted-foreground">
+                              {event.date.toLocaleDateString('en-US', {
+                                weekday: 'short',
+                                month: 'short',
+                                day: 'numeric',
+                                year: 'numeric',
+                              })}{' '}
+                              · {event.time}
+                            </span>
+                          </button>
+                        ))
+                      ) : (
+                        <p className="px-3 py-2 text-sm text-muted-foreground">
+                          No matching events found.
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
               </div>
               <ThreeDayCalendarView
                 getEventsForDay={getEventsForDay}
+                jumpDate={calendarJumpDate}
                 onDayClick={day => {
                   setCurrentDate(new Date(day.getFullYear(), day.getMonth(), 1));
                   handleDayClick(day);
                 }}
                 onDatePick={date => {
-                  setCurrentDate(
-                    new Date(date.getFullYear(), date.getMonth(), 1)
-                  );
+                  setCurrentDate(new Date(date.getFullYear(), date.getMonth(), 1));
                   setSelectedDate(date);
                 }}
                 onEventClick={handleEventClick}
