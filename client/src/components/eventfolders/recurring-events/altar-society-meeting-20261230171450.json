@@ -1,0 +1,30 @@
+{
+  "isHidden": false,
+  "title": "Altar Society Meeting",
+  "time": "10:15am",
+  "location": "Room 103",
+  "schedule": {
+    "recurrenceType": "monthly",
+    "startDate": "2027-01-03"
+  },
+  "categories": [
+    {
+      "isHidden": false,
+      "category": "meeting"
+    }
+  ],
+  "organizationTags": [
+    "altar-society"
+  ],
+  "gallery": [
+    {
+      "isHidden": false,
+      "showInCarousel": true
+    }
+  ],
+  "faqItems": [
+    {
+      "isHidden": false
+    }
+  ]
+}
