@@ -1,0 +1,46 @@
+{
+  "isHidden": false,
+  "title": "Youth Rolls After Mass",
+  "time": "~ 5:30pm",
+  "location": "Basement Main Hall",
+  "schedule": {
+    "recurrenceType": "monthly",
+    "startDate": "2027-01-02",
+    "dayOfWeek": "Saturday"
+  },
+  "additionalSchedules": [
+    {
+      "time": "~ 10am",
+      "schedule": {
+        "startDate": "2027-01-03",
+        "recurrenceType": "monthly"
+      }
+    },
+    {
+      "time": "~ 5:30pm",
+      "schedule": {
+        "startDate": "2027-01-03",
+        "recurrenceType": "monthly"
+      }
+    }
+  ],
+  "categories": [
+    {
+      "isHidden": false
+    }
+  ],
+  "organizationTags": [
+    "faith-formation"
+  ],
+  "gallery": [
+    {
+      "isHidden": false,
+      "showInCarousel": true
+    }
+  ],
+  "faqItems": [
+    {
+      "isHidden": false
+    }
+  ]
+}
