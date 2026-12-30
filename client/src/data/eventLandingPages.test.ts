@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { canonicalizeEventId, getCustomLandingPage } from "./eventLandingPages";
+import { getEventDetailPath, getEventLink } from "./eventIds";
 import { getEventDetailPath } from "./eventIds";
 
 describe("getCustomLandingPage", () => {
@@ -69,5 +70,19 @@ describe("getCustomLandingPage", () => {
 
   it("falls back to the generic page for events without a custom landing page", () => {
     expect(getCustomLandingPage("parish-dinner-2026-11-21")).toBeNull();
+  });
+
+  it("links adoration events to the shared adoration page", () => {
+    expect(getEventDetailPath("adoration-confession-20261119214203-schedule-2-2026-12-05"))
+      .toBe("/events/adoration&confession");
+    expect(getEventDetailPath("first-fridays-adoration-20261119164027-2026-12-04"))
+      .toBe("/events/adoration&confession");
+  });
+
+  it("uses a CMS landing page URL before the event's default page", () => {
+    expect(getEventLink({
+      id: "parish-dinner-2026-11-21",
+      landingPageUrl: "/resources",
+    })).toBe("/resources");
   });
 });

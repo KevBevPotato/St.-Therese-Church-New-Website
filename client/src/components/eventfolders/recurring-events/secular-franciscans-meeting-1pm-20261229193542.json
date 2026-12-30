@@ -5,7 +5,8 @@
   "location": "Rm 103",
   "categories": [
     {
-      "isHidden": false
+      "isHidden": false,
+      "category": "meeting"
     }
   ],
   "gallery": [

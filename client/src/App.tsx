@@ -24,6 +24,9 @@ import FaithFormationDetail from "./pages/FaithFormationDetail";
 import ConnectGroupsPage from "./pages/ConnectGroupsPage";
 import LiturgyPage from "./pages/LiturgyPage";
 const MassPage = lazy(() => import("./pages/MassPage"));
+const AdorationConfessionPage = lazy(
+  () => import("./pages/HomeEventPages/AdorationConfession")
+);
 import GetInvolvedPage from "./pages/GetInvolvedPage";
 import OrganizationsLandingPage from "./pages/OrganizationsLandingPage";
 import NeedHelp from "./pages/NeedHelp";
@@ -127,6 +130,14 @@ function Router() {
       <Route
         path="/events/wednesday-faith-formation"
         component={FaithFormation}
+      />
+      <Route
+        path="/events/adoration&confession"
+        component={() => (
+          <Suspense fallback={null}>
+            <AdorationConfessionPage />
+          </Suspense>
+        )}
       />
       <Route
         path="/events/wednesday-faith-formatioin"

@@ -1,6 +1,6 @@
 import { ChevronRight, Clock, MapPin } from 'lucide-react';
 import { CalendarEvent, EventCategory, EVENT_COLORS } from './eventfolders/types';
-import { getEventDetailPath } from '@/data/eventIds';
+import { getEventLink } from '@/data/eventIds';
 
 
 // ---- 1. CATEGORY PILL ----
@@ -18,19 +18,26 @@ export function CalendarCellEvent({
   event, 
   isPast, 
   fontSize, 
+  maxLines,
   onEventClick 
 }: { 
   event: CalendarEvent; 
   isPast: boolean; 
   fontSize: string; 
+  maxLines: number;
   onEventClick: (e: React.MouseEvent, event: CalendarEvent) => void; 
 }) {
   const colors = EVENT_COLORS[event.categories[0] as EventCategory] || EVENT_COLORS['parishEvents'];
   return (
     <button
       onClick={(e) => onEventClick(e, event)}
-      className={`block min-h-0 flex-1 w-full rounded px-1 py-0.5 text-left whitespace-normal break-words ${colors.bg} border-l-2 ${colors.border} ${colors.labelColor} hover:brightness-95 transition-all font-bold ${isPast ? 'opacity-30' : 'opacity-100'} leading-tight ${fontSize}`}
+      className={`block h-auto w-full shrink-0 overflow-hidden rounded px-1 py-0.5 text-left whitespace-normal break-words ${colors.bg} border-l-2 ${colors.border} ${colors.labelColor} hover:brightness-95 transition-all font-bold ${isPast ? 'opacity-30' : 'opacity-100'} leading-tight ${fontSize}`}
       title={`${event.time}: ${event.title}`}
+      style={{
+        display: '-webkit-box',
+        WebkitBoxOrient: 'vertical',
+        WebkitLineClamp: maxLines,
+      }}
     >
       {event.title}
     </button>
@@ -78,7 +85,11 @@ export function EventCard({
     <div
       id={`event-card-${event.id}`}
       className={`group relative self-start flex-none h-fit w-full flex flex-row items-stretch gap-0 overflow-hidden rounded-2xl border border-gray-200 bg-white p-0 shadow-sm cursor-pointer transition-all hover:shadow-lg ${highlighted ? 'border-accent ring-2 ring-accent/20 scale-[1.02]' : 'ring-1 ring-black/5'}`}
-      onClick={() => navigate(event.linkedOpportunityId ? `/${event.linkedOpportunityId}` : getEventDetailPath(event.id))}
+      onClick={() => {
+        const eventLink = getEventLink(event);
+        if (/^https?:\/\//i.test(eventLink)) window.location.assign(eventLink);
+        else navigate(eventLink);
+      }}
     >
       <div className="w-16 sm:w-20 shrink-0 rounded-l-2xl border-r border-gray-100 bg-white px-2 py-3 flex flex-col items-center justify-center">
         <span className="text-[10px] font-black uppercase tracking-tighter text-primary/40">

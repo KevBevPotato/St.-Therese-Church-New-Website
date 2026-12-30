@@ -9,7 +9,7 @@ import {
 import { organizations } from "@/data/organizations";
 import { staffMembers } from "../data/staff";
 import { faithCategories } from "@/data/faith-formation";
-import { getEventDetailPath } from "@/data/eventIds";
+import { getEventLink } from "@/data/eventIds";
 import headerData from "@/data/header_data.json";
 import { useParishCouncilVotingOpen } from "@/lib/parish-council-voting";
 
@@ -496,9 +496,7 @@ export default function Header({
         .map(event => ({
           title: event.title,
           type: "Event",
-          href: event.linkedOpportunityId
-            ? `/${event.linkedOpportunityId}`
-            : getEventDetailPath(event.id),
+          href: getEventLink(event),
           searchableText: `${event.title} ${event.description || ""} ${event.location}`,
         })),
     ];

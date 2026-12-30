@@ -22,6 +22,7 @@ export interface CalendarEvent {
     contactEmail?: string;
     contactPhone?: string;
     signupLink?: string;
+    landingPageUrl?: string;
     photos?: string[];
     gallery?: {
         photo: string;

@@ -12,7 +12,7 @@ import { EventCategoryPill } from './event-components';
 import { CalendarView } from './CalendarView';
 import { EventsListView } from './EventsListView';
 import type { MonthlyCalendarPdf } from '@/lib/monthly-calendar-pdfs';
-import { getEventDetailPath } from '@/data/eventIds';
+import { getEventLink } from '@/data/eventIds';
 
 type UpcomingEventsCalendarProps = {
   homeView?: boolean;
@@ -140,7 +140,9 @@ export default function UpcomingEventsCalendar(props: UpcomingEventsCalendarProp
 
   const handleEventClick = (e: React.MouseEvent, event: CalendarEvent) => {
     e.stopPropagation(); 
-    navigate(event.linkedOpportunityId ? `/${event.linkedOpportunityId}` : getEventDetailPath(event.id));
+    const eventLink = getEventLink(event);
+    if (/^https?:\/\//i.test(eventLink)) window.location.assign(eventLink);
+    else navigate(eventLink);
   };
 
   const resetFilters = () => { 

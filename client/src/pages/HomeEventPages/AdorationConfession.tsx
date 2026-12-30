@@ -31,7 +31,7 @@ interface AdorationConfessionPageContent {
 
 export default function AdorationConfession({
   event,
-}: EventLandingPageProps) {
+}: Partial<EventLandingPageProps>) {
   const page = getInvolvedData.settings.parishLifePages
     ?.adorationConfessionPage as AdorationConfessionPageContent | undefined;
   const resources = (page?.resources ?? []).filter(
@@ -42,9 +42,9 @@ export default function AdorationConfession({
       resource.document.trim().length > 0
   );
   const hasEventMedia = Boolean(
-    event.image?.trim() ||
-      event.photos?.some(photo => typeof photo === "string" && photo.trim()) ||
-      event.gallery?.some(
+    event?.image?.trim() ||
+      event?.photos?.some(photo => typeof photo === "string" && photo.trim()) ||
+      event?.gallery?.some(
         item => typeof item?.photo === "string" && item.photo.trim()
       )
   );
@@ -89,7 +89,7 @@ export default function AdorationConfession({
             )}
           </div>
 
-          <div className="container mx-auto mt-10 max-w-6xl px-4">
+          {event && <div className="container mx-auto mt-10 max-w-6xl px-4">
             <Card className="grid gap-5 rounded-3xl border border-primary/10 bg-[#fbfaf6] p-7 shadow-sm md:grid-cols-3 md:items-center">
               <h2 className="font-serif text-2xl font-bold text-primary">
                 When & Where
@@ -125,10 +125,10 @@ export default function AdorationConfession({
                 </div>
               )}
             </Card>
-          </div>
+          </div>}
         </section>
 
-        {hasEventMedia && (
+        {hasEventMedia && event && (
           <section className="border-b border-primary/10 bg-white py-12 md:py-16">
             <div className="container mx-auto max-w-6xl px-4">
               <EventMedia

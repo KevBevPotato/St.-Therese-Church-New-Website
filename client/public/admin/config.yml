@@ -630,6 +630,13 @@ collections:
           required: false,
         }
       - {
+          label: "Landing Page URL",
+          name: "landingPageUrl",
+          widget: "string",
+          required: false,
+          hint: "Optional. When set, clicking this event opens this URL instead of its event detail page.",
+        }
+      - {
           label: "Contact Person",
           name: "contactPerson",
           widget: "markdown",
@@ -707,6 +714,7 @@ collections:
     slug: "{{slug}}-{{year}}{{month}}{{day}}{{hour}}{{minute}}{{second}}"
     summary: "{{title}}"
     sortable_fields:
+      - "title"
       - field: "schedule.startDate"
         label: "Schedule start date (oldest/newest)"
         default_sort: "asc"
@@ -762,6 +770,13 @@ collections:
           name: "signupLink",
           widget: "string",
           required: false,
+        }
+      - {
+          label: "Landing Page URL",
+          name: "landingPageUrl",
+          widget: "string",
+          required: false,
+          hint: "Optional. When set, clicking this event opens this URL instead of its event detail page.",
         }
       - {
           label: "Contact Person",

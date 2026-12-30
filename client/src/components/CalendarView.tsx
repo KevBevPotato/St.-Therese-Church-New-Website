@@ -5,7 +5,7 @@ import { Link } from 'wouter';
 import { EventCategory, EVENT_COLORS, CalendarEvent } from './eventfolders/events';
 import { CalendarCellEvent } from './event-components';
 import CmsMarkdown from './CmsMarkdown';
-import { getEventDetailPath } from '@/data/eventIds';
+import { getEventLink } from '@/data/eventIds';
 
 interface CalendarViewProps {
   currentDate: Date;
@@ -96,11 +96,11 @@ export function CalendarView({
             : events.length === 3
               ? 'text-[10px]'
               : 'text-[9px]';
-          const eventListHeight = events.length <= 2
-            ? '50%'
+          const maxEventLines = events.length <= 2
+            ? 4
             : events.length === 3
-              ? '75%'
-              : '90%';
+              ? 3
+              : 2;
           const showDayDetailsButton = events.length > 3 || isHovered;
 
           return (
@@ -135,11 +135,17 @@ export function CalendarView({
                 )}
               </div>
               <div
-                className="flex shrink-0 flex-col space-y-0.5 pointer-events-auto overflow-y-auto [&::-webkit-scrollbar]:hidden"
-                style={{ flexBasis: eventListHeight }}
+                className="flex min-h-0 flex-1 flex-col space-y-0.5 pointer-events-auto overflow-y-auto [&::-webkit-scrollbar]:hidden"
               >
                 {events.map(event => (
-                  <CalendarCellEvent key={event.id} event={event} isPast={isPast} fontSize={fontSize} onEventClick={onEventClick} />
+                  <CalendarCellEvent
+                    key={event.id}
+                    event={event}
+                    isPast={isPast}
+                    fontSize={fontSize}
+                    maxLines={maxEventLines}
+                    onEventClick={onEventClick}
+                  />
                 ))}
               </div>
             </div>
@@ -184,7 +190,7 @@ export function CalendarView({
             <div className="space-y-4">
               {getEventsForDay(popupDate).length > 0 ? (
                 getEventsForDay(popupDate).map((event) => {
-                  const eventHref = event.linkedOpportunityId ? `/${event.linkedOpportunityId}` : getEventDetailPath(event.id);
+                  const eventHref = getEventLink(event);
 
                   return (
                     <Link

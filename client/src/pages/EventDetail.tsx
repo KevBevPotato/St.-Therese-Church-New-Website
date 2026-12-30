@@ -93,6 +93,16 @@ export default function EventDetail() {
     currentEvent => canonicalizeEventId(currentEvent.id) === eventId
   );
 
+  useEffect(() => {
+    if (!event?.landingPageUrl) return;
+    const landingPageUrl = event.landingPageUrl.trim();
+    if (/^https?:\/\//i.test(landingPageUrl)) {
+      window.location.assign(landingPageUrl);
+    } else {
+      navigate(landingPageUrl, { replace: true });
+    }
+  }, [event?.landingPageUrl, navigate]);
+
   if (!event) {
     return (
       <div className="min-h-screen flex flex-col bg-[#fbfaf6]">
@@ -125,6 +135,8 @@ export default function EventDetail() {
       </div>
     );
   }
+
+  if (event.landingPageUrl) return null;
 
   const faqItems = (event.faqItems ?? []).filter(
     faq =>
