@@ -1,6 +1,6 @@
 {
   "id": "bingo-2026-12-30",
-  "title": "Bingo",
+  "title": "Bingo & Burgers Fundraiser",
   "date": "2026-12-30",
   "time": "6:00-9:00 PM",
   "location": "St. Therese Church",
@@ -11,5 +11,7 @@
   ],
   "organizationTags": [
     "knights-of-columbus"
-  ]
+  ],
+  "description": "Check out the event flyer [here](https://www.stthereserapidcity.org/event-gallery)",
+  "landingPageUrl": "https://www.stthereserapidcity.org/knights-of-columbus"
 }
