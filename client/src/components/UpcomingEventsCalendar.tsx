@@ -46,6 +46,9 @@ export default function UpcomingEventsCalendar(props: UpcomingEventsCalendarProp
   const [highlightedEventId, setHighlightedEventId] = useState<string | null>(null);
   const [timeFilter, setTimeFilter] = useState<ExtendedTimeFilter>('all');
   const [eventSearchQuery, setEventSearchQuery] = useState('');
+  const [calendarSearchFilter, setCalendarSearchFilter] = useState<
+    'no-expired' | 'newest-to-oldest' | 'oldest-to-newest'
+  >('no-expired');
   const [mobileCalendarView, setMobileCalendarView] = useState<
     'scroll' | 'three-day-only'
   >('scroll');
@@ -68,15 +71,31 @@ export default function UpcomingEventsCalendar(props: UpcomingEventsCalendarProp
     const query = eventSearchQuery.trim().toLowerCase();
     if (query.length < 2) return [];
 
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
     return allEvents
       .filter(event =>
         `${event.title} ${event.description ?? ''} ${event.location}`
           .toLowerCase()
           .includes(query)
       )
-      .sort((first, second) => first.date.getTime() - second.date.getTime())
+      .filter(event => {
+        if (calendarSearchFilter !== 'no-expired') return true;
+
+        const eventDate = new Date(
+          event.date.getFullYear(),
+          event.date.getMonth(),
+          event.date.getDate()
+        );
+        return eventDate.getTime() >= today.getTime();
+      })
+      .sort((first, second) => {
+        const order = compareCalendarEventsChronologically(first, second);
+        return calendarSearchFilter === 'newest-to-oldest' ? -order : order;
+      })
       .slice(0, 6);
-  }, [allEvents, eventSearchQuery]);
+  }, [allEvents, calendarSearchFilter, eventSearchQuery]);
 
   const filteredEvents = useMemo(() => {
     return allEvents.filter((event) => event.categories.some((cat) => selectedTypes.has(cat)));
@@ -386,6 +405,25 @@ export default function UpcomingEventsCalendar(props: UpcomingEventsCalendarProp
                     </div>
                   )}
                 </div>
+                <select
+                  value={calendarSearchFilter}
+                  onChange={event => {
+                    const value = event.target.value;
+                    if (
+                      value === 'no-expired' ||
+                      value === 'newest-to-oldest' ||
+                      value === 'oldest-to-newest'
+                    ) {
+                      setCalendarSearchFilter(value);
+                    }
+                  }}
+                  aria-label="Filter calendar search results"
+                  className="h-9 min-w-[155px] rounded-md border border-primary/15 bg-white px-2 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
+                >
+                  <option value="no-expired">No expired events</option>
+                  <option value="newest-to-oldest">Newest to oldest</option>
+                  <option value="oldest-to-newest">Oldest to newest</option>
+                </select>
               </div>
               <ThreeDayCalendarView
                 getEventsForDay={getEventsForDay}
