@@ -32,7 +32,7 @@ const ROSARY_IN_A_YEAR_URL =
 const MARYKNOLL_ROSARY_GUIDE =
     'https://www.maryknollsisters.org/pray-with-us/pray-rosary-us/?gad_source=1&gad_campaignid=23374479357&gbraid=0AAAAABtvOnY7g8nyvAdYShNA80_tMmxfx&gclid=Cj0KCQjw4orUBhCjARIsAIbF3qy2U8ni3lrwxi_-ukzHYXnDQclEm5tbqJaxn_U-9KQIW6nJ9Dt4BV8aAgaaEALw_wcB';
 
-export default function DailyRosary({ event }: EventLandingPageProps) {
+export default function DailyRosary({ event }: Partial<EventLandingPageProps>) {
     const page = getInvolvedData.settings.parishLifePages?.rosaryPage;
     const resources = (page?.resources ?? []).filter(
         resource =>
@@ -160,9 +160,11 @@ export default function DailyRosary({ event }: EventLandingPageProps) {
                 </section>
             )}
 
-            <section className="container mx-auto px-4">
-                <EventMedia event={event} includeCarouselPhotosInGallery />
-            </section>
+            {event && (
+                <section className="container mx-auto px-4">
+                    <EventMedia event={event} includeCarouselPhotosInGallery />
+                </section>
+            )}
 
             {/* Fr. Mark-Mary Ames feature */}
             <section className="py-12 md:py-16 bg-secondary/20 border-y border-primary/10">

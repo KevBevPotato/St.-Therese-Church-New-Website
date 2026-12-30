@@ -89,46 +89,50 @@ export default function AdorationConfession({
             )}
           </div>
 
-          {event && <div className="container mx-auto mt-10 max-w-6xl px-4">
-            <Card className="grid gap-5 rounded-3xl border border-primary/10 bg-[#fbfaf6] p-7 shadow-sm md:grid-cols-3 md:items-center">
-              <h2 className="font-serif text-2xl font-bold text-primary">
-                When & Where
-              </h2>
-              <div className="flex items-start gap-3">
-                <CalendarDays
-                  className="mt-0.5 size-5 shrink-0 text-[#9b762f]"
-                  aria-hidden="true"
-                />
-                <p className="font-semibold text-primary">
-                  {event.date.toLocaleDateString("en-US", {
-                    weekday: "long",
-                    month: "long",
-                    day: "numeric",
-                    year: "numeric",
-                  })}
-                </p>
-              </div>
-              <div className="flex items-start gap-3">
-                <Clock
-                  className="mt-0.5 size-5 shrink-0 text-[#9b762f]"
-                  aria-hidden="true"
-                />
-                <p className="font-semibold text-primary">{event.time}</p>
-              </div>
-              {event.location && (
+          {event && (
+            <div className="container mx-auto mt-10 max-w-6xl px-4">
+              <Card className="grid gap-5 rounded-3xl border border-primary/10 bg-[#fbfaf6] p-7 shadow-sm md:grid-cols-3 md:items-center">
+                <h2 className="font-serif text-2xl font-bold text-primary">
+                  When & Where
+                </h2>
                 <div className="flex items-start gap-3">
-                  <MapPin
+                  <CalendarDays
                     className="mt-0.5 size-5 shrink-0 text-[#9b762f]"
                     aria-hidden="true"
                   />
-                  <p className="font-semibold text-primary">{event.location}</p>
+                  <p className="font-semibold text-primary">
+                    {event.date.toLocaleDateString("en-US", {
+                      weekday: "long",
+                      month: "long",
+                      day: "numeric",
+                      year: "numeric",
+                    })}
+                  </p>
                 </div>
-              )}
-            </Card>
-          </div>}
+                <div className="flex items-start gap-3">
+                  <Clock
+                    className="mt-0.5 size-5 shrink-0 text-[#9b762f]"
+                    aria-hidden="true"
+                  />
+                  <p className="font-semibold text-primary">{event.time}</p>
+                </div>
+                {event.location && (
+                  <div className="flex items-start gap-3">
+                    <MapPin
+                      className="mt-0.5 size-5 shrink-0 text-[#9b762f]"
+                      aria-hidden="true"
+                    />
+                    <p className="font-semibold text-primary">
+                      {event.location}
+                    </p>
+                  </div>
+                )}
+              </Card>
+            </div>
+          )}
         </section>
 
-        {hasEventMedia && event && (
+        {event && hasEventMedia && (
           <section className="border-b border-primary/10 bg-white py-12 md:py-16">
             <div className="container mx-auto max-w-6xl px-4">
               <EventMedia

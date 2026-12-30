@@ -25,3 +25,29 @@ export function getEventLink(event: {
   if (event.linkedOpportunityId) return `/${event.linkedOpportunityId}`;
   return getEventDetailPath(event.id);
 }
+
+export function getCanonicalEventLandingPath(eventId: string): string | null {
+  const canonicalId = canonicalizeEventId(eventId);
+  if (
+    canonicalId.startsWith("daily-mass") ||
+    canonicalId.startsWith("sunday-mass-") ||
+    canonicalId.startsWith("saturday-vigil-mass") ||
+    canonicalId.startsWith("mass-saturday") ||
+    canonicalId.startsWith("mass-sunday-")
+  ) {
+    return "/events/mass";
+  }
+  if (canonicalId.startsWith("holy-hour")) {
+    return "/events/adoration&confession";
+  }
+  if (canonicalId.startsWith("daily-rosary")) {
+    return "/events/rosary";
+  }
+  if (canonicalId.startsWith("pinochle-night")) {
+    return "/events/pinochle";
+  }
+  if (canonicalId.startsWith("parish-office-closed")) {
+    return "/events/parish-office-closed";
+  }
+  return null;
+}

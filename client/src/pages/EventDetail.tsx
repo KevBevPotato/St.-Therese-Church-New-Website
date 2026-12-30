@@ -28,7 +28,10 @@ import {
 import {
   getCustomLandingPage,
 } from "@/data/eventLandingPages";
-import { canonicalizeEventId } from "@/data/eventIds";
+import {
+  canonicalizeEventId,
+  getCanonicalEventLandingPath,
+} from "@/data/eventIds";
 
 export default function EventDetail() {
   const [match, params] = useRoute("/events/:id");
@@ -37,12 +40,17 @@ export default function EventDetail() {
   const eventId = requestedEventId
     ? canonicalizeEventId(requestedEventId)
     : undefined;
+  const landingPath = requestedEventId
+    ? getCanonicalEventLandingPath(requestedEventId)
+    : null;
 
   useEffect(() => {
-    if (match && requestedEventId && eventId !== requestedEventId) {
+    if (match && landingPath) {
+      navigate(landingPath, { replace: true });
+    } else if (match && requestedEventId && eventId !== requestedEventId) {
       navigate(`/events/${eventId}`, { replace: true });
     }
-  }, [eventId, match, navigate, requestedEventId]);
+  }, [eventId, landingPath, match, navigate, requestedEventId]);
 
   if (!match || !params) {
     return (

@@ -10,6 +10,7 @@ import { CalendarEvent, EventCategory } from './eventfolders/types';
 import { staticEvents, generateRecurringEventsForMonth, ExtendedTimeFilter, EVENT_COLORS, compareCalendarEventsChronologically } from './eventfolders/events';
 import { EventCategoryPill } from './event-components';
 import { CalendarView } from './CalendarView';
+import { ThreeDayCalendarView } from './ThreeDayCalendarView';
 import { EventsListView } from './EventsListView';
 import type { MonthlyCalendarPdf } from '@/lib/monthly-calendar-pdfs';
 import { getEventLink } from '@/data/eventIds';
@@ -42,6 +43,7 @@ export default function UpcomingEventsCalendar(props: UpcomingEventsCalendarProp
   const [highlightedEventId, setHighlightedEventId] = useState<string | null>(null);
   const [timeFilter, setTimeFilter] = useState<ExtendedTimeFilter>('all');
   const [eventSearchQuery, setEventSearchQuery] = useState('');
+  const [mobileCalendarView, setMobileCalendarView] = useState<'three-day' | 'month'>('three-day');
 
   const eventDetailId = location.startsWith('/events/') ? location.split('/events/')[1] : null;
 
@@ -250,9 +252,46 @@ export default function UpcomingEventsCalendar(props: UpcomingEventsCalendarProp
           )}
         </div>
         <div className="lg:hidden w-full">
-          {(calendarViewRequested || (homeView && hideUpcomingEventCards)) && (
+          {calendarViewRequested ? (
+            <>
+              <div className="mb-3 flex justify-center gap-2">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={mobileCalendarView === 'three-day' ? 'default' : 'outline'}
+                  aria-pressed={mobileCalendarView === 'three-day'}
+                  onClick={() => setMobileCalendarView('three-day')}
+                >
+                  3 days
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={mobileCalendarView === 'month' ? 'default' : 'outline'}
+                  aria-pressed={mobileCalendarView === 'month'}
+                  onClick={() => setMobileCalendarView('month')}
+                >
+                  Month
+                </Button>
+              </div>
+              {mobileCalendarView === 'three-day' ? (
+                <ThreeDayCalendarView
+                  getEventsForDay={getEventsForDay}
+                  onDayClick={day => {
+                    setCurrentDate(new Date(day.getFullYear(), day.getMonth(), 1));
+                    handleDayClick(day);
+                  }}
+                  onEventClick={handleEventClick}
+                  selectedDate={selectedDate}
+                  today={today}
+                />
+              ) : (
+                <CalendarView currentDate={currentDate} setCurrentDate={setCurrentDate} selectedTypes={selectedTypes} setSelectedTypes={setSelectedTypes} monthDays={monthDays} emptyDaysBefore={emptyDaysBefore} getEventsForDay={getEventsForDay} onDayClick={handleDayClick} onDayHover={() => {}} onDayLeave={() => {}} onEventClick={handleEventClick} today={today} selectedDate={selectedDate} />
+              )}
+            </>
+          ) : homeView && hideUpcomingEventCards ? (
             <CalendarView currentDate={currentDate} setCurrentDate={setCurrentDate} selectedTypes={selectedTypes} setSelectedTypes={setSelectedTypes} monthDays={monthDays} emptyDaysBefore={emptyDaysBefore} getEventsForDay={getEventsForDay} onDayClick={handleDayClick} onDayHover={() => {}} onDayLeave={() => {}} onEventClick={handleEventClick} today={today} selectedDate={selectedDate} />
-          )}
+          ) : null}
         </div>
         <div className={calendarViewRequested || (homeView && hideUpcomingEventCards) ? 'hidden' : 'lg:hidden w-full'}>
           <EventsListView sortedUpcomingEvents={sortedUpcomingEvents} timeFilter={timeFilter} setTimeFilter={setTimeFilter} highlightedEventId={highlightedEventId} navigate={navigate} onReset={resetFilters} selectedTypes={selectedTypes} setSelectedTypes={setSelectedTypes} showCalendarLink={homeView} eventSearchQuery={eventSearchQuery} setEventSearchQuery={setEventSearchQuery} />

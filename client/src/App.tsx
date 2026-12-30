@@ -27,6 +27,11 @@ const MassPage = lazy(() => import("./pages/MassPage"));
 const AdorationConfessionPage = lazy(
   () => import("./pages/HomeEventPages/AdorationConfession")
 );
+const DailyRosary = lazy(() => import("./pages/HomeEventPages/DailyRosary"));
+const Pinochle = lazy(() => import("./pages/HomeEventPages/Pinochle"));
+const ParishOfficeClosed = lazy(
+  () => import("./pages/HomeEventPages/ParishOfficeClosed")
+);
 import GetInvolvedPage from "./pages/GetInvolvedPage";
 import OrganizationsLandingPage from "./pages/OrganizationsLandingPage";
 import NeedHelp from "./pages/NeedHelp";
@@ -125,6 +130,38 @@ function Router() {
       <Route path={"/new-to-st-therese"} component={NewToStTherese} />
 
       <Route path={"/events"} component={UpcomingEventsCalendar} />
+      <Route
+        path="/events/mass"
+        component={() => (
+          <Suspense fallback={null}>
+            <MassPage />
+          </Suspense>
+        )}
+      />
+      <Route
+        path="/events/rosary"
+        component={() => (
+          <Suspense fallback={null}>
+            <DailyRosary />
+          </Suspense>
+        )}
+      />
+      <Route
+        path="/events/pinochle"
+        component={() => (
+          <Suspense fallback={null}>
+            <Pinochle />
+          </Suspense>
+        )}
+      />
+      <Route
+        path="/events/parish-office-closed"
+        component={() => (
+          <Suspense fallback={null}>
+            <ParishOfficeClosed />
+          </Suspense>
+        )}
+      />
       <Route path={"/event-gallery"} component={EventGallery} />
       <Route path={"/parish-council-vote"} component={ParishCouncilVote} />
       <Route

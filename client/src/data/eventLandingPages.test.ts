@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { canonicalizeEventId, getCustomLandingPage } from "./eventLandingPages";
-import { getEventDetailPath, getEventLink } from "./eventIds";
-import { getEventDetailPath } from "./eventIds";
+import {
+  getCanonicalEventLandingPath,
+  getEventDetailPath,
+  getEventLink,
+} from "./eventIds";
 
 describe("getCustomLandingPage", () => {
   it("uses one shared Mass page for daily, Saturday, and Sunday Mass events", () => {
@@ -66,6 +69,26 @@ describe("getCustomLandingPage", () => {
     ).toBe(
       "/events/wednesday-faith-formation-20261013211824-2026-11-25"
     );
+  });
+
+  it("uses clean landing URLs for recurring Mass, Holy Hour, Rosary, and Pinochle events", () => {
+    expect(
+      getCanonicalEventLandingPath(
+        "daily-mass-20261112213953-schedule-1-2026-12-05"
+      )
+    ).toBe("/events/mass");
+    expect(
+      getCanonicalEventLandingPath("holy-hour-schedule-1-2026-12-05")
+    ).toBe("/events/adoration&confession");
+    expect(getCanonicalEventLandingPath("daily-rosary-2026-12-01")).toBe(
+      "/events/rosary"
+    );
+    expect(
+      getCanonicalEventLandingPath("pinochle-night-october-2026-12-22")
+    ).toBe("/events/pinochle");
+    expect(
+      getCanonicalEventLandingPath("parish-office-closed-2026-12-31")
+    ).toBe("/events/parish-office-closed");
   });
 
   it("falls back to the generic page for events without a custom landing page", () => {
