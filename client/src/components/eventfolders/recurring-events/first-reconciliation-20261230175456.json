@@ -1,0 +1,35 @@
+{
+  "isHidden": false,
+  "title": "First Reconciliation",
+  "schedule": {
+    "startDate": "2026-12-31",
+    "endDate": "2027-01-01",
+    "recurrenceType": "monthly",
+    "ordinalWeek": "3",
+    "exclusions": [],
+    "occurrenceOverrides": [
+      {
+        "date": "2027-01-23",
+        "action": "override",
+        "title": "First Reconciliation",
+        "time": "2pm"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "isHidden": false
+    }
+  ],
+  "gallery": [
+    {
+      "isHidden": false,
+      "showInCarousel": true
+    }
+  ],
+  "faqItems": [
+    {
+      "isHidden": false
+    }
+  ]
+}
