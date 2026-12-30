@@ -5,6 +5,7 @@ import { Switch } from '@/components/ui/switch';
 import CmsMarkdown from '@/components/CmsMarkdown';
 import { Card } from '@/components/ui/card';
 import { useLocation, useSearch, Link } from 'wouter';
+import Header from '@/components/Header';
 
 import { CalendarEvent, EventCategory } from './eventfolders/types';
 import { staticEvents, generateRecurringEventsForMonth, ExtendedTimeFilter, EVENT_COLORS, compareCalendarEventsChronologically } from './eventfolders/events';
@@ -30,6 +31,7 @@ export default function UpcomingEventsCalendar(props: UpcomingEventsCalendarProp
   const [location, navigate] = useLocation();
   const search = useSearch();
   const calendarViewRequested = new URLSearchParams(search).get('view') === 'calendar';
+  const showStandaloneCalendarHeader = calendarViewRequested && !homeView;
   const [currentDate, setCurrentDate] = useState(new Date());
   const [selectedTypes, setSelectedTypes] = useState<Set<EventCategory>>(
     new Set(
@@ -200,9 +202,31 @@ export default function UpcomingEventsCalendar(props: UpcomingEventsCalendarProp
   }
 
   return (
-    <div className="min-h-screen bg-[#fbfaf6] py-10 lg:py-16">
-      <div className="container mx-auto px-4">
+    <div
+      className={`min-h-screen bg-[#fbfaf6] ${
+        showStandaloneCalendarHeader ? '' : 'py-10 lg:py-16'
+      }`}
+    >
+      {showStandaloneCalendarHeader && (
+        <>
+          <Header />
+          <div className="pt-[var(--header-height)]" />
+        </>
+      )}
+      <div
+        className={`container mx-auto px-4 ${
+          showStandaloneCalendarHeader ? 'py-10 lg:py-16' : ''
+        }`}
+      >
         <div className="mb-8 text-center lg:text-left">
+          {showStandaloneCalendarHeader && (
+            <Link
+              href="/"
+              className="mb-6 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-primary transition-colors hover:text-accent"
+            >
+              <ChevronLeft size={16} aria-hidden="true" /> Back to Home
+            </Link>
+          )}
           <div className="flex flex-wrap items-center justify-center gap-4 lg:justify-start">
             <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-primary">Parish Calendar</h2>
             <Button asChild size="lg" className="bg-primary font-bold text-white shadow-lg hover:bg-primary/90">
@@ -236,7 +260,7 @@ export default function UpcomingEventsCalendar(props: UpcomingEventsCalendarProp
           </div>
           <p className="mt-2 text-muted-foreground text-sm sm:text-base max-w-2xl lg:mx-0 mx-auto">Browse upcoming events. Use the filters below to narrow by category.</p>
           {homeView && (
-            <div className="mt-4 flex items-center justify-center gap-3 lg:justify-start">
+            <div className="mt-4 hidden items-center justify-center gap-3 lg:flex lg:justify-start">
               <Switch
                 id="hide-upcoming-event-cards"
                 checked={hideUpcomingEventCards}
@@ -252,9 +276,13 @@ export default function UpcomingEventsCalendar(props: UpcomingEventsCalendarProp
           )}
         </div>
         <div className="lg:hidden w-full">
-          {calendarViewRequested ? (
+          {calendarViewRequested || homeView ? (
             <>
-              <div className="mb-3 flex justify-center gap-2">
+              <div
+                className="mb-3 flex justify-center gap-2"
+                role="group"
+                aria-label="Mobile calendar view"
+              >
                 <Button
                   type="button"
                   size="sm"
@@ -294,14 +322,26 @@ export default function UpcomingEventsCalendar(props: UpcomingEventsCalendarProp
                   today={today}
                 />
               ) : (
-                <CalendarView currentDate={currentDate} setCurrentDate={setCurrentDate} selectedTypes={selectedTypes} setSelectedTypes={setSelectedTypes} monthDays={monthDays} emptyDaysBefore={emptyDaysBefore} getEventsForDay={getEventsForDay} onDayClick={handleDayClick} onDayHover={() => {}} onDayLeave={() => {}} onEventClick={handleEventClick} today={today} selectedDate={selectedDate} />
+                <CalendarView
+                  currentDate={currentDate}
+                  setCurrentDate={setCurrentDate}
+                  selectedTypes={selectedTypes}
+                  setSelectedTypes={setSelectedTypes}
+                  monthDays={monthDays}
+                  emptyDaysBefore={emptyDaysBefore}
+                  getEventsForDay={getEventsForDay}
+                  onDayClick={handleDayClick}
+                  onDayHover={() => {}}
+                  onDayLeave={() => {}}
+                  onEventClick={handleEventClick}
+                  today={today}
+                  selectedDate={selectedDate}
+                />
               )}
             </>
-          ) : homeView && hideUpcomingEventCards ? (
-            <CalendarView currentDate={currentDate} setCurrentDate={setCurrentDate} selectedTypes={selectedTypes} setSelectedTypes={setSelectedTypes} monthDays={monthDays} emptyDaysBefore={emptyDaysBefore} getEventsForDay={getEventsForDay} onDayClick={handleDayClick} onDayHover={() => {}} onDayLeave={() => {}} onEventClick={handleEventClick} today={today} selectedDate={selectedDate} />
           ) : null}
         </div>
-        <div className={calendarViewRequested || (homeView && hideUpcomingEventCards) ? 'hidden' : 'lg:hidden w-full'}>
+        <div className={calendarViewRequested || homeView ? 'hidden' : 'lg:hidden w-full'}>
           <EventsListView sortedUpcomingEvents={sortedUpcomingEvents} timeFilter={timeFilter} setTimeFilter={setTimeFilter} highlightedEventId={highlightedEventId} navigate={navigate} onReset={resetFilters} selectedTypes={selectedTypes} setSelectedTypes={setSelectedTypes} showCalendarLink={homeView} eventSearchQuery={eventSearchQuery} setEventSearchQuery={setEventSearchQuery} />
         </div>
         <div className={`hidden lg:grid gap-12 items-start w-full relative ${homeView && hideUpcomingEventCards ? 'lg:grid-cols-1' : 'lg:grid-cols-[1.1fr_0.9fr]'}`}>
