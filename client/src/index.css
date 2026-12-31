@@ -194,3 +194,34 @@
     min-height: 6rem;
   }
 }
+
+@keyframes bishop-letter-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(7px);
+  }
+  50% {
+    transform: translateX(0);
+  }
+  75% {
+    transform: translateX(-7px);
+  }
+}
+
+.bishop-letter-cta {
+  animation: bishop-letter-nudge 6s ease-in-out infinite;
+}
+
+.bishop-letter-cta:hover,
+.bishop-letter-cta:focus-visible {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bishop-letter-cta {
+    animation: none;
+  }
+}

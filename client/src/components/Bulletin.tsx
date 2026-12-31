@@ -106,9 +106,9 @@ export default function Bulletin() {
             <main className="relative flex-grow container mx-auto px-4 py-12">
                 <Link
                     href="/Bishops-Letter-for-Spanish-Mass"
-                    className="absolute right-4 top-3 z-10 inline-flex max-w-[220px] items-center justify-center gap-2 rounded-full bg-accent px-4 py-3 text-center text-xs font-bold leading-tight text-white shadow-lg transition-colors hover:bg-accent/90 sm:right-6 sm:top-5 sm:text-sm"
+                    className="bishop-letter-cta absolute right-4 top-3 z-10 inline-flex max-w-[240px] items-center justify-center gap-2 rounded-full bg-cyan-700 px-5 py-4 text-center text-sm font-bold leading-tight text-white shadow-lg transition-colors hover:bg-cyan-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-300 sm:right-6 sm:top-5 sm:max-w-[270px] sm:px-6 sm:text-sm lg:max-w-[310px] lg:px-7 lg:py-5 lg:text-base"
                 >
-                    <FileText size={16} className="shrink-0" aria-hidden="true" />
+                    <FileText className="size-4 shrink-0 sm:size-5" aria-hidden="true" />
                     Check out Bishop&apos;s Letter about Spanish Mass
                 </Link>
                 <div className="mt-16 mb-12">
